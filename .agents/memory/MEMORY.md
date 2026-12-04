@@ -3,3 +3,4 @@
 - [Browser geometry checks](browser-geometry.md) — measure related elements together to avoid false alignment failures during smooth scrolling.
 - [Header reference branding](header-reference.md) — the supplied PaintersPlus header is a layout reference; keep WeLight Paints details and omit example affiliations.
 - [Confirmed business identity](business-identity.md) — Canadian ownership and exact testimonial wording were explicitly confirmed by the user.
+- [Pricing package scope](package-scope.md) — keep one Standard Room pricing package; omit bundle and commercial pricing cards from the uploaded example.
