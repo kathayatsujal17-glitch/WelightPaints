@@ -3,4 +3,5 @@
 - [Browser geometry checks](browser-geometry.md) — measure related elements together to avoid false alignment failures during smooth scrolling.
 - [Header reference branding](header-reference.md) — the supplied PaintersPlus header is a layout reference; keep WeLight Paints details and omit example affiliations.
 - [Header stylesheet caching](header-stylesheet-cache.md) — when preview markup updates but new header CSS does not, cache-bust the shared stylesheet URL.
+- [Mockup artifact setup](mockup-artifact-setup.md) — if the default sandbox path already exists but is empty, keep it and create the preview under a unique artifact slug.
 - [Confirmed business identity](business-identity.md) — Canadian ownership and exact testimonial wording were explicitly confirmed by the user.

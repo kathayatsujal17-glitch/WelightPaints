@@ -24,7 +24,7 @@ async function main() {
     assert.equal(await page.evaluate(() => document.querySelector("main").nextElementSibling.tagName), "FOOTER");
     assert.equal(await section.getByRole("heading", { name: "Read About What Our Customers Have To Say About Their Painting Experiences With Us!", exact: true }).count(), 1);
     const promo = section.locator("#reviewsSaleBanner");
-    assert.equal((await promo.innerText()).replace(/\s+/g, " ").trim(), "💎 CHRISTMAS SPECIAL: 25% OFF EVERY JOB →");
+    assert.equal((await promo.innerText()).replace(/\s+/g, " ").trim(), "💎 CHRISTMAS SPECIAL: 20% OFF EVERY JOB →");
     assert.match(await promo.getAttribute("href"), /#callback-card$/);
     for (let i = 0; i < reviews.length; i++) {
       const card = section.locator(".review-card").nth(i);
@@ -60,7 +60,7 @@ async function main() {
     assert.equal(await page.locator("#clientCity").inputValue(), "Toronto");
     await page.clock.setFixedTime(new Date("2026-12-24T00:00:00-05:00"));
     await page.evaluate(() => window.WELIGHT_CHRISTMAS.update());
-    assert.doesNotMatch(await page.locator("#reviewsSaleBanner").innerText(), /25%|15%/);
+    assert.doesNotMatch(await page.locator("#reviewsSaleBanner").innerText(), /20%|15%/);
     assert.deepEqual(errors, []);
     console.log("PASS: exact reviews, five-star labels, placement before the visualizer, responsive layout, whole featured link, real /reviews page, nested location routing and expired banner.");
   } finally {

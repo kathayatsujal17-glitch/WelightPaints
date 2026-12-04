@@ -1,0 +1,19 @@
+kind = "design"
+previewPath = "/__mockup/"
+title = "WeLight Price Preview"
+description = "An isolated WeLight Paints package price-card preview."
+version = "1.0.0"
+id = "artifacts/welight-price-card"
+router = "path"
+
+[[services]]
+name = "Component Preview Server"
+paths = [ "/__mockup/" ]
+localPort = 22091
+
+[services.development]
+run = "npm run dev"
+
+[services.env]
+PORT = "22091"
+BASE_PATH = "/__mockup/"

@@ -16,7 +16,7 @@ async function main() {
       assert.equal(await banner.isVisible(), true);
       assert.equal(await banner.evaluate((el) => getComputedStyle(el).position), "sticky");
       assert.match(await banner.evaluate((el) => getComputedStyle(el).backgroundImage), /linear-gradient/);
-      assert.match(await banner.innerText(), /25% off every job/i);
+      assert.match(await banner.innerText(), /20% off every job/i);
       assert.match(await banner.innerText(), /December 24|Dec 24/i);
       for (const width of [320, 390, 480, 768, 1024, 1440]) {
         await page.setViewportSize({ width, height: 1000 });
@@ -28,24 +28,24 @@ async function main() {
         assert.equal(fits, true, `${path}: banner content clipped at ${width}`);
       }
       if (path === "/") {
-        assert.equal((await page.locator("h1").innerText()).replace(/\s+/g, " ").trim(), "CHRISTMAS SPECIAL: 25% OFF EVERY JOB");
+        assert.equal((await page.locator("h1").innerText()).replace(/\s+/g, " ").trim(), "CHRISTMAS SPECIAL: 20% OFF EVERY JOB");
         assert.match(await page.locator(".hero-copy").innerText(), /Give the gift of a freshly painted home/);
         assert.match(await page.locator(".hero-copy").innerText(), /Book before Santa arrives/);
         const card = page.locator(".pkg-card");
-        assert.equal(await card.locator(".pkg-original-price").innerText(), "$400");
-        assert.equal(await card.locator(".pkg-sale-price").innerText(), "$300");
+        assert.equal(await card.locator(".pkg-original-price").innerText(), "$500");
+        assert.equal(await card.locator(".pkg-sale-price").innerText(), "$400");
         assert.match(await card.locator(".pkg-original-price").evaluate((el) => getComputedStyle(el).textDecorationLine), /line-through/);
         const seconds = await page.locator('[data-countdown="seconds"]').innerText();
         await page.clock.runFor(1000);
         assert.notEqual(await page.locator('[data-countdown="seconds"]').innerText(), seconds);
         await page.locator("#locationSelect").selectOption("Toronto");
         assert.match(await page.title(), /Christmas.*Toronto/i);
-        assert.equal(JSON.parse(await page.locator("#jsonLdScript").textContent()).makesOffer.price, "300");
+        assert.equal(JSON.parse(await page.locator("#jsonLdScript").textContent()).makesOffer.price, "400");
         await page.evaluate(() => window.scrollTo(0, 1000));
         assert.equal(Math.round(await banner.evaluate((el) => el.getBoundingClientRect().top)), 0);
       }
     }
-    console.log("PASS: Christmas banner on all pages, responsive sale copy, real ticking countdown, $400→$300 pricing, city metadata and sticky positioning.");
+    console.log("PASS: Christmas banner on all pages, responsive sale copy, real ticking countdown, $500→$400 pricing, city metadata and sticky positioning.");
 
     const expired = await browser.newPage();
     expired.on("pageerror", (error) => errors.push(error.message));
@@ -58,10 +58,10 @@ async function main() {
     assert.equal(await expired.locator("#christmasCountdown").isVisible(), false);
     assert.equal(await expired.locator(".pkg-sale-price").isVisible(), false);
     assert.equal(await expired.locator(".pkg-original-price").isVisible(), false);
-    assert.match(await expired.locator(".pkg-regular-price").innerText(), /\$400/);
-    assert.doesNotMatch(await expired.locator("body").innerText(), /25% OFF EVERY JOB|\$300/i);
+    assert.match(await expired.locator(".pkg-regular-price").innerText(), /\$500/);
+    assert.doesNotMatch(await expired.locator("body").innerText(), /20% OFF EVERY JOB|\$400/i);
     await expired.locator("#locationSelect").selectOption("Whitby");
-    assert.equal(JSON.parse(await expired.locator("#jsonLdScript").textContent()).makesOffer.price, "400");
+    assert.equal(JSON.parse(await expired.locator("#jsonLdScript").textContent()).makesOffer.price, "500");
     await expired.reload();
     assert.match(await expired.locator("#christmasPromo").innerText(), /ended/i);
     assert.equal(await expired.locator(".pkg-sale-price").isVisible(), false);

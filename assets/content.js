@@ -3,10 +3,10 @@ window.WELIGHT_CONTENT = {
   "brand": {
     "name": "WeLight Paints",
     "tagline": "Same-day Interiors & Exteriors",
-    "promoPriceText": "$300/Room.",
-    "regularRoomPrice": 400,
-    "christmasRoomPrice": 300,
-    "discountPercent": 25,
+    "promoPriceText": "$400/Room.",
+    "regularRoomPrice": 500,
+    "christmasRoomPrice": 400,
+    "discountPercent": 20,
     "christmasOfferEnds": "2026-12-24T00:00:00-05:00",
     "ctaHeader": "GET A QUOTE TODAY!",
     "ctaPrimary": "Book a Call Today",
@@ -41,8 +41,8 @@ window.WELIGHT_CONTENT = {
   "packages": [
     {
       "tag": "Christmas Special",
-      "price": "$300",
-      "regularPrice": "$400",
+      "price": "$400",
+      "regularPrice": "$500",
       "unit": "/ standard room",
       "desc": "Two coats of interior wall paint on a standard room with light prep and floor protection.",
       "items": [
@@ -50,7 +50,7 @@ window.WELIGHT_CONTENT = {
         "Light prep & minor nail holes",
         "Floor & furniture masking"
       ],
-      "scopeValue": "1 Room Walls — $300 (Christmas Special)",
+      "scopeValue": "1 Room Walls — $400 (Christmas Special)",
       "ctaLabel": "Book a Call Today",
       "featured": true
     }
@@ -89,8 +89,8 @@ window.WELIGHT_CONTENT = {
   ],
   "faqs": [
     {
-      "q": "What is included in the $300 Christmas price?",
-      "a": "The Christmas Special takes 25% off the regular $400 price: $300 for two coats of interior wall paint on a standard room, light prep, and floor protection. Book by December 23, 2026; the offer ends at midnight starting December 24, 2026 (Eastern Time)."
+      "q": "What is included in the $400 Christmas price?",
+      "a": "The Christmas Special takes 20% off the regular $500 price: $400 for two coats of interior wall paint on a standard room, light prep, and floor protection. Book by December 23, 2026; the offer ends at midnight starting December 24, 2026 (Eastern Time)."
     },
     {
       "q": "What if my room is larger than standard?",
@@ -108,7 +108,7 @@ window.WELIGHT_CONTENT = {
     },
     "terms": {
       "title": "Terms of Service & Christmas Special",
-      "html": "<p>The Christmas Special is 25% off every painting job booked by December 23, 2026. The standard room price is reduced from $400 to $300 for two coats of interior wall paint with light prep and floor protection. The offer ends at 12:00 a.m. Eastern Time (America/Toronto) on December 24, 2026.</p><ul><li>Bigger rooms may have slight price changes. Room details and any adjustment will be confirmed with you before work begins.</li><li>After the offer ends, the regular standard room price is $400.</li></ul>"
+      "html": "<p>The Christmas Special is 20% off every painting job booked by December 23, 2026. The standard room price is reduced from $500 to $400 for two coats of interior wall paint with light prep and floor protection. The offer ends at 12:00 a.m. Eastern Time (America/Toronto) on December 24, 2026.</p><ul><li>Bigger rooms may have slight price changes. Room details and any adjustment will be confirmed with you before work begins.</li><li>After the offer ends, the regular standard room price is $500.</li></ul>"
     },
     "cookies": {
       "title": "Cookie & Ad Tracking Notice",

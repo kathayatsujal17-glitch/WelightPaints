@@ -66,14 +66,16 @@ async function main() {
       ]
     );
     assert.equal(await page.locator(".christmas-sale-kicker").innerText(), "We serve Homes. Offices. Storefronts. Retails, Renovation Paint Jobs");
+    assert.equal((await page.locator("#christmasSaleOriginal").innerText()).trim(), "$500");
+    assert.equal((await page.locator("#heroPriceHighlight").innerText()).trim(), "$400/Room");
     assert.equal(await page.getByText("Explore Packages & Custom Quotes").count(), 0);
     assert.equal(await page.getByText("Chat on WhatsApp").count(), 0);
     assert.equal(await page.locator(".estimator-box").count(), 0);
     assert.equal(await page.locator("#estRooms, #estDoors, #useEstimateBtn, #addonGrid").count(), 0);
     assert.equal(await page.locator(".pkg-card").count(), 1);
     const packageCard = page.locator(".pkg-card");
+    assert.match(await packageCard.innerText(), /\$500/);
     assert.match(await packageCard.innerText(), /\$400/);
-    assert.match(await packageCard.innerText(), /\$300/);
     assert.equal(await packageCard.locator(".pkg-note").innerText(), "(bigger room have slight price changes)");
     assert.equal(await packageCard.locator(".pkg-desc").evaluate((description) => description.nextElementSibling.classList.contains("pkg-note")), true);
     assert.equal(await page.locator("#packageSelect, #askExecuteConfirm, .ask-confirm").count(), 0);
@@ -95,8 +97,8 @@ async function main() {
     const bodyText = await page.locator("body").innerText();
     const displayedPrices = [...bodyText.matchAll(/\$\s*[\d,]+(?:\.\d{2})?/g)]
       .map(([price]) => Number(price.replace(/[$,\s]/g, "")));
-    assert.ok(displayedPrices.includes(300) && displayedPrices.includes(400) && displayedPrices.every((price) => [100, 300, 400].includes(price)), "Only the $400 regular price, $300 Christmas price and $100 saving should be visible.");
-    console.log("PASS: single 25%-off Christmas package, simplified booking form, WhatsApp CTA and updated header label.");
+    assert.ok(displayedPrices.includes(400) && displayedPrices.includes(500) && displayedPrices.every((price) => [100, 400, 500].includes(price)), "Only the $500 regular price, $400 Christmas price and $100 saving should be visible.");
+    console.log("PASS: single 20%-off Christmas package, simplified booking form, WhatsApp CTA and updated header label.");
 
     await page.locator("#locationSelect").selectOption("Whitby");
     assert.equal(await page.locator("#locationSelect").inputValue(), "Whitby");
