@@ -13,25 +13,13 @@ async function main() {
     const errors = [];
     const requestBodies = [];
     page.on("pageerror", () => errors.push("Browser JavaScript error"));
-    await page.route("https://js.hcaptcha.com/1/api.js?recaptchacompat=off", async (route) => {
-      // Simulate the provider-created response field; this does not verify a CAPTCHA.
-      await route.fulfill({
-        status: 200,
-        contentType: "application/javascript",
-        body: `(() => {
-          const container = document.querySelector(".h-captcha[data-sitekey]");
-          if (!container) return;
-          const response = document.createElement("textarea");
-          response.name = "h-captcha-response";
-          response.setAttribute("aria-label", "Test hCaptcha response");
-          container.appendChild(response);
-          window.hcaptcha = { reset() { response.value = ""; } };
-        })();`
-      });
+    const captchaRequests = [];
+    page.on("request", (request) => {
+      if (/hcaptcha\.com|recaptcha/i.test(request.url())) captchaRequests.push(request.url());
     });
     await page.goto(`${origin}/`);
     await page.waitForFunction(() => Boolean(window.WELIGHT_CONTENT?.form?.accessKey));
-    await page.locator('textarea[name="h-captcha-response"]').waitFor();
+    assert.equal(await page.locator('.h-captcha, [name="h-captcha-response"], #captchaHelp').count(), 0);
     assert.equal(new URL(page.url()).hash, "");
     assert.equal(await page.locator("a.brand").getAttribute("href"), "https://welightpaints.com/");
     assert.equal(await page.locator("#locationSelect").evaluate((select) => select.tagName), "SELECT");
@@ -90,19 +78,11 @@ async function main() {
     await page.locator("#clientPhone").fill("000-000-0000");
     await page.locator("#submitCallbackBtn").click();
     await page.locator("#formError").waitFor({ state: "visible" });
-    assert.match(await page.locator("#formError").innerText(), /complete the spam protection challenge/i);
-    assert.equal(apiCalls, 0);
-    assert.equal(await page.locator("#submitCallbackBtn").isEnabled(), true);
-    console.log("PASS: a missing CAPTCHA response blocks submission before reaching Web3Forms.");
-
-    await page.locator('textarea[name="h-captcha-response"]').fill("verified-browser-test-token");
-    await page.locator("#submitCallbackBtn").click();
-    await page.locator("#formError").waitFor({ state: "visible" });
+    assert.equal(apiCalls, 1);
     assert.equal(await page.locator("#callbackSuccess").isVisible(), false);
     assert.equal(await page.locator("#submitCallbackBtn").isEnabled(), true);
-    assert.equal(requestBodies[0]["h-captcha-response"], "verified-browser-test-token");
-    assert.equal(await page.locator('textarea[name="h-captcha-response"]').inputValue(), "");
-    console.log("PASS: provider rejection keeps the form available and resets CAPTCHA for a fresh retry.");
+    assert.equal(Object.hasOwn(requestBodies[0], "h-captcha-response"), false);
+    console.log("PASS: submission needs no CAPTCHA, and provider rejection keeps the form available for retry.");
 
     await page.unroute("https://api.web3forms.com/submit");
     await page.route("https://api.web3forms.com/submit", async (route) => {
@@ -110,12 +90,11 @@ async function main() {
       requestBodies.push(route.request().postDataJSON());
       await route.fulfill({ status: 200, contentType: "application/json", body: '{"success":true}' });
     });
-    await page.locator('textarea[name="h-captcha-response"]').fill("fresh-browser-test-token");
     await page.locator("#submitCallbackBtn").click();
     await page.locator("#callbackSuccess").waitFor({ state: "visible" });
     assert.match(await page.locator("#callbackSuccess").innerText(), /Request sent successfully!/);
     assert.equal(await page.locator("#callbackForm").isVisible(), false);
-    assert.equal(requestBodies[1]["h-captcha-response"], "fresh-browser-test-token");
+    assert.equal(Object.hasOwn(requestBodies[1], "h-captcha-response"), false);
     await page.locator("#newCallbackBtn").click();
     assert.equal(await page.locator("#callbackForm").isVisible(), true);
     assert.equal(apiCalls, 2);
@@ -208,6 +187,7 @@ async function main() {
     const formBounds = await page.locator("#callbackForm").boundingBox();
     assert.ok(formBounds && formBounds.x >= 0 && formBounds.x + formBounds.width <= 391);
     assert.deepEqual(errors, []);
+    assert.deepEqual(captchaRequests, []);
     console.log("PASS: no browser JavaScript errors occurred.");
   } finally {
     await browser.close();

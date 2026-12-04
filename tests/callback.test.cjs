@@ -19,19 +19,16 @@ test("missing and malformed settings cannot generate a usable form configuration
 
 const html = fs.readFileSync("index.html", "utf8");
 const handler = html.slice(
-  html.indexOf("      function resetCallbackCaptcha()"),
+  html.indexOf('      callbackForm.addEventListener("submit"'),
   html.indexOf('      const infoModal =')
 );
 
 function setup({
   response = { ok: true, success: true },
   key = "test-only",
-  valid = true,
-  captchaToken = "verified-test-token"
+  valid = true
 } = {}) {
   const nodes = new Map();
-  const captchaResponse = { value: captchaToken };
-  let captchaResetCount = 0;
   let nextResponse = response;
   const createNode = () => ({
     hidden: false, disabled: false, checked: false, value: "", textContent: "",
@@ -43,10 +40,7 @@ function setup({
     setAttribute() {}, removeAttribute() {},
     focus() { this.focused = true; },
     reportValidity() { return valid; },
-    reset() { this.resetCalled = true; },
-    querySelector(selector) {
-      return selector === 'textarea[name="h-captcha-response"]' ? captchaResponse : null;
-    }
+    reset() { this.resetCalled = true; }
   });
   const node = (id) => {
     if (!nodes.has(id)) nodes.set(id, createNode());
@@ -64,7 +58,6 @@ function setup({
     brand: { name: "WeLight Paints", phone: "555-0100", email: "test@example.com" },
     currentCity: "Whitby", currentProperty: "Residential Home", currentWindow: "Morning",
     callbackForm: node("callbackForm"), callbackSuccess: node("callbackSuccess"),
-    hcaptcha: { reset() { captchaResetCount++; captchaResponse.value = ""; } },
     AbortSignal,
     document: {
       getElementById: node,
@@ -86,9 +79,8 @@ function setup({
   });
   vm.runInContext(handler, context);
   return {
-    node, calls, context, captchaResponse,
+    node, calls, context,
     setResponse(value) { nextResponse = value; },
-    get captchaResetCount() { return captchaResetCount; },
     submit: () => node("callbackForm").listeners.submit({ preventDefault() {} })
   };
 }
@@ -105,12 +97,11 @@ test("provider-confirmed success shows confirmation and renders customer input a
   assert.doesNotMatch(app.node("callbackSuccess").innerHTML, /<img/);
   assert.equal(app.node("callbackSummary").children[1].children[1].textContent, '<img src=x onerror="alert(1)">');
   assert.equal(app.node("callbackSuccess").focused, true);
-  assert.equal(app.calls[0].body["h-captcha-response"], "verified-test-token");
+  assert.equal(Object.hasOwn(app.calls[0].body, "h-captcha-response"), false);
   app.node("newCallbackBtn").listeners.click();
   assert.equal(app.node("callbackForm").hidden, false);
   assert.equal(app.node("callbackSuccess").hidden, true);
   assert.equal(app.context.currentWindow, "ASAP (Same-Day Priority)");
-  assert.equal(app.captchaResetCount, 1);
 });
 
 for (const [label, response] of [
@@ -138,32 +129,24 @@ test("unconfigured recipient blocks submission to the old inbox", async () => {
   assert.match(app.node("formError").textContent, /temporarily unavailable/);
 });
 
-test("missing hCaptcha response blocks submission and shows a correction message", async () => {
-  const app = setup({ captchaToken: "" });
-  await app.submit();
-  assert.equal(app.calls.length, 0);
-  assert.equal(app.node("formError").hidden, false);
-  assert.match(app.node("formError").textContent, /complete the spam protection challenge/i);
-  assert.equal(app.node("submitCallbackBtn").disabled, false);
+test("form has no CAPTCHA widget or external CAPTCHA script", () => {
+  assert.doesNotMatch(html, /hcaptcha|h-captcha|captchaLabel|captchaHelp/i);
 });
 
-test("provider-rejected captcha resets for a fresh token and allows retry", async () => {
+test("provider rejection allows retry without a CAPTCHA token", async () => {
   const app = setup({ response: { ok: true, success: false } });
   await app.submit();
   assert.equal(app.calls.length, 1);
-  assert.equal(app.calls[0].body["h-captcha-response"], "verified-test-token");
+  assert.equal(Object.hasOwn(app.calls[0].body, "h-captcha-response"), false);
   assert.equal(app.node("callbackForm").hidden, false);
   assert.equal(app.node("callbackSuccess").hidden, true);
   assert.equal(app.node("formError").hidden, false);
   assert.equal(app.node("submitCallbackBtn").disabled, false);
-  assert.equal(app.captchaResponse.value, "");
-  assert.equal(app.captchaResetCount, 1);
 
   app.setResponse({ ok: true, success: true });
-  app.captchaResponse.value = "fresh-verified-test-token";
   await app.submit();
   assert.equal(app.calls.length, 2);
-  assert.equal(app.calls[1].body["h-captcha-response"], "fresh-verified-test-token");
+  assert.equal(Object.hasOwn(app.calls[1].body, "h-captcha-response"), false);
   assert.equal(app.node("callbackForm").hidden, true);
   assert.equal(app.node("callbackSuccess").hidden, false);
 });

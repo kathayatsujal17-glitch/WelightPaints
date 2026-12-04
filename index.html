@@ -136,12 +136,6 @@
               </label>
             </div>
 
-            <div class="form-field">
-              <span class="field-lbl" id="captchaLabel">Spam protection *</span>
-              <div class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2" aria-labelledby="captchaLabel"></div>
-              <p class="form-disclaimer" id="captchaHelp">Complete the verification challenge before sending your request.</p>
-            </div>
-
             <button type="submit" class="btn btn-cta btn-block" id="submitCallbackBtn">Book a Free Call Back (Same Day) →</button>
             <p id="formError" role="alert" hidden style="color:#b91c1c;font-weight:600;margin:10px 0 0;">We could not send your request. Please call (289) 886-3271 or try again.</p>
             <p class="form-disclaimer" id="formDisclaimerText">No obligation. We will call you back the same day.</p>
@@ -494,12 +488,6 @@
       const callbackForm = document.getElementById("callbackForm");
       const callbackSuccess = document.getElementById("callbackSuccess");
 
-      function resetCallbackCaptcha() {
-        if (typeof hcaptcha !== "undefined" && typeof hcaptcha.reset === "function") {
-          hcaptcha.reset();
-        }
-      }
-
       callbackForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const sendBtn = document.getElementById("submitCallbackBtn");
@@ -515,12 +503,6 @@
         const formError = document.getElementById("formError");
         if (!name || !phone) {
           formError.textContent = "Please enter your name and phone number.";
-          formError.hidden = false;
-          return;
-        }
-        const captchaResponse = callbackForm.querySelector('textarea[name="h-captcha-response"]')?.value.trim();
-        if (!captchaResponse) {
-          formError.textContent = "Please complete the spam protection challenge before sending your request.";
           formError.hidden = false;
           return;
         }
@@ -542,7 +524,6 @@
             signal: AbortSignal.timeout(20000),
             body: JSON.stringify({
               access_key: web3formsKey,
-              "h-captcha-response": captchaResponse,
               subject: `New Callback Request (${refId}) from ${name}`,
               from_name: brand.name,
               name, phone, city, postal,
@@ -557,7 +538,6 @@
           const result = await res.json();
           if (!res.ok || result.success !== true) throw new Error("send failed");
         } catch (err) {
-          resetCallbackCaptcha();
           formError.textContent = `We could not confirm your request was sent. Please try again or call ${brand.phone}.`;
           formError.hidden = false;
           return;
@@ -597,7 +577,6 @@
           callbackSuccess.hidden = true;
           callbackForm.hidden = false;
           callbackForm.reset();
-          resetCallbackCaptcha();
           document.getElementById("clientCity").value = currentCity;
           currentWindow = "ASAP (Same-Day Priority)";
           document.querySelectorAll(".window-chip").forEach((chip) => {
@@ -655,6 +634,5 @@
       }
     })();
   </script>
-  <script src="https://js.hcaptcha.com/1/api.js?recaptchacompat=off" async defer></script>
 </body>
 </html>
