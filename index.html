@@ -102,7 +102,7 @@
             <button type="button" class="toggle-opt" data-property="Commercial Space">Commercial Space</button>
           </div>
 
-          <form id="callbackForm" novalidate>
+          <form id="callbackForm" novalidate data-web3forms-key="e16068c1-88b9-4725-ac63-00cd0a4b4f19">
             <div class="form-field">
               <label for="packageSelect" class="field-lbl">Select Package or Scope</label>
               <select id="packageSelect" class="field-control">
@@ -321,13 +321,11 @@
     </div>
   </div>
 
-  <form name="callback" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
-    <input type="hidden" name="form-name" value="callback" />
-    <input name="bot-field" />
-    <input name="name" /><input name="phone" /><input name="city" /><input name="postal" />
-    <input name="property" /><input name="package" /><input name="window" />
-    <input name="ask_before_execute" /><input name="ref" />
-  </form>
+ <form name="callback" method="POST" action="https://api.web3forms.com/submit" hidden>
+    <input type="hidden" name="access_key" value="e16068c1-88b9-4725-ac63-00cd0a4b4f19">
+    <input type="hidden" name="subject" value="New Callback Request from WeLight Paints">
+    <input type="checkbox" name="botcheck" style="display:none;">
+</form>
 
   <script src="assets/content.js"></script>
   <script>
@@ -641,20 +639,27 @@
         sendBtn.disabled = true;
         formError.hidden = true;
         try {
-          const res = await fetch("/", {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: new URLSearchParams({
-              "form-name": "callback",
-              "bot-field": "",
-              name, phone, city, postal,
-              property: currentProperty,
-              package: scope,
-              window: currentWindow,
-              ask_before_execute: "Confirmed",
-              ref: refId
-            }).toString()
-          });
+          const web3formsKey = document.getElementById("callbackForm").dataset.web3formsKey; // Gets the key from the form attribute
+const res = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+    },
+    body: JSON.stringify({
+        access_key: web3formsKey,
+        subject: `New Callback Request (${refId}) from ${name}`,
+        name: name,
+        phone: phone,
+        city: city,
+        postal: postal,
+        property: currentProperty,
+        package: scope,
+        window: currentWindow,
+        ask_before_execute: "Confirmed",
+        ref: refId
+    })
+});
           if (!res.ok) throw new Error("send failed");
         } catch (err) {
           sendBtn.disabled = false;
