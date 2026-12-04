@@ -8,7 +8,8 @@
   "scripts": {
     "test": "node --test tests/callback.test.cjs",
     "test:browser": "node tests/browser.cjs",
-    "test:pages": "node tests/pages.cjs"
+    "test:pages": "node tests/pages.cjs",
+    "test:services": "node tests/services.cjs"
   },
   "keywords": [],
   "author": "",

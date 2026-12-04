@@ -20,6 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/design.css" />
   <link rel="stylesheet" href="assets/pages.css" />
+  <link rel="stylesheet" href="assets/services.css" />
   <script type="application/ld+json" id="jsonLdScript">{}</script>
 </head>
 <body>
@@ -88,13 +89,6 @@
             </a>
           </div>
 
-          <div class="hero-visual-banner">
-            <img id="heroRoomImage" src="assets/images/living-room.jpg" alt="Bright freshly painted interior living room with crisp walls, ceiling, baseboards, and door" loading="eager" decoding="async" />
-            <div class="hero-visual-caption">
-              <strong id="heroCaptionTitle">Residential &amp; Commercial Same-Day Finish</strong>
-              <span id="heroCaptionSub">Two coats of interior wall paint with light prep and floor protection.</span>
-            </div>
-          </div>
         </div>
 
         <aside class="callback-card" id="callback-card" aria-label="Book a Call Today">
@@ -154,6 +148,40 @@
 
           <div class="callback-success" id="callbackSuccess" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </aside>
+
+        <section class="painting-services" id="painting-services" aria-labelledby="painting-services-title">
+          <header class="painting-services-header">
+            <h2 id="painting-services-title">Our Painting Services</h2>
+            <p class="painting-services-hint" id="painting-services-hint">Focus or tap a photo to read about each service.</p>
+          </header>
+          <div class="painting-services-grid">
+            <article class="painting-service-card">
+              <button class="service-image-toggle" type="button" aria-label="Show description for Interior House Painting" aria-describedby="service-interior-description" aria-pressed="false">
+                <img src="assets/images/service-interior.jpg" alt="Finished, freshly painted living room with light walls and carefully painted trim" loading="lazy" decoding="async" />
+                <span class="service-overlay" id="service-interior-description">Painting the interior of your home requires paint colour experts, skilled painting contractors and a strong commitment to customer service.</span>
+              </button>
+              <h3 class="service-title">Interior House Painting</h3>
+              <a class="service-learn-more" href="contact.html" aria-label="Learn more about Interior House Painting">LEARN MORE →</a>
+            </article>
+            <article class="painting-service-card">
+              <button class="service-image-toggle" type="button" aria-label="Show description for Exterior House Painting" aria-describedby="service-exterior-description" aria-pressed="false">
+                <img src="assets/images/service-exterior.jpg" alt="Painter applying a protective exterior coating to a home's siding" loading="lazy" decoding="async" />
+                <span class="service-overlay" id="service-exterior-description">As a top exterior painter in Toronto, we take the time to make sure the exterior of your house is protected with the proper coating applications before we even start painting.</span>
+              </button>
+              <h3 class="service-title">Exterior House Painting</h3>
+              <a class="service-learn-more" href="contact.html" aria-label="Learn more about Exterior House Painting">LEARN MORE →</a>
+            </article>
+            <article class="painting-service-card">
+              <button class="service-image-toggle" type="button" aria-label="Show description for Commercial Painting" aria-describedby="service-commercial-description" aria-pressed="false">
+                <img src="assets/images/service-commercial.jpg" alt="Modern office building with freshly painted, clean exterior surfaces" loading="lazy" decoding="async" />
+                <span class="service-overlay" id="service-commercial-description">Our commercial painting services provide a professional finish for your business, minimizing downtime and ensuring a clean, safe environment for your clients and staff.</span>
+              </button>
+              <h3 class="service-title">Commercial Painting</h3>
+              <a class="service-learn-more" href="contact.html" aria-label="Learn more about Commercial Painting">LEARN MORE →</a>
+            </article>
+          </div>
+          <p class="painting-services-note">Photos are illustrative placeholders, not completed WeLight Paints projects.</p>
+        </section>
       </div>
     </section>
 
@@ -312,10 +340,6 @@
       document.getElementById("footerEmail").textContent = `Email: ${brand.email}`;
       document.getElementById("footerAddress").textContent = `Address: ${brand.address}`;
       document.getElementById("footerHours").textContent = `Hours: ${brand.hours}`;
-
-      if (cfg.images && cfg.images.heroRoom) {
-        document.getElementById("heroRoomImage").src = cfg.images.heroRoom;
-      }
 
       const locationSelect = document.getElementById("locationSelect");
       const homeTitle = document.title;
@@ -632,6 +656,7 @@
       }
     })();
   </script>
+  <script src="assets/services.js"></script>
   <script src="assets/site.js"></script>
 </body>
 </html>
