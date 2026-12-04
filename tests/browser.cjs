@@ -12,11 +12,28 @@ async function main() {
     const page = await browser.newPage();
     const errors = [];
     page.on("pageerror", () => errors.push("Browser JavaScript error"));
-    await page.goto(`${origin}/#/locations/whitby`);
+    await page.goto(`${origin}/`);
     await page.waitForFunction(() => Boolean(window.WELIGHT_CONTENT?.form?.accessKey));
-    assert.equal(new URL(page.url()).hash, "");
     assert.equal(await page.locator("a.brand").getAttribute("href"), "https://welightpaints.com/");
-    console.log("PASS: homepage destination, clean Whitby URL, and runtime form configuration.");
+    assert.equal(await page.locator("#activeLocationLabel").innerText(), "Select Location");
+    assert.equal(await page.locator("#footerCurrentCity").innerText(), "Select Location");
+    assert.equal(await page.locator("#heroBadgeText").innerText(), "SAME-DAY PAINT JOB • RESIDENTIAL & COMMERCIAL");
+    assert.equal(await page.locator("#clientCity").inputValue(), "");
+    assert.equal(await page.locator("#clientCity").getAttribute("placeholder"), "Select City");
+    assert.doesNotMatch(await page.locator("#heroSubheadline").innerText(), /Whitby/i);
+    assert.doesNotMatch(await page.locator("#callbackSubtitle").innerText(), /Whitby/i);
+    assert.equal(await page.locator(".btn-whatsapp").getAttribute("href"), "https://wa.me/12898863271?text=Hi%20WeLight%20Paints,%20I%20have%20a%20question!");
+    assert.equal(await page.locator(".btn-whatsapp").innerText(), "Chat on WhatsApp");
+    assert.equal(await page.locator(".btn-whatsapp").evaluate((button) => getComputedStyle(button).backgroundColor), "rgb(37, 211, 102)");
+    console.log("PASS: blank default location, updated city copy, homepage link, and WhatsApp CTA.");
+
+    await page.locator("#locationPillBtn").click();
+    await page.locator("#popoverCityChips .pop-chip").filter({ hasText: "Whitby" }).click();
+    assert.equal(await page.locator("#activeLocationLabel").innerText(), "Whitby");
+    assert.equal(await page.locator("#footerCurrentCity").innerText(), "Whitby");
+    assert.equal(await page.locator("#clientCity").inputValue(), "Whitby");
+    assert.match(await page.locator("#heroBadgeText").innerText(), /SAME-DAY PAINT JOB • RESIDENTIAL & COMMERCIAL • WHITBY/);
+    console.log("PASS: choosing a location still updates location-dependent fields.");
 
     let apiCalls = 0;
     await page.route("https://api.web3forms.com/submit", async (route) => {

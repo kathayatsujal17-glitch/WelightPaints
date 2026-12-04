@@ -341,6 +341,15 @@ button, input, select {
   background: var(--surface-subtle);
 }
 
+.btn-whatsapp {
+  background: #25D366;
+  color: #FFFFFF;
+}
+
+.btn-whatsapp:hover {
+  background: #1DA851;
+}
+
 .btn-dark {
   background: var(--ink);
   color: #FFFFFF;

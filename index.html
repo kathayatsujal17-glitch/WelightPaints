@@ -41,7 +41,7 @@
         <div class="location-picker-wrap">
           <button type="button" class="location-pill" id="locationPillBtn" aria-expanded="false" aria-controls="locationPopover">
             <span class="loc-pin" aria-hidden="true">●</span>
-            <span id="activeLocationLabel">Whitby</span>
+            <span id="activeLocationLabel">Select Location</span>
             <span class="loc-caret" aria-hidden="true">⌄</span>
           </button>
 
@@ -66,7 +66,7 @@
         <div class="hero-copy">
           <div class="hero-badge" id="heroBadge">
             <span class="badge-bolt" aria-hidden="true">⚡</span>
-            <span id="heroBadgeText">SAME-DAY TURNAROUND • RESIDENTIAL &amp; COMMERCIAL • WHITBY</span>
+            <span id="heroBadgeText">SAME-DAY PAINT JOB • RESIDENTIAL &amp; COMMERCIAL</span>
           </div>
 
           <h1 class="hero-headline" id="heroHeadline">
@@ -74,12 +74,13 @@
           </h1>
 
           <p class="hero-subheadline" id="heroSubheadline">
-            Zero-mess, precision painting by vetted pros in <strong id="heroSubCity">Whitby</strong>. Book in 30 seconds—our crew arrives, preps, paints 2 coats on walls (plus optional ceilings, baseboards &amp; doors), and wraps up cleanly.
+            Zero-mess, precision painting by vetted pros. Book in 30 seconds—our crew arrives, preps, paints 2 coats on walls (plus optional ceilings, baseboards &amp; doors), and wraps up cleanly.
           </p>
 
           <div class="hero-cta-row">
             <a href="#callback-card" class="btn btn-cta btn-lg" id="heroPrimaryCta">Book a Free Call Back (Same Day) →</a>
             <a href="#packages" class="btn btn-secondary btn-lg">Explore Packages &amp; Custom Quotes</a>
+            <a href="https://wa.me/12898863271?text=Hi%20WeLight%20Paints,%20I%20have%20a%20question!" class="btn btn-whatsapp btn-lg">Chat on WhatsApp</a>
           </div>
 
           <div class="hero-visual-banner">
@@ -94,7 +95,7 @@
         <aside class="callback-card" id="callback-card" aria-label="Book a Free Call Back">
           <div class="callback-head">
             <h2 id="callbackTitle">Book a Free Call Back (Same Day)</h2>
-            <p id="callbackSubtitle">Fast response for <strong id="formCityDisplay">Whitby</strong>. Custom quotes always use <strong>Ask Before Execute</strong>.</p>
+            <p id="callbackSubtitle">Fast response. Custom quotes always use <strong>Ask Before Execute</strong>.</p>
           </div>
 
           <div class="type-toggle" role="group" aria-label="Property Type">
@@ -129,7 +130,7 @@
             <div class="form-two-col">
               <div class="form-field">
                 <label for="clientCity" class="field-lbl">City / Area</label>
-                <input type="text" id="clientCity" class="field-control" value="Whitby" />
+                <input type="text" id="clientCity" class="field-control" placeholder="Select City" />
               </div>
               <div class="form-field">
                 <label for="clientPostal" class="field-lbl">Postal / ZIP Code</label>
@@ -302,7 +303,7 @@
       </div>
       <div class="footer-bar">
         <span>© <span id="copyrightYear">2026</span> <span id="copyrightBrand">WeLight Paints</span>. All rights reserved.</span>
-        <span>Current SEO City: <strong id="footerCurrentCity">Whitby</strong></span>
+        <span>Service Area: <strong id="footerCurrentCity">Select Location</strong></span>
       </div>
     </div>
   </footer>
@@ -340,11 +341,11 @@
       };
 
       const seoCfg = cfg.seo || {
-        defaultCity: "Whitby",
+        defaultCity: "",
         cities: ["Whitby", "Oshawa", "Ajax", "Pickering", "Toronto"]
       };
 
-      let currentCity = seoCfg.defaultCity;
+      let currentCity = seoCfg.defaultCity || "";
       let currentProperty = "Residential Home";
       let currentWindow = "ASAP (Same-Day Priority)";
 
@@ -373,13 +374,12 @@
       const customLocationInput = document.getElementById("customLocationInput");
 
       function applyLocation(cityName) {
-        const cleanCity = (cityName || "").trim() || seoCfg.defaultCity;
+        const cleanCity = (cityName || "").trim();
+        if (!cleanCity) return;
         currentCity = cleanCity;
 
         document.getElementById("activeLocationLabel").textContent = cleanCity;
-        document.getElementById("heroBadgeText").textContent = `SAME-DAY TURNAROUND • RESIDENTIAL & COMMERCIAL • ${cleanCity.toUpperCase()}`;
-        document.getElementById("heroSubCity").textContent = cleanCity;
-        document.getElementById("formCityDisplay").textContent = cleanCity;
+        document.getElementById("heroBadgeText").textContent = `SAME-DAY PAINT JOB • RESIDENTIAL & COMMERCIAL • ${cleanCity.toUpperCase()}`;
         document.getElementById("clientCity").value = cleanCity;
         document.getElementById("footerCurrentCity").textContent = cleanCity;
 
@@ -429,7 +429,7 @@
       }
 
       function renderCityChips() {
-        const list = seoCfg.cities.includes(currentCity)
+        const list = !currentCity || seoCfg.cities.includes(currentCity)
           ? seoCfg.cities
           : [currentCity, ...seoCfg.cities];
         popoverCityChips.innerHTML = "";
@@ -765,7 +765,7 @@
           .replace(/ \w/g, (m) => m.toUpperCase());
         applyLocation(cityFromHash);
       } else {
-        applyLocation(seoCfg.defaultCity);
+        renderCityChips();
       }
 
       computeEstimate();

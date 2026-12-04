@@ -15,7 +15,7 @@ window.WELIGHT_CONTENT = {
     "accessKey": ""
   },
   "seo": {
-    "defaultCity": "Whitby",
+    "defaultCity": "",
     "cities": [
       "Whitby",
       "Oshawa",
