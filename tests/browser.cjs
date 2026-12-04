@@ -13,7 +13,13 @@ async function main() {
     const errors = [];
     const requestBodies = [];
     const requestContentTypes = [];
+    const providerRequestFailures = [];
     page.on("pageerror", () => errors.push("Browser JavaScript error"));
+    page.on("requestfailed", (request) => {
+      if (request.url() === "https://api.web3forms.com/submit") {
+        providerRequestFailures.push(request.failure()?.errorText || "request failed");
+      }
+    });
     const captchaRequests = [];
     page.on("request", (request) => {
       if (/hcaptcha\.com|recaptcha/i.test(request.url())) captchaRequests.push(request.url());
@@ -115,12 +121,23 @@ async function main() {
       await page.unroute("https://api.web3forms.com/submit");
       await page.locator("#clientName").fill("WEBSITE CONNECTION TEST - NOT A BOOKING");
       await page.locator("#clientPhone").fill("000-000-0000");
-      const responsePromise = page.waitForResponse("https://api.web3forms.com/submit", { timeout: 30000 });
+      const responsePromise = page.waitForResponse("https://api.web3forms.com/submit", { timeout: 30000 }).catch(() => null);
       await page.locator("#submitCallbackBtn").click();
       const response = await responsePromise;
+      if (!response) {
+        const reason = providerRequestFailures.at(-1) || "no provider response";
+        console.log(`LIVE: no response received from Web3Forms (${reason}).`);
+        assert.fail("Web3Forms did not return a response for the labeled test request.");
+      }
       const result = await response.json();
       // Log only acceptance status, never the key or returned submission data.
       console.log(`LIVE: HTTP ${response.status()}, Web3Forms accepted: ${result.success === true}.`);
+      const providerMessage = result?.body?.message || result?.message || "";
+      if (result.success !== true && /captcha/i.test(providerMessage)) {
+        console.log("LIVE: provider reason category: CAPTCHA is still required in Web3Forms settings.");
+      } else if (result.success !== true && /access key|invalid form|unauthorized/i.test(providerMessage)) {
+        console.log("LIVE: provider reason category: form key or authorization.");
+      }
       assert.equal(result.success, true, "Web3Forms did not accept the configured form connection.");
       await page.locator("#callbackSuccess").waitFor({ state: "visible" });
       console.log("PASS: Web3Forms accepted the live test and the browser displayed confirmation.");
