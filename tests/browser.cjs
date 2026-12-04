@@ -46,7 +46,25 @@ async function main() {
     assert.equal(await page.locator('#locationSelect option[value=""]').innerText(), "Select Area");
     assert.equal(await page.locator("#heroWhatsappCta").getAttribute("href"), "https://wa.me/12898863271");
     assert.match(await page.locator("#heroWhatsappCta").getAttribute("aria-label"), /WhatsApp/);
-    assert.equal((await page.locator(".whatsapp-button-label").innerText()).replace(/\s+/g, " "), "Call or text");
+    assert.equal((await page.locator("#heroPrimaryCta").innerText()).trim(), "Book a Call Today");
+    assert.equal((await page.locator(".whatsapp-button-label").innerText()).trim(), "Talk to us!");
+    assert.equal((await page.locator("#callbackTitle").innerText()).trim(), "Get a call back...");
+    assert.equal((await page.locator("#callbackSubtitle").innerText()).trim(), "No wait... We respond quickly!!!");
+    assert.ok((await page.locator("#heroPrimaryCta").getAttribute("class")).includes("bg-[color:var(--wash)]"));
+    assert.ok((await page.locator("#heroWhatsappCta").getAttribute("class")).includes("text-[color:var(--emerald)]"));
+    assert.ok((await page.locator(".whatsapp-button-label").getAttribute("class")).includes("font-black"));
+    assert.deepEqual(
+      await page.locator("#heroPrimaryCta, #heroWhatsappCta").evaluateAll((buttons) =>
+        buttons.map((button) => {
+          const style = getComputedStyle(button);
+          return { backgroundColor: style.backgroundColor, color: style.color, fontWeight: style.fontWeight };
+        })
+      ),
+      [
+        { backgroundColor: "rgb(244, 244, 243)", color: "rgb(82, 122, 104)", fontWeight: "900" },
+        { backgroundColor: "rgb(244, 244, 243)", color: "rgb(82, 122, 104)", fontWeight: "900" }
+      ]
+    );
     assert.equal(await page.locator(".christmas-sale-kicker").innerText(), "We serve Homes. Offices. Storefronts. Retails, Renovation Paint Jobs");
     assert.equal(await page.getByText("Explore Packages & Custom Quotes").count(), 0);
     assert.equal(await page.getByText("Chat on WhatsApp").count(), 0);

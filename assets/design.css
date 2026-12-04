@@ -294,6 +294,25 @@ button, input, select {
   background: #1DA851;
 }
 
+.font-black {
+  font-weight: 900;
+}
+
+#heroPrimaryCta[class~="bg-[color:var(--wash)]"],
+#heroWhatsappCta[class~="bg-[color:var(--wash)]"] {
+  background-color: var(--wash);
+  box-shadow: none;
+}
+
+#heroPrimaryCta[class~="text-[color:var(--emerald)]"],
+#heroWhatsappCta[class~="text-[color:var(--emerald)]"] {
+  color: var(--emerald);
+}
+
+#heroWhatsappCta .whatsapp-button-label {
+  color: var(--emerald);
+}
+
 .btn-dark {
   background: var(--ink);
   color: #FFFFFF;
