@@ -119,6 +119,7 @@
 }
 .christmas-sale-title.hero-headline { margin: 0; color: #fff8ed; }
 .christmas-sale-title span { color: #ffe19a; }
+.hero-badge[hidden] { display: none; }
 .badge-bolt svg { display: block; width: 15px; height: 15px; }
 .christmas-sale-message { max-width: 550px; margin-top: 8px; color: #fff4e6; font-size: .89rem; line-height: 1.5; }
 .christmas-hero-pricing { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
@@ -144,13 +145,132 @@
 .christmas-countdown[hidden],
 #christmasSaleOriginal[hidden],
 .christmas-ended-copy[hidden] { display: none; }
+@media (min-width: 960px) {
+  .hero-section { padding: 12px 0 20px; }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+    gap: 24px;
+    align-items: center;
+  }
+  .hero-copy { min-width: 0; }
+  .christmas-sale-hero {
+    margin: 0;
+    padding: clamp(20px, 2.2vw, 30px);
+  }
+  .christmas-sale-kicker { margin-bottom: 10px; }
+  .christmas-sale-title { font-size: clamp(2rem, 3.15vw, 2.75rem); }
+  .christmas-sale-message { margin-top: 10px; font-size: .92rem; }
+  .christmas-hero-pricing { gap: 11px; margin-top: 18px; }
+  .christmas-old-price { font-size: 1.15rem; }
+  .christmas-new-price { font-size: clamp(2.2rem, 3.4vw, 2.8rem); }
+  .christmas-price-note { font-size: .82rem; }
+  .christmas-sale-hero .hero-cta-row { gap: 10px; margin: 19px 0 0; }
+  .christmas-sale-hero .hero-cta-row #heroPrimaryCta { flex: 1 1 auto; }
+  .christmas-sale-hero .hero-cta-row #heroPrimaryCta {
+    min-height: 50px;
+    padding: 12px 16px;
+    font-size: .9rem;
+  }
+  .christmas-sale-hero .hero-cta-row .whatsapp-icon-btn {
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    min-height: 50px;
+    flex-direction: row;
+    align-self: stretch;
+    gap: 8px;
+    padding: 10px 13px;
+    border-radius: 12px;
+  }
+  .christmas-sale-hero .whatsapp-icon-btn svg { width: 22px; height: 22px; }
+  .christmas-sale-hero .whatsapp-button-label { color: #064E3B; white-space: nowrap; }
+  .callback-card {
+    width: 100%;
+    max-width: 460px;
+    justify-self: end;
+    padding: 16px;
+    border-radius: 18px;
+  }
+  .callback-head { margin-bottom: 10px; }
+  .callback-head h2 { margin-bottom: 2px; font-size: 1.18rem; }
+  .callback-head p { font-size: .78rem; line-height: 1.35; }
+  #callbackForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 10px;
+    align-items: end;
+  }
+  #callbackForm[hidden] { display: none; }
+  #callbackForm .form-field { margin: 0; }
+  #callbackForm .project-field,
+  #callbackForm .time-field,
+  #callbackForm #submitCallbackBtn,
+  #callbackForm .form-disclaimer,
+  #callbackForm #formError { grid-column: 1 / -1; }
+  #callbackForm .field-lbl { margin-bottom: 3px; font-size: .68rem; }
+  #callbackForm .field-control {
+    min-height: 38px;
+    padding: 7px 10px;
+    font-size: .84rem;
+  }
+  #callbackForm textarea.field-control {
+    min-height: 50px;
+    height: 50px;
+    line-height: 1.35;
+    resize: vertical;
+  }
+  #callbackForm .time-field { align-self: stretch; }
+  #callbackForm .window-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #callbackForm .time-option {
+    min-height: 38px;
+    gap: 5px;
+    padding: 5px 6px;
+    font-size: .69rem;
+  }
+  #callbackForm .time-option input { width: 13px; height: 13px; flex-basis: 13px; }
+  #callbackForm #submitCallbackBtn {
+    min-height: 40px;
+    padding: 9px 14px;
+    font-size: .88rem;
+  }
+  #callbackForm .form-disclaimer { margin-top: 0; font-size: .68rem; }
+}
 @media (max-width: 760px) {
+  .hero-section { padding-top: 12px; }
+  .christmas-sale-hero { padding: 14px; }
+  .christmas-sale-kicker { margin-bottom: 4px; font-size: .62rem; letter-spacing: .09em; }
+  .christmas-sale-message { margin-top: 5px; font-size: .82rem; line-height: 1.35; }
+  .christmas-hero-pricing { gap: 7px; margin-top: 7px; }
+  .hero-cta-row { margin-top: 8px; margin-bottom: 4px; }
+  .hero-cta-row #heroPrimaryCta {
+    min-height: 68px;
+    padding: 10px 14px;
+    font-size: .84rem;
+  }
+  .hero-cta-row .whatsapp-icon-btn {
+    flex: 0 0 68px;
+    width: 68px;
+    height: 68px;
+    min-height: 68px;
+    padding: 7px;
+    gap: 3px;
+    border-radius: 10px;
+  }
+  .hero-cta-row .whatsapp-icon-btn svg { width: 24px; height: 24px; }
+  .hero-cta-row .whatsapp-button-label { font-size: .58rem; line-height: 1.1; }
   .christmas-promo-inner { width: min(100% - 20px, 1232px); gap: 8px; }
   .christmas-promo-copy { gap: 6px; font-size: .7rem; }
   .christmas-countdown-label { display: none; }
   .christmas-promo-cta { padding: 7px 9px; font-size: .62rem; }
 }
 @media (max-width: 540px) {
+  .header-top-inner { gap: 6px; padding-block: 7px; }
+  .header-pill { min-height: 40px; }
+  .site-header .primary-nav a { min-height: 34px; padding-block: 5px; }
+  .header-quote { min-height: 38px; }
   .christmas-promo-inner { min-height: 67px; display: grid; grid-template-columns: 1fr auto; gap: 5px 8px; padding-block: 7px; }
   .christmas-promo-copy { grid-column: 1 / -1; justify-content: center; text-align: center; font-size: .68rem; }
   .christmas-promo-mark { width: 15px; height: 15px; flex-basis: 15px; }
@@ -164,6 +284,9 @@
   .christmas-countdown { gap: 2px; }
   .christmas-time-unit { min-width: 27px; padding-inline: 3px; }
   .christmas-promo-cta { padding-inline: 7px; font-size: .58rem; }
+  .christmas-sale-kicker { display: none; }
+  .christmas-sale-title { font-size: 1.4rem; }
+  .christmas-sale-hero { padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .christmas-promo-cta { transition: none; }

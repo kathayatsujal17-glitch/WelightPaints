@@ -1,8 +1,9 @@
 /* Painting services section — scoped so the existing page theme remains intact. */
 .painting-services {
-  grid-column: 1 / -1;
   scroll-margin-top: 120px;
   min-width: 0;
+  width: min(100% - 36px, 1180px);
+  margin: 0 auto;
   padding: clamp(30px, 5vw, 58px) 0 4px;
   border-top: 1px solid rgba(72, 69, 70, 0.13);
 }
