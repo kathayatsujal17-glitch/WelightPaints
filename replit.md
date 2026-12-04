@@ -10,6 +10,8 @@ Run `node scripts/configure-form.cjs && python3 -m http.server 5000 --bind 0.0.0
 
 Run `node --test tests/callback.test.cjs`.
 
+Run `npm run test:pages` to verify the public pages, navigation, location links, mobile menu, and responsive layouts.
+
 Run `npm run test:browser` with the preview workflow running to check the actual browser form against simulated provider responses. The browser test uses the environment's Chromium installation. `node tests/browser.cjs --live` additionally sends **one real test notification**, labeled as a connection test rather than a booking; use this only when authorized.
 
 ## Booking form

@@ -12,13 +12,14 @@
   <meta property="og:image" content="https://welightpaints.com/assets/images/living-room.jpg" />
   <meta property="og:locale" content="en_CA" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#1e293b" />
+  <meta name="theme-color" content="#f4f1ec" />
   <link rel="canonical" href="https://welightpaints.com/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/design.css" />
+  <link rel="stylesheet" href="assets/pages.css" />
   <script type="application/ld+json" id="jsonLdScript">{}</script>
 </head>
 <body>
@@ -37,14 +38,27 @@
         </span>
       </a>
 
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="index.html#packages">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="financing.html">Financing</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact us</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileNavigation" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
       <div class="header-actions">
-        <select class="location-select" id="locationSelect" aria-label="Select service location">
-          <option value="">Select Location</option>
+        <select class="location-select" id="locationSelect" aria-label="Locations">
+          <option value="">Locations</option>
         </select>
 
-        <a href="#callback-card" class="btn btn-cta" id="headerCtaBtn">Book a call</a>
+        <a href="#callback-card" class="btn btn-cta" id="headerCtaBtn">GET A QUOTE TODAY!</a>
       </div>
     </div>
+    <nav class="mobile-navigation" id="mobileNavigation" aria-label="Mobile navigation" hidden>
+      <a href="index.html#packages">Services</a><a href="gallery.html">Gallery</a><a href="financing.html">Financing</a><a href="about.html">About us</a><a href="contact.html">Contact us</a>
+    </nav>
   </header>
 
   <main id="top">
@@ -242,7 +256,7 @@
       </div>
       <div class="footer-bar">
         <span>© <span id="copyrightYear">2026</span> <span id="copyrightBrand">WeLight Paints</span>. All rights reserved.</span>
-        <span>Service Area: <strong id="footerCurrentCity">Select Location</strong></span>
+        <span><strong id="footerCurrentCity">Choose a location</strong></span>
       </div>
     </div>
   </footer>
@@ -272,7 +286,7 @@
         tagline: "SAME-DAY INTERIORS",
         promoPriceText: "$400/Room.",
         ctaPrimary: "Book a Call Today",
-        ctaHeader: "Book a call",
+        ctaHeader: "GET A QUOTE TODAY!",
         phone: "(289) 886-3271",
         email: "welightpaints@gmail.com",
         address: "4 Gillivary Dr",
@@ -309,7 +323,7 @@
       const homeDescription = metaDescription?.content || "";
 
       function renderLocationOptions() {
-        locationSelect.replaceChildren(new Option("Select Location", ""));
+        locationSelect.replaceChildren(new Option("Locations", ""));
         (seoCfg.cities || []).forEach((city) => {
           locationSelect.appendChild(new Option(city, city));
         });
@@ -323,7 +337,7 @@
           locationSelect.value = "";
           document.getElementById("heroBadgeText").textContent = "SAME-DAY PAINT JOB • RESIDENTIAL & COMMERCIAL";
           document.getElementById("clientCity").value = "";
-          document.getElementById("footerCurrentCity").textContent = "Select Location";
+          document.getElementById("footerCurrentCity").textContent = "Choose a location";
           document.title = homeTitle;
           if (metaDescription) metaDescription.setAttribute("content", homeDescription);
           document.getElementById("jsonLdScript").textContent = "{}";
@@ -618,5 +632,6 @@
       }
     })();
   </script>
+  <script src="assets/site.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ window.WELIGHT_CONTENT = {
     "name": "WeLight Paints",
     "tagline": "SAME-DAY INTERIORS",
     "promoPriceText": "$400/Room.",
-    "ctaHeader": "Book a call",
+    "ctaHeader": "GET A QUOTE TODAY!",
     "ctaPrimary": "Book a Call Today",
     "phone": "(289) 886-3271",
     "email": "welightpaints@gmail.com",

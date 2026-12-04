@@ -34,12 +34,13 @@ async function main() {
       await page.locator("#locationSelect option").evaluateAll((options) => options.map((option) => option.value)),
       ["", "Whitby", "Oshawa", "Ajax", "Pickering", "Toronto"]
     );
-    assert.equal(await page.locator("#footerCurrentCity").innerText(), "Select Location");
+    assert.equal(await page.locator("#footerCurrentCity").innerText(), "Choose a location");
     assert.equal(await page.locator("#heroBadgeText").innerText(), "SAME-DAY PAINT JOB • RESIDENTIAL & COMMERCIAL");
     assert.equal(await page.locator("#clientCity").inputValue(), "");
     assert.equal(await page.locator("#clientCity").getAttribute("placeholder"), "Select City");
     assert.equal(await page.locator(".hero-cta-row a").count(), 2);
-    assert.equal(await page.locator("#headerCtaBtn").innerText(), "Book a call");
+    assert.equal(await page.locator("#headerCtaBtn").innerText(), "GET A QUOTE TODAY!");
+    assert.equal(await page.locator('#locationSelect option[value=""]').innerText(), "Locations");
     assert.equal(await page.locator("#heroWhatsappCta").getAttribute("href"), "https://wa.me/12898863271");
     assert.match(await page.locator("#heroWhatsappCta").getAttribute("aria-label"), /WhatsApp/);
     assert.equal((await page.locator(".whatsapp-button-label").innerText()).replace(/\s+/g, " "), "Talk to us, Right now!");
@@ -85,7 +86,7 @@ async function main() {
     await page.locator("#locationSelect").selectOption("");
     assert.equal(await page.locator("#locationSelect").inputValue(), "");
     assert.equal(await page.locator("#clientCity").inputValue(), "");
-    assert.equal(await page.locator("#footerCurrentCity").innerText(), "Select Location");
+    assert.equal(await page.locator("#footerCurrentCity").innerText(), "Choose a location");
     assert.equal(await page.locator("#heroBadgeText").innerText(), "SAME-DAY PAINT JOB • RESIDENTIAL & COMMERCIAL");
     assert.equal(new URL(page.url()).hash, "");
     await page.locator("#locationSelect").selectOption("Whitby");
