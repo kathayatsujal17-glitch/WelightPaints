@@ -66,7 +66,7 @@ async function main() {
     }
     assert.equal(await page.locator("#projectDetails").getAttribute("required"), null);
     assert.equal(await page.locator('input[name="timeOfDay"]:checked').count(), 0);
-    await packageCard.getByRole("button", { name: "Book a Free Call Back (Same Day)" }).click();
+    await packageCard.getByRole("button", { name: "Book a Call Today" }).click();
     assert.equal(await page.locator("#clientName").evaluate((input) => input === document.activeElement), true);
     const bodyText = await page.locator("body").innerText();
     const displayedPrices = [...bodyText.matchAll(/\$\s*[\d,]+(?:\.\d{2})?/g)]

@@ -5,7 +5,7 @@ window.WELIGHT_CONTENT = {
     "tagline": "SAME-DAY INTERIORS",
     "promoPriceText": "$400/Room.",
     "ctaHeader": "Book a call",
-    "ctaPrimary": "Book a Free Call Back (Same Day)",
+    "ctaPrimary": "Book a Call Today",
     "phone": "(289) 886-3271",
     "email": "welightpaints@gmail.com",
     "address": "4 Gillivary Dr",
@@ -39,7 +39,7 @@ window.WELIGHT_CONTENT = {
         "Floor & furniture masking"
       ],
       "scopeValue": "1 Room Walls — $400 (Same-Day Promo)",
-      "ctaLabel": "Book a Free Call Back (Same Day)",
+      "ctaLabel": "Book a Call Today",
       "featured": true
     }
   ],
