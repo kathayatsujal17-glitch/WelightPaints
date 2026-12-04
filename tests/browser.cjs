@@ -45,6 +45,7 @@ async function main() {
     assert.equal(await page.locator("#heroWhatsappCta").getAttribute("href"), "https://wa.me/12898863271");
     assert.match(await page.locator("#heroWhatsappCta").getAttribute("aria-label"), /WhatsApp/);
     assert.equal((await page.locator(".whatsapp-button-label").innerText()).replace(/\s+/g, " "), "Talk to us, Right now!");
+    assert.equal(await page.locator(".christmas-sale-kicker").innerText(), "We serve Homes. Offices. Storefronts. Retails, Renovation Paint Jobs");
     assert.equal(await page.getByText("Explore Packages & Custom Quotes").count(), 0);
     assert.equal(await page.getByText("Chat on WhatsApp").count(), 0);
     assert.equal(await page.locator(".estimator-box").count(), 0);

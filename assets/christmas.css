@@ -108,7 +108,7 @@
   font-size: .73rem;
   font-weight: 800;
   letter-spacing: .13em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .christmas-sale-title {
   max-width: 680px;
