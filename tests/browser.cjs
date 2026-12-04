@@ -65,9 +65,20 @@ async function main() {
       const layout = await page.evaluate(() => {
         const bounds = (selector) => {
           const rect = document.querySelector(selector).getBoundingClientRect();
-          return { left: rect.left, right: rect.right, width: rect.width };
+          return {
+            left: rect.left,
+            right: rect.right,
+            top: rect.top,
+            bottom: rect.bottom,
+            width: rect.width,
+            height: rect.height
+          };
         };
         const header = document.querySelector(".header-inner");
+        const textFits = (selector) => {
+          const element = document.querySelector(selector);
+          return element.scrollWidth <= element.clientWidth + 1;
+        };
         return {
           pageWidth: document.documentElement.scrollWidth,
           viewportWidth: window.innerWidth,
@@ -77,11 +88,15 @@ async function main() {
           brandText: bounds("#brandNameText"),
           actions: bounds(".header-actions"),
           location: bounds("#locationPillBtn"),
-          cta: bounds("#headerCtaBtn")
+          cta: bounds("#headerCtaBtn"),
+          brandNameFits: textFits("#brandNameText"),
+          brandTaglineFits: textFits("#brandTaglineText"),
+          locationLabelFits: textFits("#activeLocationLabel"),
+          ctaTextFits: textFits("#headerCtaBtn")
         };
       });
-      assert.equal(layout.pageWidth, width, `horizontal page overflow at ${width}px`);
-      assert.ok(layout.headerScrollWidth <= layout.headerWidth, `header overflow at ${width}px`);
+      assert.ok(layout.pageWidth <= layout.viewportWidth, `Full page overflows horizontally at ${width}px.`);
+      assert.ok(layout.headerScrollWidth <= layout.headerWidth, `Header overflows at ${width}px.`);
       for (const [name, item] of Object.entries({
         brand: layout.brand,
         brandText: layout.brandText,
@@ -89,18 +104,33 @@ async function main() {
         location: layout.location,
         cta: layout.cta
       })) {
-        assert.ok(item.left >= -1 && item.right <= width + 1, `${name} out of viewport at ${width}px: ${JSON.stringify(item)}`);
+        assert.ok(item.left >= -1 && item.right <= width + 1, `${name} is outside the viewport at ${width}px.`);
       }
-      assert.ok(layout.brandText.left >= layout.brand.left && layout.brandText.right <= layout.brand.right, `brand text is clipped at ${width}px`);
-      assert.ok(layout.location.right <= layout.cta.left, `location selector overlaps booking CTA at ${width}px`);
-      assert.ok(layout.cta.width >= 120, `booking CTA is too small to read at ${width}px`);
+      assert.ok(layout.brandText.left >= layout.brand.left && layout.brandText.right <= layout.brand.right, `Brand text is clipped at ${width}px.`);
+      assert.ok(layout.location.right <= layout.cta.left, `Location picker overlaps the booking CTA at ${width}px.`);
+      assert.ok(layout.cta.width >= 120, `Booking CTA is too small to read at ${width}px.`);
+      for (const [name, bounds] of [["brand", layout.brand], ["location picker", layout.location], ["booking CTA", layout.cta]]) {
+        assert.ok(bounds.height >= 36, `${name} is too small to use at ${width}px.`);
+      }
+      assert.ok(layout.brandNameFits && layout.brandTaglineFits, `Brand text is clipped at ${width}px.`);
+      assert.ok(layout.locationLabelFits, `Location label is clipped at ${width}px.`);
+      assert.ok(layout.ctaTextFits, `Booking CTA text is clipped at ${width}px.`);
+      assert.equal(await page.locator("a.brand").getAttribute("href"), "https://welightpaints.com/");
+      assert.equal(await page.locator("#headerCtaBtn").getAttribute("href"), "#callback-card");
 
       await page.locator("#locationPillBtn").click();
+      assert.equal(await page.locator("#locationPopover").isVisible(), true, `Location picker did not open at ${width}px.`);
       const popover = await page.locator("#locationPopover").boundingBox();
-      assert.ok(popover && popover.x >= -1 && popover.x + popover.width <= width + 1, `location picker is clipped at ${width}px`);
+      assert.ok(popover && popover.x >= -1 && popover.x + popover.width <= width + 1, `Location picker is clipped at ${width}px.`);
       await page.locator("#locationPillBtn").click();
-      console.log(`PASS: ${width}px header controls are readable and the entire page fits without horizontal overflow.`);
+      await page.locator("#headerCtaBtn").click();
+      assert.equal(new URL(page.url()).hash, "#callback-card");
+      console.log(`PASS: ${width}px header links are readable and usable, and the full page fits without horizontal overflow.`);
     }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const formBounds = await page.locator("#callbackForm").boundingBox();
+    assert.ok(formBounds && formBounds.x >= 0 && formBounds.x + formBounds.width <= 391);
     assert.deepEqual(errors, []);
     console.log("PASS: no browser JavaScript errors occurred.");
   } finally {
