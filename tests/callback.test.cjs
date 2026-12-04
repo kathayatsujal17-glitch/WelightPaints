@@ -59,6 +59,7 @@ function setup({
     currentCity: "Whitby", currentProperty: "Residential Home", currentWindow: "Morning",
     callbackForm: node("callbackForm"), callbackSuccess: node("callbackSuccess"),
     AbortSignal,
+    URLSearchParams,
     document: {
       getElementById: node,
       createElement: createNode,
@@ -66,7 +67,7 @@ function setup({
       querySelectorAll: () => []
     },
     fetch: async (url, options) => {
-      calls.push({ url, body: JSON.parse(options.body) });
+      calls.push({ url, body: Object.fromEntries(new URLSearchParams(options.body)) });
       if (nextResponse instanceof Error) throw nextResponse;
       return {
         ok: nextResponse.ok,

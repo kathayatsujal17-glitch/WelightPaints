@@ -520,22 +520,22 @@
         let providerFailureMessage = "";
         let providerStatus = 0;
         try {
+          const submission = new URLSearchParams({
+            access_key: web3formsKey,
+            subject: `New Callback Request (${refId}) from ${name}`,
+            from_name: brand.name,
+            name, phone, city, postal,
+            property: currentProperty,
+            package: scope,
+            window: currentWindow,
+            ask_before_execute: "Confirmed",
+            ref: refId
+          });
           const res = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            headers: { "Accept": "application/json" },
             signal: AbortSignal.timeout(20000),
-            body: JSON.stringify({
-              access_key: web3formsKey,
-              subject: `New Callback Request (${refId}) from ${name}`,
-              from_name: brand.name,
-              name, phone, city, postal,
-              property: currentProperty,
-              package: scope,
-              window: currentWindow,
-              ask_before_execute: "Confirmed",
-              botcheck: false,
-              ref: refId
-            })
+            body: submission
           });
           providerStatus = res.status;
           const result = await res.json();

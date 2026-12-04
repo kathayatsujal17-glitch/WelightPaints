@@ -12,6 +12,7 @@ async function main() {
     const page = await browser.newPage();
     const errors = [];
     const requestBodies = [];
+    const requestContentTypes = [];
     page.on("pageerror", () => errors.push("Browser JavaScript error"));
     const captchaRequests = [];
     page.on("request", (request) => {
@@ -71,7 +72,8 @@ async function main() {
     let apiCalls = 0;
     await page.route("https://api.web3forms.com/submit", async (route) => {
       apiCalls++;
-      requestBodies.push(route.request().postDataJSON());
+      requestBodies.push(Object.fromEntries(new URLSearchParams(route.request().postData() || "")));
+      requestContentTypes.push(route.request().headers()["content-type"]);
       await route.fulfill({
         status: 400,
         contentType: "application/json",
@@ -87,12 +89,14 @@ async function main() {
     assert.equal(await page.locator("#callbackSuccess").isVisible(), false);
     assert.equal(await page.locator("#submitCallbackBtn").isEnabled(), true);
     assert.equal(Object.hasOwn(requestBodies[0], "h-captcha-response"), false);
+    assert.match(requestContentTypes[0], /^application\/x-www-form-urlencoded/);
     console.log("PASS: submission needs no CAPTCHA, and provider rejection keeps the form available for retry.");
 
     await page.unroute("https://api.web3forms.com/submit");
     await page.route("https://api.web3forms.com/submit", async (route) => {
       apiCalls++;
-      requestBodies.push(route.request().postDataJSON());
+      requestBodies.push(Object.fromEntries(new URLSearchParams(route.request().postData() || "")));
+      requestContentTypes.push(route.request().headers()["content-type"]);
       await route.fulfill({ status: 200, contentType: "application/json", body: '{"success":true}' });
     });
     await page.locator("#submitCallbackBtn").click();
@@ -100,6 +104,7 @@ async function main() {
     assert.match(await page.locator("#callbackSuccess").innerText(), /Request sent successfully!/);
     assert.equal(await page.locator("#callbackForm").isVisible(), false);
     assert.equal(Object.hasOwn(requestBodies[1], "h-captcha-response"), false);
+    assert.match(requestContentTypes[1], /^application\/x-www-form-urlencoded/);
     await page.locator("#newCallbackBtn").click();
     assert.equal(await page.locator("#callbackForm").isVisible(), true);
     assert.equal(apiCalls, 2);
