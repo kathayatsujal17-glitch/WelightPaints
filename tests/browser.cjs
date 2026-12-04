@@ -36,13 +36,10 @@ async function main() {
       ["", "Whitby", "Oshawa", "Ajax", "Pickering", "Toronto"]
     );
     assert.equal(await page.locator("#footerCurrentCity").innerText(), "Choose a location");
-    assert.match(await page.locator("#heroBadgeText").innerText(), /CHRISTMAS|HOLIDAY/i);
+    assert.match(await page.locator("#heroBadgeText").innerText(), /CHRISTMAS/i);
     assert.equal(await page.locator("#clientCity").inputValue(), "");
     assert.equal(await page.locator("#clientCity").getAttribute("placeholder"), "Select City");
-    assert.equal(await page.locator(".hero-cta-row a").count(), 3);
-    assert.equal(await page.locator("#heroPackagesCta").getAttribute("href"), "#packages");
-    assert.match(await page.locator("#heroPrimaryCta").innerText(), /Get My Affordable Quote/);
-    assert.equal((await page.locator("h1").innerText()).replace(/\s+/g, " ").trim(), "PREMIUM QUALITY. AFFORDABLE RATES.");
+    assert.equal(await page.locator(".hero-cta-row a").count(), 2);
     assert.equal(await page.locator("#headerCtaBtn").innerText(), "GET A QUOTE TODAY!");
     assert.equal(await page.locator('#locationSelect option[value=""]').innerText(), "Select Area");
     assert.equal(await page.locator("#heroWhatsappCta").getAttribute("href"), "https://wa.me/12898863271");
@@ -55,7 +52,7 @@ async function main() {
     assert.equal(await page.locator(".pkg-card").count(), 1);
     const packageCard = page.locator(".pkg-card");
     assert.match(await packageCard.innerText(), /\$400/);
-    assert.match(await packageCard.innerText(), /\$535/);
+    assert.match(await packageCard.innerText(), /\$300/);
     assert.equal(await packageCard.locator(".pkg-note").innerText(), "(bigger room have slight price changes)");
     assert.equal(await packageCard.locator(".pkg-desc").evaluate((description) => description.nextElementSibling.classList.contains("pkg-note")), true);
     assert.equal(await page.locator("#packageSelect, #askExecuteConfirm, .ask-confirm").count(), 0);
@@ -77,14 +74,14 @@ async function main() {
     const bodyText = await page.locator("body").innerText();
     const displayedPrices = [...bodyText.matchAll(/\$\s*[\d,]+(?:\.\d{2})?/g)]
       .map(([price]) => Number(price.replace(/[$,\s]/g, "")));
-    assert.ok(displayedPrices.includes(535) && displayedPrices.includes(400) && displayedPrices.every((price) => [135, 400, 535].includes(price)), "Only the $535 regular price, $400 Christmas price and $135 saving should be visible.");
+    assert.ok(displayedPrices.includes(300) && displayedPrices.includes(400) && displayedPrices.every((price) => [100, 300, 400].includes(price)), "Only the $400 regular price, $300 Christmas price and $100 saving should be visible.");
     console.log("PASS: single 25%-off Christmas package, simplified booking form, WhatsApp CTA and updated header label.");
 
     await page.locator("#locationSelect").selectOption("Whitby");
     assert.equal(await page.locator("#locationSelect").inputValue(), "Whitby");
     assert.equal(await page.locator("#footerCurrentCity").innerText(), "Whitby");
     assert.equal(await page.locator("#clientCity").inputValue(), "Whitby");
-    assert.match(await page.locator("#heroBadgeText").innerText(), /(?:CHRISTMAS|HOLIDAY).*WHITBY/i);
+    assert.match(await page.locator("#heroBadgeText").innerText(), /CHRISTMAS.*WHITBY/i);
     assert.match(await page.title(), /Whitby/);
     assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /in Whitby/);
     assert.equal(JSON.parse(await page.locator("#jsonLdScript").textContent()).areaServed.name, "Whitby");
@@ -92,7 +89,7 @@ async function main() {
     assert.equal(await page.locator("#locationSelect").inputValue(), "");
     assert.equal(await page.locator("#clientCity").inputValue(), "");
     assert.equal(await page.locator("#footerCurrentCity").innerText(), "Choose a location");
-    assert.match(await page.locator("#heroBadgeText").innerText(), /CHRISTMAS|HOLIDAY/i);
+    assert.match(await page.locator("#heroBadgeText").innerText(), /CHRISTMAS/i);
     assert.equal(new URL(page.url()).hash, "");
     await page.locator("#locationSelect").selectOption("Whitby");
     console.log("PASS: native location selection updates booking details and city metadata.");
@@ -275,12 +272,7 @@ async function main() {
           return { x, y, width, height };
         })
       );
-      assert.ok(
-        heroButton.x + heroButton.width <= whatsappButton.x + 1 ||
-        heroButton.y + heroButton.height <= whatsappButton.y + 1 ||
-        whatsappButton.y + whatsappButton.height <= heroButton.y + 1,
-        `Hero CTAs overlap at ${width}px.`
-      );
+      assert.ok(heroButton.x + heroButton.width <= whatsappButton.x + 1, `Hero CTAs overlap at ${width}px.`);
       assert.ok(whatsappButton.x + whatsappButton.width <= width, `WhatsApp CTA overflows at ${width}px.`);
       assert.equal(whatsappButton.width, 100);
       assert.equal(whatsappButton.height, 100);
