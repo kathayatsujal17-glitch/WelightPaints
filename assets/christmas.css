@@ -154,9 +154,14 @@
   }
   .hero-copy { min-width: 0; }
   .christmas-sale-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 158px;
+    align-items: center;
+    column-gap: 18px;
     margin: 0;
     padding: clamp(20px, 2.2vw, 30px);
   }
+  .package-offer-copy { min-width: 0; }
   .christmas-sale-kicker { margin-bottom: 10px; }
   .christmas-sale-title { font-size: clamp(2rem, 3.15vw, 2.75rem); }
   .christmas-sale-message { margin-top: 10px; font-size: .92rem; }
@@ -164,20 +169,31 @@
   .christmas-old-price { font-size: 1.15rem; }
   .christmas-new-price { font-size: clamp(2.2rem, 3.4vw, 2.8rem); }
   .christmas-price-note { font-size: .82rem; }
-  .christmas-sale-hero .hero-cta-row { gap: 10px; margin: 19px 0 0; }
-  .christmas-sale-hero .hero-cta-row #heroPrimaryCta { flex: 1 1 auto; }
+  .christmas-sale-hero .hero-cta-row {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+  }
   .christmas-sale-hero .hero-cta-row #heroPrimaryCta {
+    flex: 0 0 auto;
+    width: 100%;
     min-height: 50px;
     padding: 12px 16px;
     font-size: .9rem;
   }
   .christmas-sale-hero .hero-cta-row .whatsapp-icon-btn {
     flex: 0 0 auto;
-    width: auto;
+    width: 100%;
     height: auto;
     min-height: 50px;
     flex-direction: row;
-    align-self: stretch;
+    align-self: auto;
     gap: 8px;
     padding: 10px 13px;
     border-radius: 12px;
@@ -240,6 +256,7 @@
 }
 @media (max-width: 760px) {
   .hero-section { padding-top: 12px; }
+  .christmas-sale-hero { display: block; }
   .christmas-sale-hero { padding: 14px; }
   .christmas-sale-kicker { margin-bottom: 4px; font-size: .62rem; letter-spacing: .09em; }
   .christmas-sale-message { margin-top: 5px; font-size: .82rem; line-height: 1.35; }

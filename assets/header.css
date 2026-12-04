@@ -188,6 +188,12 @@
   transition: background-color .16s ease;
 }
 .header-quote:hover { background: #d86617; }
+.header-cta-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 10px;
+}
 .site-header #headerCtaBtn {
   min-width: 238px;
   padding: 0 25px;
@@ -198,6 +204,25 @@
   letter-spacing: .045em;
 }
 .site-header #headerCtaBtn:hover { background: #d86617; }
+.header-whatsapp {
+  min-width: 150px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: 0;
+  background: #25d366;
+  color: #064e3b;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .16s ease;
+}
+.header-whatsapp:hover { background: #1fba59; }
+.header-whatsapp svg { width: 20px; height: 20px; flex: 0 0 20px; }
 .site-header a:focus-visible,
 .site-header select:focus-visible {
   outline: 3px solid #e87722;
@@ -226,7 +251,21 @@
     padding: 8px 5px;
     font-size: .68rem;
   }
-  .header-quote { grid-column: 1 / -1; min-height: 46px; }
+  .header-cta-group {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 6px 12px;
+  }
+  .site-header #headerCtaBtn,
+  .header-whatsapp {
+    min-width: 0;
+    min-height: 46px;
+    padding-inline: 8px;
+    font-size: .7rem;
+  }
+  .site-header #headerCtaBtn { grid-column: auto; }
 }
 @media (max-width: 620px) {
   .header-top-inner,
@@ -247,7 +286,11 @@
   .location-select { max-width: 114px; font-size: .73rem; }
   .header-nav-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-header .primary-nav a { min-height: 42px; font-size: .67rem; letter-spacing: .045em; }
-  .header-quote { grid-column: 1 / -1; min-height: 44px; font-size: .73rem; }
+  .header-cta-group { gap: 7px; padding: 6px 8px; }
+  .site-header #headerCtaBtn,
+  .header-whatsapp { min-height: 44px; font-size: .68rem; }
+  .header-whatsapp { gap: 5px; }
+  .header-whatsapp svg { width: 18px; height: 18px; flex-basis: 18px; }
 }
 @media (max-width: 360px) {
   .header-top-inner,
@@ -257,6 +300,9 @@
   .header-pill-value { font-size: .67rem; }
   .location-select { max-width: 100px; font-size: .68rem; }
   .site-header .primary-nav a { font-size: .62rem; }
+  .header-cta-group { gap: 5px; padding-inline: 5px; }
+  .site-header #headerCtaBtn,
+  .header-whatsapp { padding-inline: 5px; font-size: .62rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-header *, .site-header *::before, .site-header *::after {

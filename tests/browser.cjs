@@ -41,10 +41,12 @@ async function main() {
     assert.equal(await page.locator("#clientCity").getAttribute("placeholder"), "Select City");
     assert.equal(await page.locator(".hero-cta-row a").count(), 2);
     assert.equal(await page.locator("#headerCtaBtn").innerText(), "GET A QUOTE TODAY!");
+    assert.equal(await page.locator("#headerWhatsappCta").getAttribute("href"), "https://wa.me/12898863271");
+    assert.equal((await page.locator("#headerWhatsappCta").innerText()).trim(), "Call or text");
     assert.equal(await page.locator('#locationSelect option[value=""]').innerText(), "Select Area");
     assert.equal(await page.locator("#heroWhatsappCta").getAttribute("href"), "https://wa.me/12898863271");
     assert.match(await page.locator("#heroWhatsappCta").getAttribute("aria-label"), /WhatsApp/);
-    assert.equal((await page.locator(".whatsapp-button-label").innerText()).replace(/\s+/g, " "), "Talk to us, Right now!");
+    assert.equal((await page.locator(".whatsapp-button-label").innerText()).replace(/\s+/g, " "), "Call or text");
     assert.equal(await page.locator(".christmas-sale-kicker").innerText(), "We serve Homes. Offices. Storefronts. Retails, Renovation Paint Jobs");
     assert.equal(await page.getByText("Explore Packages & Custom Quotes").count(), 0);
     assert.equal(await page.getByText("Chat on WhatsApp").count(), 0);
@@ -248,6 +250,7 @@ async function main() {
           actions: bounds(".header-tools"),
           location: bounds(".location-pill"),
           cta: bounds("#headerCtaBtn"),
+           headerWhatsapp: bounds("#headerWhatsappCta"),
           brandNameFits: textFits("#brandNameText"),
           brandTaglineFits: textFits("#brandTaglineText"),
           locationLabelFits: textFits("#locationSelect"),
@@ -261,7 +264,8 @@ async function main() {
         brandText: layout.brandText,
         actions: layout.actions,
         location: layout.location,
-        cta: layout.cta
+        cta: layout.cta,
+        headerWhatsApp: layout.headerWhatsapp
       })) {
         assert.ok(item.left >= -1 && item.right <= width + 1, `${name} is outside the viewport at ${width}px.`);
       }
@@ -277,6 +281,12 @@ async function main() {
       assert.ok(layout.brandNameFits && layout.brandTaglineFits, `Brand text is clipped at ${width}px.`);
       assert.ok(layout.locationLabelFits, `Location label is clipped at ${width}px.`);
       assert.ok(layout.ctaTextFits, `Booking CTA text is clipped at ${width}px.`);
+      assert.ok(
+        layout.cta.bottom <= layout.headerWhatsapp.top + 1 || layout.headerWhatsapp.bottom <= layout.cta.top + 1 || Math.abs(layout.cta.top - layout.headerWhatsapp.top) <= 1,
+        `Header quote and WhatsApp CTAs should remain aligned at ${width}px.`
+      );
+      assert.ok(layout.headerWhatsapp.width >= 100 && layout.headerWhatsapp.height >= 36, `Header WhatsApp CTA is too small at ${width}px.`);
+      assert.ok(await page.locator("#headerWhatsappCta span").evaluate((label) => label.scrollWidth <= label.clientWidth + 1), `Header WhatsApp label is clipped at ${width}px.`);
       const [heroButton, whatsappButton] = await page.evaluate(() =>
         ["heroPrimaryCta", "heroWhatsappCta"].map((id) => {
           const { x, y, width, height } = document.getElementById(id).getBoundingClientRect();
@@ -306,7 +316,7 @@ async function main() {
       const fold = await page.evaluate(() => {
         const bounds = (selector) => {
           const rect = document.querySelector(selector).getBoundingClientRect();
-          return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right, height: rect.height };
+          return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right, width: rect.width, height: rect.height };
         };
         return {
           hero: bounds(".hero-section"),
@@ -315,6 +325,10 @@ async function main() {
           price: bounds(".christmas-hero-pricing"),
           primary: bounds("#heroPrimaryCta"),
           whatsapp: bounds("#heroWhatsappCta"),
+          offerCopy: bounds(".package-offer-copy"),
+          actionRow: bounds(".hero-cta-row"),
+          headerQuote: bounds("#headerCtaBtn"),
+          headerWhatsapp: bounds("#headerWhatsappCta"),
           servicesInsideHero: document.querySelector(".hero-grid #painting-services") !== null,
           heroColumns: getComputedStyle(document.querySelector(".hero-grid")).gridTemplateColumns
         };
@@ -322,7 +336,11 @@ async function main() {
       assert.ok(fold.hero.bottom <= height + 1, `Main offer and form must fit within ${width}×${height}; hero ends at ${fold.hero.bottom}px.`);
       assert.ok(fold.form.bottom <= height + 1, `Booking form must fit within ${width}×${height}.`);
       assert.ok(fold.sale.left < fold.form.left, "Package offer belongs in the left column.");
-      assert.ok(fold.primary.top >= fold.price.bottom - 1 && fold.whatsapp.top >= fold.price.bottom - 1, "Both CTAs must appear directly below the package price.");
+      assert.ok(fold.offerCopy.right <= fold.actionRow.left + 1, "The stacked CTA pair must sit to the right of the package copy.");
+      assert.ok(fold.actionRow.right <= fold.sale.right + 1, "The CTA pair must remain attached to the package card.");
+      assert.ok(fold.whatsapp.top >= fold.primary.bottom - 1, "The package card CTAs must stack vertically.");
+      assert.ok(Math.abs(fold.primary.width - fold.whatsapp.width) <= 1, "Both package card CTAs must have the same width.");
+      assert.ok(Math.abs(fold.headerQuote.top - fold.headerWhatsapp.top) <= 1, "The header quote and WhatsApp CTAs must share a line.");
       assert.equal(fold.servicesInsideHero, false, "Secondary services should follow the first-screen hero.");
       assert.equal(await page.locator("#callbackForm input[required], #callbackForm textarea").count() >= 5, true);
     }
