@@ -20,7 +20,7 @@ async function main() {
     await page.clock.setFixedTime(new Date("2026-12-04T12:00:00-05:00"));
     await page.goto(`${origin}/`);
     const section = page.locator("#reviews");
-    assert.equal(await page.evaluate(() => document.querySelector("main").lastElementChild.id), "reviews");
+    assert.equal(await section.evaluate((el) => el.nextElementSibling.id), "visualizer");
     assert.equal(await page.evaluate(() => document.querySelector("main").nextElementSibling.tagName), "FOOTER");
     assert.equal(await section.getByRole("heading", { name: "Read About What Our Customers Have To Say About Their Painting Experiences With Us!", exact: true }).count(), 1);
     const promo = section.locator("#reviewsSaleBanner");
@@ -62,7 +62,7 @@ async function main() {
     await page.evaluate(() => window.WELIGHT_CHRISTMAS.update());
     assert.doesNotMatch(await page.locator("#reviewsSaleBanner").innerText(), /25%|15%/);
     assert.deepEqual(errors, []);
-    console.log("PASS: exact reviews, five-star labels, pre-footer placement, responsive layout, whole featured link, real /reviews page, nested location routing and expired banner.");
+    console.log("PASS: exact reviews, five-star labels, placement before the visualizer, responsive layout, whole featured link, real /reviews page, nested location routing and expired banner.");
   } finally {
     await browser.close();
   }
