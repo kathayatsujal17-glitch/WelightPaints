@@ -424,12 +424,23 @@ button, input, select {
 }
 
 .hero-cta-row .whatsapp-icon-btn {
-  flex: 0 0 56px;
-  width: 56px;
-  height: 56px;
-  padding: 12px;
+  flex: 0 0 100px;
+  width: 100px;
+  height: 100px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
   border-radius: 12px;
   align-self: center;
+}
+
+.whatsapp-button-label {
+  color: #064E3B;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
 }
 
 .whatsapp-icon-btn svg {

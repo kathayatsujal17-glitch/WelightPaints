@@ -42,6 +42,7 @@ async function main() {
     assert.equal(await page.locator("#headerCtaBtn").innerText(), "Book a call");
     assert.equal(await page.locator("#heroWhatsappCta").getAttribute("href"), "https://wa.me/12898863271");
     assert.match(await page.locator("#heroWhatsappCta").getAttribute("aria-label"), /WhatsApp/);
+    assert.equal((await page.locator(".whatsapp-button-label").innerText()).replace(/\s+/g, " "), "Talk to us, Right now!");
     assert.equal(await page.getByText("Explore Packages & Custom Quotes").count(), 0);
     assert.equal(await page.getByText("Chat on WhatsApp").count(), 0);
     assert.equal(await page.locator(".estimator-box").count(), 0);
@@ -267,8 +268,8 @@ async function main() {
       );
       assert.ok(heroButton.x + heroButton.width <= whatsappButton.x + 1, `Hero CTAs overlap at ${width}px.`);
       assert.ok(whatsappButton.x + whatsappButton.width <= width, `WhatsApp CTA overflows at ${width}px.`);
-      assert.equal(whatsappButton.width, 56);
-      assert.equal(whatsappButton.height, 56);
+      assert.equal(whatsappButton.width, 100);
+      assert.equal(whatsappButton.height, 100);
       assert.ok(Math.abs((heroButton.y + heroButton.height / 2) - (whatsappButton.y + whatsappButton.height / 2)) <= 1, `Hero CTAs are not on the same line at ${width}px.`);
       assert.equal(await page.locator("a.brand").getAttribute("href"), "https://welightpaints.com/");
       assert.equal(await page.locator("#headerCtaBtn").getAttribute("href"), "#callback-card");
