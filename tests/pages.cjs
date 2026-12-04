@@ -12,8 +12,9 @@ async function main() {
   try {
     const page = await browser.newPage();
     page.on("pageerror", () => errors.push("Page script error"));
-    const navigation = ["SERVICES", "GALLERY", "FINANCING", "ABOUT US", "CONTACT US"];
-    for (const path of ["/", "/gallery.html", "/about.html", "/contact.html", "/financing.html"]) {
+    const navigation = ["SERVICES", "GALLERY", "ABOUT US", "CONTACT US"];
+    assert.equal((await page.request.get(`${origin}/financing.html`)).status(), 404);
+    for (const path of ["/", "/gallery.html", "/about.html", "/contact.html"]) {
       await page.setViewportSize({ width: 1440, height: 1000 });
       const response = await page.goto(`${origin}${path}`);
       assert.equal(response.status(), 200, path);
@@ -59,6 +60,7 @@ async function main() {
         }
       }
       assert.equal(await page.locator('.site-header a[href="tel:+12898863271"]').count(), 1);
+      assert.equal(await page.getByRole("link", { name: /financing/i }).count(), 0);
       assert.doesNotMatch(await page.locator(".site-header").innerText(), /PaintersPlus|HGTV|MCGILLIVRAYS|647-496-1914/i);
       if (path === "/gallery.html") assert.match(await page.locator("main").innerText(), /inspiration/i);
       if (path === "/contact.html") {

@@ -84,8 +84,6 @@ body { background: linear-gradient(115deg, #f4f4f3 0%, #efedf1 58%, #e8e4f0 100%
 .service-note { padding: 26px; border-left: 2px solid var(--orange); align-self: start; color: #5e6266; line-height: 1.75; }
 .service-note .eyebrow { margin-bottom: 12px; }
 .page-cta { display: inline-flex; margin-top: 25px; }
-.financing-panel { max-width: 780px; padding: clamp(26px,5vw,58px); background: rgba(251,250,247,.8); border: 1px solid rgba(75,72,72,.13); }
-.financing-panel p { color: #5f6468; line-height: 1.8; margin-top: 13px; }
 .site-footer { background: #34393d; color: #f2efeb; }
 .site-footer h4 { color: #d6a88d; }
 .site-footer p, .footer-link-btn { color: #d8d9d8; }

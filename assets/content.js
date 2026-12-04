@@ -2,7 +2,7 @@
 window.WELIGHT_CONTENT = {
   "brand": {
     "name": "WeLight Paints",
-    "tagline": "SAME-DAY INTERIORS",
+    "tagline": "Same-day Interiors & Exteriors",
     "promoPriceText": "$400/Room.",
     "ctaHeader": "GET A QUOTE TODAY!",
     "ctaPrimary": "Book a Call Today",
