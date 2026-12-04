@@ -20,7 +20,7 @@ async function main() {
       await page.locator("#locationSelect option").last().waitFor({ state: "attached" });
       assert.match(await page.locator("a.brand").innerText(), /WeLight Paints/);
       assert.equal(await page.locator("#headerCtaBtn").innerText(), "GET A QUOTE TODAY!");
-      assert.equal(await page.locator('#locationSelect option[value=""]').innerText(), "Locations");
+      assert.equal(await page.locator('#locationSelect option[value=""]').innerText(), "Select Area");
       assert.equal(await page.locator("#locationSelect option").count(), 6);
       for (const label of navigation) {
         const link = page.locator(".site-header nav").getByRole("link", { name: new RegExp(`^${label}$`, "i") });
@@ -48,18 +48,18 @@ async function main() {
         assert.ok(layout.width <= layout.viewport, `${path} overflows at ${width}px`);
         assert.ok(layout.brandLeft >= 0 && layout.brandRight <= width, `${path} logo clipped at ${width}px`);
         assert.ok(layout.ctaLeft >= 0 && layout.ctaRight <= width, `${path} quote button clipped at ${width}px`);
-        if (width <= 1100) {
-          const toggle = page.locator(".menu-toggle");
-          await toggle.click();
-          assert.equal(await toggle.getAttribute("aria-expanded"), "true");
-          for (const label of navigation) {
-            assert.equal(await page.locator("#mobileNavigation").getByRole("link", { name: new RegExp(`^${label}$`, "i") }).isVisible(), true);
-          }
-          await page.keyboard.press("Escape");
-          assert.equal(await toggle.getAttribute("aria-expanded"), "false");
-          assert.equal(await toggle.evaluate((button) => button === document.activeElement), true);
+        for (const label of navigation) {
+          const link = page.locator(".site-header nav").getByRole("link", { name: new RegExp(`^${label}$`, "i") });
+          assert.equal(await link.isVisible(), true);
+          const readable = await link.evaluate((el) => {
+            const r = el.getBoundingClientRect();
+            return r.left >= 0 && r.right <= innerWidth + 1 && el.scrollWidth <= el.clientWidth + 1;
+          });
+          assert.equal(readable, true, `${path}: ${label} clipped at ${width}px`);
         }
       }
+      assert.equal(await page.locator('.site-header a[href="tel:+12898863271"]').count(), 1);
+      assert.doesNotMatch(await page.locator(".site-header").innerText(), /PaintersPlus|HGTV|MCGILLIVRAYS|647-496-1914/i);
       if (path === "/gallery.html") assert.match(await page.locator("main").innerText(), /inspiration/i);
       if (path === "/contact.html") {
         assert.equal(await page.locator('main a[href="tel:+12898863271"]').count() > 0, true);

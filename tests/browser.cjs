@@ -40,7 +40,7 @@ async function main() {
     assert.equal(await page.locator("#clientCity").getAttribute("placeholder"), "Select City");
     assert.equal(await page.locator(".hero-cta-row a").count(), 2);
     assert.equal(await page.locator("#headerCtaBtn").innerText(), "GET A QUOTE TODAY!");
-    assert.equal(await page.locator('#locationSelect option[value=""]').innerText(), "Locations");
+    assert.equal(await page.locator('#locationSelect option[value=""]').innerText(), "Select Area");
     assert.equal(await page.locator("#heroWhatsappCta").getAttribute("href"), "https://wa.me/12898863271");
     assert.match(await page.locator("#heroWhatsappCta").getAttribute("aria-label"), /WhatsApp/);
     assert.equal((await page.locator(".whatsapp-button-label").innerText()).replace(/\s+/g, " "), "Talk to us, Right now!");
@@ -220,7 +220,7 @@ async function main() {
             height: rect.height
           };
         };
-        const header = document.querySelector(".header-inner");
+        const header = document.querySelector(".header-top-inner");
         const textFits = (selector) => {
           const element = document.querySelector(selector);
           return element.scrollWidth <= element.clientWidth + 1;
@@ -232,8 +232,8 @@ async function main() {
           headerScrollWidth: header.scrollWidth,
           brand: bounds("a.brand"),
           brandText: bounds("#brandNameText"),
-          actions: bounds(".header-actions"),
-          location: bounds("#locationSelect"),
+          actions: bounds(".header-tools"),
+          location: bounds(".location-pill"),
           cta: bounds("#headerCtaBtn"),
           brandNameFits: textFits("#brandNameText"),
           brandTaglineFits: textFits("#brandTaglineText"),
@@ -253,7 +253,10 @@ async function main() {
         assert.ok(item.left >= -1 && item.right <= width + 1, `${name} is outside the viewport at ${width}px.`);
       }
       assert.ok(layout.brandText.left >= layout.brand.left && layout.brandText.right <= layout.brand.right, `Brand text is clipped at ${width}px.`);
-      assert.ok(layout.location.right <= layout.cta.left, `Location picker overlaps the booking CTA at ${width}px.`);
+      assert.ok(
+        layout.location.right <= layout.cta.left || layout.location.bottom <= layout.cta.top,
+        `Location picker overlaps the booking CTA at ${width}px.`
+      );
       assert.ok(layout.cta.width >= 90, `Booking CTA is too small to read at ${width}px.`);
       for (const [name, bounds] of [["brand", layout.brand], ["location picker", layout.location], ["booking CTA", layout.cta]]) {
         assert.ok(bounds.height >= 36, `${name} is too small to use at ${width}px.`);

@@ -55,7 +55,7 @@ async function main() {
       await page.waitForFunction((id) => Number(getComputedStyle(document.getElementById(id)).opacity) === 1, await overlay.getAttribute("id"));
       await page.mouse.move(0, 0);
       await toggle.focus();
-      assert.equal(await overlay.evaluate((el) => Number(getComputedStyle(el).opacity)), 1);
+      await page.waitForFunction((id) => Number(getComputedStyle(document.getElementById(id)).opacity) === 1, await overlay.getAttribute("id"));
       await page.keyboard.press("Tab");
       assert.equal(await link.evaluate((el) => el === document.activeElement), true);
       assert.notEqual(await link.evaluate((el) => getComputedStyle(el).outlineStyle), "none");

@@ -1,29 +1,4 @@
 (function () {
-  const toggle = document.querySelector(".menu-toggle");
-  const menu = document.getElementById("mobileNavigation");
-  if (toggle && menu) {
-    const closeMenu = () => {
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open navigation menu");
-      menu.hidden = true;
-    };
-    toggle.addEventListener("click", () => {
-      const isOpen = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!isOpen));
-      toggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
-      menu.hidden = isOpen;
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !menu.hidden) {
-        closeMenu();
-        toggle.focus();
-      }
-    });
-    menu.addEventListener("click", (event) => {
-      if (event.target.closest("a")) closeMenu();
-    });
-  }
-
   const header = document.querySelector("[data-shared-site]");
   if (!header) return;
   const cfg = window.WELIGHT_CONTENT || {};
@@ -31,6 +6,7 @@
   const locationSelect = document.getElementById("locationSelect");
   const cities = (cfg.seo && cfg.seo.cities) || [];
   if (locationSelect) {
+    locationSelect.replaceChildren(new Option("Select Area", ""));
     cities.forEach((city) => locationSelect.add(new Option(city, city)));
     locationSelect.addEventListener("change", () => {
       const city = cities.find((item) => item === locationSelect.value);

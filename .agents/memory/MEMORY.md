@@ -1,3 +1,4 @@
 - [Web3Forms verification limits](web3forms-verification.md) — hosted browser tests can be blocked as server traffic; never equate mocked success with email delivery.
 - [Mobile overflow diagnosis](mobile-overflow-checks.md) — a page-wide overflow failure may originate outside the edited component; identify the overflowing elements before widening scope.
 - [Browser geometry checks](browser-geometry.md) — measure related elements together to avoid false alignment failures during smooth scrolling.
+- [Header reference branding](header-reference.md) — the supplied PaintersPlus header is a layout reference; keep WeLight Paints details and omit example affiliations.
