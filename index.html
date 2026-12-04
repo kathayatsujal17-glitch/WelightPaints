@@ -90,51 +90,97 @@
 
           <form id="callbackForm" novalidate>
             <input type="checkbox" name="botcheck" id="callbackBotcheck" hidden tabindex="-1" autocomplete="off" />
-            <div class="form-field">
-              <label for="packageSelect" class="field-lbl">Select Package or Scope</label>
-              <select id="packageSelect" class="field-control">
-                <option value="1 Room Walls — $400 (Same-Day Promo)">1 Room Walls — $400 (Same-Day Promo)</option>
-              </select>
-            </div>
-
-            <div class="form-two-col">
-              <div class="form-field">
-                <label for="clientName" class="field-lbl">Full Name *</label>
-                <input type="text" id="clientName" class="field-control" placeholder="Jordan Taylor" required />
+            <fieldset class="form-section">
+              <legend class="form-section-legend">
+                <span class="section-number" aria-hidden="true">1</span>
+                <span>Contact Information</span>
+              </legend>
+              <div class="form-two-col">
+                <div class="form-field">
+                  <label for="clientFirstName" class="field-lbl">First Name <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input type="text" id="clientFirstName" class="field-control" autocomplete="given-name" required />
+                </div>
+                <div class="form-field">
+                  <label for="clientLastName" class="field-lbl">Last Name <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input type="text" id="clientLastName" class="field-control" autocomplete="family-name" required />
+                </div>
               </div>
               <div class="form-field">
-                <label for="clientPhone" class="field-lbl">Phone Number *</label>
-                <input type="tel" id="clientPhone" class="field-control" placeholder="(289) 555-0123" required />
-              </div>
-            </div>
-
-            <div class="form-two-col">
-              <div class="form-field">
-                <label for="clientCity" class="field-lbl">City / Area</label>
-                <input type="text" id="clientCity" class="field-control" placeholder="Select City" />
+                <label for="clientEmail" class="field-lbl">Email Address <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="email" id="clientEmail" class="field-control" autocomplete="email" required />
               </div>
               <div class="form-field">
-                <label for="clientPostal" class="field-lbl">Postal / ZIP Code</label>
-                <input type="text" id="clientPostal" class="field-control" placeholder="L1N 4K2" />
+                <label for="clientPhone" class="field-lbl">Phone Number <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="tel" id="clientPhone" class="field-control" placeholder="(289) 555-0123" autocomplete="tel" required />
               </div>
-            </div>
+            </fieldset>
 
-            <div class="form-field">
-              <span class="field-lbl">Preferred Callback Window</span>
-              <div class="window-grid" id="windowGrid">
-                <button type="button" class="window-chip active" data-window="ASAP (Same-Day Priority)">ASAP (Same-Day Priority)</button>
-                <button type="button" class="window-chip" data-window="Morning (8am–12pm)">Morning (8am–12pm)</button>
-                <button type="button" class="window-chip" data-window="Afternoon (12pm–4pm)">Afternoon (12pm–4pm)</button>
-                <button type="button" class="window-chip" data-window="Evening (4pm–8pm)">Evening (4pm–8pm)</button>
+            <fieldset class="form-section">
+              <legend class="form-section-legend">
+                <span class="section-number" aria-hidden="true">2</span>
+                <span>Project Address</span>
+              </legend>
+              <div class="form-field">
+                <label for="clientAddress" class="field-lbl">Address <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="clientAddress" class="field-control" autocomplete="street-address" required />
               </div>
-            </div>
+              <div class="form-field">
+                <label for="clientCity" class="field-lbl">City <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="clientCity" class="field-control" placeholder="Select City" autocomplete="address-level2" required />
+              </div>
+              <div class="form-two-col">
+                <div class="form-field">
+                  <label for="clientProvince" class="field-lbl">State/Province <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input type="text" id="clientProvince" class="field-control" autocomplete="address-level1" required />
+                </div>
+                <div class="form-field">
+                  <label for="clientPostal" class="field-lbl">Postal Code <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input type="text" id="clientPostal" class="field-control" placeholder="L1N 4K2" autocomplete="postal-code" required />
+                </div>
+              </div>
+            </fieldset>
 
-            <div class="ask-confirm">
-              <label>
-                <input type="checkbox" id="askExecuteConfirm" checked required />
-                <span><strong>Ask Before Execute:</strong> Confirm the room size and exact wall scope with me before work begins.</span>
-              </label>
-            </div>
+            <fieldset class="form-section">
+              <legend class="form-section-legend">
+                <span class="section-number" aria-hidden="true">3</span>
+                <span>Service Details</span>
+              </legend>
+              <div class="form-field">
+                <label for="projectDetails" class="field-lbl">Tell us about your painting project <span class="required-mark" aria-hidden="true">*</span></label>
+                <textarea id="projectDetails" class="field-control" rows="4" required></textarea>
+              </div>
+              <div class="form-two-col">
+                <div class="form-field">
+                  <label for="preferredDate" class="field-lbl">Preferred Date <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input type="date" id="preferredDate" class="field-control" required />
+                </div>
+                <div class="form-field">
+                  <label for="alternateDate" class="field-lbl">Alternate Date <span class="optional-note">(optional)</span></label>
+                  <input type="date" id="alternateDate" class="field-control" />
+                </div>
+              </div>
+              <div class="form-field time-field">
+                <span class="field-lbl" id="timeOfDayLabel">Time of day <span class="required-mark" aria-hidden="true">*</span></span>
+                <div class="window-grid" id="windowGrid" role="radiogroup" aria-labelledby="timeOfDayLabel">
+                  <label class="time-option">
+                    <input type="radio" name="timeOfDay" value="Anytime" required />
+                    <span>Anytime</span>
+                  </label>
+                  <label class="time-option">
+                    <input type="radio" name="timeOfDay" value="Morning" required />
+                    <span>Morning</span>
+                  </label>
+                  <label class="time-option">
+                    <input type="radio" name="timeOfDay" value="Afternoon" required />
+                    <span>Afternoon</span>
+                  </label>
+                  <label class="time-option">
+                    <input type="radio" name="timeOfDay" value="Evening" required />
+                    <span>Evening</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
 
             <button type="submit" class="btn btn-cta btn-block" id="submitCallbackBtn">Book a Free Call Back (Same Day) →</button>
             <p id="formError" role="alert" hidden style="color:#b91c1c;font-weight:600;margin:10px 0 0;">We could not send your request. Please call (289) 886-3271 or try again.</p>
@@ -289,7 +335,6 @@
 
       let currentCity = seoCfg.defaultCity || "";
       let currentProperty = "Residential Home";
-      let currentWindow = "ASAP (Same-Day Priority)";
 
       document.getElementById("brandNameText").textContent = brand.name;
       document.getElementById("brandTaglineText").textContent = brand.tagline;
@@ -400,20 +445,9 @@
         });
       });
 
-      document.querySelectorAll(".window-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          document.querySelectorAll(".window-chip").forEach((x) => x.classList.remove("active"));
-          chip.classList.add("active");
-          currentWindow = chip.dataset.window;
-        });
-      });
-
-      window.jumpToCallbackWithScope = function (scopeLabel) {
-        const sel = document.getElementById("packageSelect");
-        if (Array.from(sel.options).some((opt) => opt.value === scopeLabel)) {
-          sel.value = scopeLabel;
-        }
+      window.jumpToCallbackWithScope = function () {
         document.getElementById("callback-card").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("clientFirstName").focus({ preventScroll: true });
       };
 
       const packagesGrid = document.getElementById("packagesGrid");
@@ -492,17 +526,25 @@
         e.preventDefault();
         const sendBtn = document.getElementById("submitCallbackBtn");
         if (sendBtn.disabled || document.getElementById("callbackBotcheck").checked) return;
-        const name = document.getElementById("clientName").value.trim();
+        const firstName = document.getElementById("clientFirstName").value.trim();
+        const lastName = document.getElementById("clientLastName").value.trim();
+        const name = `${firstName} ${lastName}`;
+        const email = document.getElementById("clientEmail").value.trim();
         const phone = document.getElementById("clientPhone").value.trim();
-        const city = document.getElementById("clientCity").value.trim() || currentCity;
+        const address = document.getElementById("clientAddress").value.trim();
+        const city = document.getElementById("clientCity").value.trim();
+        const province = document.getElementById("clientProvince").value.trim();
         const postal = document.getElementById("clientPostal").value.trim();
-        const scope = document.getElementById("packageSelect").value;
+        const details = document.getElementById("projectDetails").value.trim();
+        const preferredDate = document.getElementById("preferredDate").value;
+        const alternateDate = document.getElementById("alternateDate").value;
+        const timeOfDay = callbackForm.querySelector('input[name="timeOfDay"]:checked')?.value;
         const refId = "WLP-" + Math.floor(100000 + Math.random() * 900000);
 
         if (!callbackForm.reportValidity()) return;
         const formError = document.getElementById("formError");
-        if (!name || !phone) {
-          formError.textContent = "Please enter your name and phone number.";
+        if (![firstName, lastName, email, phone, address, city, province, postal, details, preferredDate, timeOfDay].every(Boolean)) {
+          formError.textContent = "Please complete all required fields and choose a time of day.";
           formError.hidden = false;
           return;
         }
@@ -524,11 +566,13 @@
             access_key: web3formsKey,
             subject: `New Callback Request (${refId}) from ${name}`,
             from_name: brand.name,
-            name, phone, city, postal,
+            name, first_name: firstName, last_name: lastName, email, phone,
+            address, city, province, postal,
             property: currentProperty,
-            package: scope,
-            window: currentWindow,
-            ask_before_execute: "Confirmed",
+            project_details: details,
+            preferred_date: preferredDate,
+            ...(alternateDate ? { alternate_date: alternateDate } : {}),
+            time_of_day: timeOfDay,
             ref: refId
           });
           const res = await fetch("https://api.web3forms.com/submit", {
@@ -571,11 +615,14 @@
         [
           ["Reference", refId],
           ["Name", name],
+          ["Email", email],
           ["Phone", phone],
-          ["Property & Location", `${currentProperty} — ${city}${postal ? ` (${postal})` : ""}`],
-          ["Package / Scope", scope],
-          ["Callback Window", currentWindow],
-          ["Ask Before Execute", "Confirmed — the room size and wall scope will be reviewed before work starts."]
+          ["Property", currentProperty],
+          ["Project Address", `${address}, ${city}, ${province}, ${postal}`],
+          ["Project Details", details],
+          ["Preferred Date", preferredDate],
+          ...(alternateDate ? [["Alternate Date", alternateDate]] : []),
+          ["Time of Day", timeOfDay]
         ].forEach(([label, value]) => {
           const row = document.createElement("p");
           const heading = document.createElement("strong");
@@ -590,11 +637,7 @@
           callbackForm.hidden = false;
           callbackForm.reset();
           document.getElementById("clientCity").value = currentCity;
-          currentWindow = "ASAP (Same-Day Priority)";
-          document.querySelectorAll(".window-chip").forEach((chip) => {
-            chip.classList.toggle("active", chip.dataset.window === currentWindow);
-          });
-          document.getElementById("clientName").focus();
+          document.getElementById("clientFirstName").focus();
         });
       });
 
