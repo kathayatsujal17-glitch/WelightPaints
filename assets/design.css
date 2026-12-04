@@ -132,6 +132,25 @@ button, input, select {
   }
 }
 
+@media (max-width: 639px) {
+  .header-inner {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    row-gap: 8px;
+    padding: 8px 18px;
+  }
+
+  .brand {
+    flex: 1 1 100%;
+  }
+
+  .header-actions {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    min-width: 0;
+  }
+}
+
 .header-actions {
   display: flex;
   align-items: center;
@@ -308,6 +327,37 @@ button, input, select {
   grid-template-columns: 1fr;
   gap: 28px;
   align-items: start;
+}
+
+@media (max-width: 359px) {
+  .mobile-bottom-bar .btn {
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 0.72rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .hero-grid > * {
+    min-width: 0;
+  }
+
+  .hero-badge {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .hero-cta-row .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .estimator-summary .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
 }
 
 @media (min-width: 960px) {
@@ -701,7 +751,7 @@ button, input, select {
 
 .estimator-box {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -712,7 +762,7 @@ button, input, select {
 
 @media (min-width: 900px) {
   .estimator-box {
-    grid-template-columns: 1.25fr 0.85fr;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
     padding: 24px;
   }
 }

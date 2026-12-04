@@ -60,11 +60,49 @@ async function main() {
       await page.locator("#callbackSuccess").waitFor({ state: "visible" });
       console.log("PASS: Web3Forms accepted the live test and the browser displayed confirmation.");
     }
-    await page.setViewportSize({ width: 390, height: 844 });
-    const formBounds = await page.locator("#callbackForm").boundingBox();
-    assert.ok(formBounds && formBounds.x >= 0 && formBounds.x + formBounds.width <= 391);
+    for (const width of [320, 390, 480]) {
+      await page.setViewportSize({ width, height: 900 });
+      const layout = await page.evaluate(() => {
+        const bounds = (selector) => {
+          const rect = document.querySelector(selector).getBoundingClientRect();
+          return { left: rect.left, right: rect.right, width: rect.width };
+        };
+        const header = document.querySelector(".header-inner");
+        return {
+          pageWidth: document.documentElement.scrollWidth,
+          viewportWidth: window.innerWidth,
+          headerWidth: header.clientWidth,
+          headerScrollWidth: header.scrollWidth,
+          brand: bounds("a.brand"),
+          brandText: bounds("#brandNameText"),
+          actions: bounds(".header-actions"),
+          location: bounds("#locationPillBtn"),
+          cta: bounds("#headerCtaBtn")
+        };
+      });
+      assert.equal(layout.pageWidth, width, `horizontal page overflow at ${width}px`);
+      assert.ok(layout.headerScrollWidth <= layout.headerWidth, `header overflow at ${width}px`);
+      for (const [name, item] of Object.entries({
+        brand: layout.brand,
+        brandText: layout.brandText,
+        actions: layout.actions,
+        location: layout.location,
+        cta: layout.cta
+      })) {
+        assert.ok(item.left >= -1 && item.right <= width + 1, `${name} out of viewport at ${width}px: ${JSON.stringify(item)}`);
+      }
+      assert.ok(layout.brandText.left >= layout.brand.left && layout.brandText.right <= layout.brand.right, `brand text is clipped at ${width}px`);
+      assert.ok(layout.location.right <= layout.cta.left, `location selector overlaps booking CTA at ${width}px`);
+      assert.ok(layout.cta.width >= 120, `booking CTA is too small to read at ${width}px`);
+
+      await page.locator("#locationPillBtn").click();
+      const popover = await page.locator("#locationPopover").boundingBox();
+      assert.ok(popover && popover.x >= -1 && popover.x + popover.width <= width + 1, `location picker is clipped at ${width}px`);
+      await page.locator("#locationPillBtn").click();
+      console.log(`PASS: ${width}px header controls are readable and the entire page fits without horizontal overflow.`);
+    }
     assert.deepEqual(errors, []);
-    console.log("PASS: the mobile booking form fits the viewport and no browser JavaScript errors occurred.");
+    console.log("PASS: no browser JavaScript errors occurred.");
   } finally {
     await browser.close();
   }
