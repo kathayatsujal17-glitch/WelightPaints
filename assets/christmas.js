@@ -52,29 +52,25 @@
         : "Plan your next painting project";
     }
     const headline = document.getElementById("heroHeadline");
-    if (headline) headline.textContent = active
-      ? "CHRISTMAS SPECIAL: 25% OFF EVERY JOB"
-      : "Our Christmas special has ended";
+    if (headline) headline.textContent = "Commercial & Retail Refresh";
     const price = document.getElementById("heroPriceHighlight");
     if (price) {
-      price.textContent = active ? "$300/Room" : "$400/Room";
+      price.textContent = "Custom";
       price.classList.toggle("is-sale-price", active);
     }
     const saleHero = document.getElementById("christmasSaleHero");
     if (saleHero) {
       saleHero.classList.toggle("christmas-sale-ended", !active);
       const message = document.getElementById("christmasSaleMessage");
-      const original = document.getElementById("christmasSaleOriginal");
-      if (message) message.textContent = active
-        ? "Give the gift of a freshly painted home. Book before Santa arrives."
-        : "The holiday offer has ended. A standard room is $400; call us to plan your next paint job.";
-      if (original) original.hidden = !active;
+      const discount = document.getElementById("christmasDiscountLabel");
+      if (message) message.textContent = "We work around your business hours to cause minimal disruption.";
+      if (discount) discount.hidden = !active;
     }
     document.querySelectorAll(".pkg-original-price").forEach((node) => { node.hidden = !active; });
     document.querySelectorAll(".pkg-sale-price").forEach((node) => { node.hidden = !active; });
     document.querySelectorAll(".pkg-regular-price").forEach((node) => { node.hidden = active; });
     const mobile = document.getElementById("mobilePromoPrice");
-    if (mobile) mobile.textContent = active ? "$300/Room • Christmas Special" : "$400/Room • Same-Day";
+    if (mobile) mobile.textContent = active ? "Custom • 25% OFF" : "Custom Commercial Quote";
     const pricingKicker = document.getElementById("pricingKicker");
     if (pricingKicker) pricingKicker.textContent = active ? "Christmas Special · 25% off every job" : "Simple, straightforward room pricing";
     const pricingHeadline = document.getElementById("pricingHeadline");
@@ -98,8 +94,8 @@
       if (description) {
         if (!description.dataset.christmasBase) description.dataset.christmasBase = description.content;
         description.content = active
-          ? description.dataset.christmasBase
-          : "WeLight Paints offers straightforward interior painting and callback requests for Ontario homeowners. The Christmas Special has ended; a standard room is $400.";
+          ? "Commercial and retail painting for restaurants, storefronts and offices. We work around your business hours to cause minimal disruption. Custom quotes with 25% off during the Christmas Special."
+          : "Commercial and retail painting for restaurants, storefronts and offices. We work around your business hours to cause minimal disruption. Request a custom quote.";
       }
       const priceMeta = document.querySelector('meta[property="product:price:amount"]');
       if (priceMeta) priceMeta.content = active ? "300" : "400";

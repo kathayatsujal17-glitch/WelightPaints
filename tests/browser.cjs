@@ -282,11 +282,11 @@ async function main() {
           return { x, y, width, height };
         })
       );
-      assert.ok(heroButton.x + heroButton.width <= whatsappButton.x + 1, `Hero CTAs overlap at ${width}px.`);
+      assert.ok(heroButton.x >= whatsappButton.x - 1, `Commercial quote CTA must align to the WhatsApp CTA at ${width}px.`);
       assert.ok(whatsappButton.x + whatsappButton.width <= width, `WhatsApp CTA overflows at ${width}px.`);
-      assert.equal(whatsappButton.width, 68);
-      assert.equal(whatsappButton.height, 68);
-      assert.ok(Math.abs((heroButton.y + heroButton.height / 2) - (whatsappButton.y + whatsappButton.height / 2)) <= 1, `Hero CTAs are not on the same line at ${width}px.`);
+      assert.ok(whatsappButton.width >= 100 && whatsappButton.height >= 46, `WhatsApp CTA is too small at ${width}px.`);
+      assert.ok(heroButton.width >= 100 && heroButton.height >= 46, `Commercial quote CTA is too small at ${width}px.`);
+      assert.ok(whatsappButton.y + whatsappButton.height <= heroButton.y + 1, `WhatsApp CTA must stack above the commercial quote at ${width}px.`);
       assert.equal(await page.locator("a.brand").getAttribute("href"), "https://welightpaints.com/");
       assert.equal(await page.locator("#headerCtaBtn").getAttribute("href"), "#callback-card");
 
@@ -314,6 +314,9 @@ async function main() {
           price: bounds(".christmas-hero-pricing"),
           primary: bounds("#heroPrimaryCta"),
           whatsapp: bounds("#heroWhatsappCta"),
+          saleCard: bounds("#christmasSaleHero"),
+          priceRow: bounds(".commercial-offer-price"),
+          actions: bounds(".commercial-offer-bottom .hero-cta-row"),
           servicesInsideHero: document.querySelector(".hero-grid #painting-services") !== null,
           heroColumns: getComputedStyle(document.querySelector(".hero-grid")).gridTemplateColumns
         };
@@ -321,13 +324,15 @@ async function main() {
       assert.ok(fold.hero.bottom <= height + 1, `Main offer and form must fit within ${width}×${height}; hero ends at ${fold.hero.bottom}px.`);
       assert.ok(fold.form.bottom <= height + 1, `Booking form must fit within ${width}×${height}.`);
       assert.ok(fold.sale.left < fold.form.left, "Package offer belongs in the left column.");
-      assert.ok(fold.primary.top >= fold.price.bottom - 1 && fold.whatsapp.top >= fold.price.bottom - 1, "Both CTAs must appear directly below the package price.");
+      assert.ok(fold.priceRow.left < fold.actions.left && fold.actions.right <= fold.saleCard.right + 1, "Desktop CTA stack belongs at the right of the price in the offer card.");
+      assert.ok(fold.whatsapp.bottom <= fold.primary.top + 1, "WhatsApp must be the upper button in the CTA stack.");
       assert.equal(fold.servicesInsideHero, false, "Secondary services should follow the first-screen hero.");
       assert.equal(await page.locator("#callbackForm input[required], #callbackForm textarea").count() >= 5, true);
     }
 
     for (const [width, height] of [[390, 844], [375, 812], [360, 800], [320, 720], [390, 667]]) {
       await page.setViewportSize({ width, height });
+      await page.evaluate(() => window.scrollTo(0, 0));
       const buttons = await page.evaluate(() => {
         const selectors = ["#heroPrimaryCta", "#heroWhatsappCta"];
         const bottomBar = document.querySelector(".mobile-bottom-bar").getBoundingClientRect();
