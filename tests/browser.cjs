@@ -49,24 +49,21 @@ async function main() {
     assert.equal(await packageCard.locator(".pkg-note").innerText(), "(bigger room have slight price changes)");
     assert.equal(await packageCard.locator(".pkg-desc").evaluate((description) => description.nextElementSibling.classList.contains("pkg-note")), true);
     assert.equal(await page.locator("#packageSelect, #askExecuteConfirm, .ask-confirm").count(), 0);
-    assert.deepEqual(await page.locator(".form-section-legend").allTextContents().then((texts) => texts.map((text) => text.replace(/\s+/g, " ").trim())), [
-      "1 Contact Information", "2 Project Address", "3 Service Details"
-    ]);
+    assert.equal(await page.locator("#clientFirstName, #clientLastName, #clientEmail, #clientAddress, #clientProvince, #clientPostal, #alternateDate, .type-toggle").count(), 0);
     assert.deepEqual(await page.locator('input[name="timeOfDay"]').evaluateAll((inputs) => inputs.map((input) => input.value)), [
-      "Anytime", "Morning", "Afternoon", "Evening"
+      "Anytime", "Morning", "Evening", "Afternoon"
     ]);
     const requiredIds = [
-      "clientFirstName", "clientLastName", "clientEmail", "clientPhone", "clientAddress",
-      "clientCity", "clientProvince", "clientPostal", "projectDetails", "preferredDate"
+      "clientName", "clientPhone", "clientCity", "preferredDate"
     ];
     for (const id of requiredIds) {
       assert.equal(await page.locator(`#${id}`).getAttribute("required"), "");
       assert.equal(await page.locator(`label[for="${id}"] .required-mark`).count(), 1);
     }
-    assert.equal(await page.locator("#alternateDate").getAttribute("required"), null);
+    assert.equal(await page.locator("#projectDetails").getAttribute("required"), null);
     assert.equal(await page.locator('input[name="timeOfDay"]:checked').count(), 0);
     await packageCard.getByRole("button", { name: "Book a Free Call Back (Same Day)" }).click();
-    assert.equal(await page.locator("#clientFirstName").evaluate((input) => input === document.activeElement), true);
+    assert.equal(await page.locator("#clientName").evaluate((input) => input === document.activeElement), true);
     const bodyText = await page.locator("body").innerText();
     const displayedPrices = [...bodyText.matchAll(/\$\s*[\d,]+(?:\.\d{2})?/g)]
       .map(([price]) => Number(price.replace(/[$,\s]/g, "")));
@@ -101,13 +98,10 @@ async function main() {
         body: '{"success":false,"body":{"message":"hCaptcha verification failed"}}'
       });
     });
-    async function fillProjectForm(firstName = "Automated Website Test") {
+    async function fillProjectForm(name = "Automated Website Test") {
       const fields = {
-        clientFirstName: firstName, clientLastName: "Test",
-        clientEmail: "test@example.com", clientPhone: "000-000-0000",
-        clientAddress: "123 Test Street", clientCity: "Whitby",
-        clientProvince: "Ontario", clientPostal: "L1N 4K2",
-        projectDetails: "Paint living room walls", preferredDate: "2027-01-15"
+        clientName: name, clientPhone: "000-000-0000", clientCity: "Whitby",
+        projectDetails: "", preferredDate: "2027-01-15"
       };
       for (const [id, value] of Object.entries(fields)) await page.locator(`#${id}`).fill(value);
     }
@@ -124,9 +118,6 @@ async function main() {
       assert.equal(await page.locator("#callbackForm").evaluate((form) => form.checkValidity()), false, `${id} must be required`);
       await input.fill(original);
     }
-    await page.locator("#clientEmail").fill("invalid-email");
-    assert.equal(await page.locator("#callbackForm").evaluate((form) => form.checkValidity()), false);
-    await page.locator("#clientEmail").fill("test@example.com");
     assert.equal(await page.locator("#callbackForm").evaluate((form) => form.checkValidity()), true);
     await page.locator("#submitCallbackBtn").click();
     await page.locator("#formError").waitFor({ state: "visible" });
@@ -151,29 +142,27 @@ async function main() {
     assert.equal(await page.locator("#callbackForm").isVisible(), false);
     assert.equal(Object.hasOwn(requestBodies[1], "h-captcha-response"), false);
     assert.match(requestContentTypes[1], /^application\/x-www-form-urlencoded/);
-    assert.equal(requestBodies[1].first_name, "Automated Website Test");
-    assert.equal(requestBodies[1].last_name, "Test");
-    assert.equal(requestBodies[1].email, "test@example.com");
-    assert.equal(requestBodies[1].address, "123 Test Street");
+    assert.equal(requestBodies[1].name, "Automated Website Test");
     assert.equal(requestBodies[1].city, "Whitby");
-    assert.equal(requestBodies[1].province, "Ontario");
-    assert.equal(requestBodies[1].postal, "L1N 4K2");
-    assert.equal(requestBodies[1].project_details, "Paint living room walls");
+    assert.equal(requestBodies[1].project_details, "");
     assert.equal(requestBodies[1].preferred_date, "2027-01-15");
     assert.equal(requestBodies[1].time_of_day, "Morning");
     assert.equal(Object.hasOwn(requestBodies[1], "alternate_date"), false);
     assert.equal(Object.hasOwn(requestBodies[1], "package"), false);
     assert.equal(Object.hasOwn(requestBodies[1], "ask_before_execute"), false);
-    assert.match(await page.locator("#callbackSuccess").innerText(), /123 Test Street, Whitby, Ontario, L1N 4K2/);
+    for (const field of ["first_name", "last_name", "email", "address", "province", "postal", "property"]) {
+      assert.equal(Object.hasOwn(requestBodies[1], field), false, field);
+    }
+    assert.match(await page.locator("#callbackSuccess").innerText(), /Whitby/);
     assert.match(await page.locator("#callbackSuccess").innerText(), /2027-01-15/);
     await page.locator("#newCallbackBtn").click();
     assert.equal(await page.locator("#callbackForm").isVisible(), true);
-    assert.equal(await page.locator("#clientFirstName").inputValue(), "");
+    assert.equal(await page.locator("#clientName").inputValue(), "");
     assert.equal(await page.locator('input[name="timeOfDay"]:checked').count(), 0);
     assert.equal(apiCalls, 2);
-    // Optional alternate date is forwarded when provided; all four pills select exclusively.
+    // Optional details are forwarded when provided; all four pills select exclusively.
     await fillProjectForm();
-    await page.locator("#alternateDate").fill("2027-01-16");
+    await page.locator("#projectDetails").fill("Paint living room walls");
     for (const time of ["Anytime", "Morning", "Afternoon", "Evening"]) {
       await page.getByRole("radio", { name: time, exact: true }).check();
       assert.equal(await page.locator('input[name="timeOfDay"]:checked').count(), 1);
@@ -181,10 +170,10 @@ async function main() {
     }
     await page.locator("#submitCallbackBtn").click();
     await page.locator("#callbackSuccess").waitFor({ state: "visible" });
-    assert.equal(requestBodies[2].alternate_date, "2027-01-16");
+    assert.equal(requestBodies[2].project_details, "Paint living room walls");
     assert.equal(requestBodies[2].time_of_day, "Evening");
     await page.locator("#newCallbackBtn").click();
-    console.log("PASS: required fields, time selection, optional date, full request payload, confirmation and reset.");
+    console.log("PASS: simplified required fields, time selection, optional details, request payload, confirmation and reset.");
 
     if (process.argv.includes("--live")) {
       // Explicit opt-in only: this sends one real, clearly labeled test notification.

@@ -47,14 +47,9 @@ function setup({
     if (!nodes.has(id)) nodes.set(id, createNode());
     return nodes.get(id);
   };
-  node("clientFirstName").value = '<img src=x onerror="alert(1)">';
-  node("clientLastName").value = "Taylor";
-  node("clientEmail").value = "test@example.com";
+  node("clientName").value = '<img src=x onerror="alert(1)">';
   node("clientPhone").value = "555-0100";
-  node("clientAddress").value = "123 Test Street";
   node("clientCity").value = "Whitby";
-  node("clientProvince").value = "Ontario";
-  node("clientPostal").value = "L1N 4K2";
   node("projectDetails").value = "Paint the living room walls";
   node("preferredDate").value = "2027-01-15";
   node("timeOfDay").value = "Morning";
@@ -64,7 +59,7 @@ function setup({
   const context = vm.createContext({
     cfg: { form: { accessKey: key } },
     brand: { name: "WeLight Paints", phone: "555-0100", email: "test@example.com" },
-    currentCity: "Whitby", currentProperty: "Residential Home",
+    currentCity: "Whitby",
     callbackForm: node("callbackForm"), callbackSuccess: node("callbackSuccess"),
     AbortSignal,
     URLSearchParams,
@@ -102,13 +97,8 @@ test("provider-confirmed success shows confirmation and renders customer input a
   const app = setup();
   await app.submit();
   assert.equal(app.calls.length, 1);
-  assert.equal(app.calls[0].body.first_name, '<img src=x onerror="alert(1)">');
-  assert.equal(app.calls[0].body.last_name, "Taylor");
-  assert.equal(app.calls[0].body.email, "test@example.com");
-  assert.equal(app.calls[0].body.address, "123 Test Street");
+  assert.equal(app.calls[0].body.name, '<img src=x onerror="alert(1)">');
   assert.equal(app.calls[0].body.city, "Whitby");
-  assert.equal(app.calls[0].body.province, "Ontario");
-  assert.equal(app.calls[0].body.postal, "L1N 4K2");
   assert.equal(app.calls[0].body.project_details, "Paint the living room walls");
   assert.equal(app.calls[0].body.preferred_date, "2027-01-15");
   assert.equal(app.calls[0].body.time_of_day, "Morning");
@@ -119,28 +109,30 @@ test("provider-confirmed success shows confirmation and renders customer input a
   assert.equal(app.node("callbackSuccess").hidden, false);
   assert.match(app.node("callbackSuccess").innerHTML, /Request sent successfully/);
   assert.doesNotMatch(app.node("callbackSuccess").innerHTML, /<img/);
-  assert.equal(app.node("callbackSummary").children[1].children[1].textContent, '<img src=x onerror="alert(1)"> Taylor');
+  assert.equal(app.node("callbackSummary").children[1].children[1].textContent, '<img src=x onerror="alert(1)">');
   assert.equal(app.node("callbackSuccess").focused, true);
   assert.equal(Object.hasOwn(app.calls[0].body, "h-captcha-response"), false);
   app.node("newCallbackBtn").listeners.click();
   assert.equal(app.node("callbackForm").hidden, false);
   assert.equal(app.node("callbackSuccess").hidden, true);
   assert.equal(app.node("callbackForm").resetCalled, true);
-  assert.equal(app.node("clientFirstName").focused, true);
+  assert.equal(app.node("clientName").focused, true);
 });
 
-test("optional alternate date is included when provided", async () => {
+test("project details are optional and removed fields are not submitted", async () => {
   const app = setup();
-  app.node("alternateDate").value = "2027-01-16";
+  app.node("projectDetails").value = "";
   await app.submit();
-  assert.equal(app.calls[0].body.alternate_date, "2027-01-16");
+  assert.equal(app.calls.length, 1);
+  assert.equal(app.calls[0].body.project_details, "");
+  for (const field of ["first_name", "last_name", "email", "address", "province", "postal", "property", "alternate_date"]) {
+    assert.equal(Object.hasOwn(app.calls[0].body, field), false, field);
+  }
 });
 
 test("every required field rejects empty or whitespace-only values", async () => {
   for (const id of [
-    "clientFirstName", "clientLastName", "clientEmail", "clientPhone",
-    "clientAddress", "clientCity", "clientProvince", "clientPostal",
-    "projectDetails", "preferredDate", "timeOfDay"
+    "clientName", "clientPhone", "clientCity", "preferredDate", "timeOfDay"
   ]) {
     const app = setup();
     app.node(id).value = "";
@@ -210,7 +202,7 @@ test("provider rejection allows retry without a CAPTCHA token", async () => {
 test("invalid fields, whitespace-only names, honeypot and duplicate submits do not send", async () => {
   for (const mode of ["invalid", "whitespace", "bot", "duplicate"]) {
     const app = setup({ valid: mode !== "invalid" });
-    if (mode === "whitespace") app.node("clientFirstName").value = "   ";
+    if (mode === "whitespace") app.node("clientName").value = "   ";
     if (mode === "bot") app.node("callbackBotcheck").checked = true;
     if (mode === "duplicate") app.node("submitCallbackBtn").disabled = true;
     await app.submit();

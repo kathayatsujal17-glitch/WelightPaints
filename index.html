@@ -83,84 +83,30 @@
             <p id="callbackSubtitle">Fast response. We’ll confirm your room details before work begins.</p>
           </div>
 
-          <div class="type-toggle" role="group" aria-label="Property Type">
-            <button type="button" class="toggle-opt active" data-property="Residential Home">Residential Home</button>
-            <button type="button" class="toggle-opt" data-property="Commercial Space">Commercial Space</button>
-          </div>
-
           <form id="callbackForm" novalidate>
             <input type="checkbox" name="botcheck" id="callbackBotcheck" hidden tabindex="-1" autocomplete="off" />
-            <fieldset class="form-section">
-              <legend class="form-section-legend">
-                <span class="section-number" aria-hidden="true">1</span>
-                <span>Contact Information</span>
-              </legend>
-              <div class="form-two-col">
-                <div class="form-field">
-                  <label for="clientFirstName" class="field-lbl">First Name <span class="required-mark" aria-hidden="true">*</span></label>
-                  <input type="text" id="clientFirstName" class="field-control" autocomplete="given-name" required />
-                </div>
-                <div class="form-field">
-                  <label for="clientLastName" class="field-lbl">Last Name <span class="required-mark" aria-hidden="true">*</span></label>
-                  <input type="text" id="clientLastName" class="field-control" autocomplete="family-name" required />
-                </div>
-              </div>
               <div class="form-field">
-                <label for="clientEmail" class="field-lbl">Email Address <span class="required-mark" aria-hidden="true">*</span></label>
-                <input type="email" id="clientEmail" class="field-control" autocomplete="email" required />
+                <label for="clientName" class="field-lbl">Name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="clientName" class="field-control" autocomplete="name" required />
               </div>
               <div class="form-field">
                 <label for="clientPhone" class="field-lbl">Phone Number <span class="required-mark" aria-hidden="true">*</span></label>
                 <input type="tel" id="clientPhone" class="field-control" placeholder="(289) 555-0123" autocomplete="tel" required />
               </div>
-            </fieldset>
-
-            <fieldset class="form-section">
-              <legend class="form-section-legend">
-                <span class="section-number" aria-hidden="true">2</span>
-                <span>Project Address</span>
-              </legend>
-              <div class="form-field">
-                <label for="clientAddress" class="field-lbl">Address <span class="required-mark" aria-hidden="true">*</span></label>
-                <input type="text" id="clientAddress" class="field-control" autocomplete="street-address" required />
-              </div>
               <div class="form-field">
                 <label for="clientCity" class="field-lbl">City <span class="required-mark" aria-hidden="true">*</span></label>
                 <input type="text" id="clientCity" class="field-control" placeholder="Select City" autocomplete="address-level2" required />
               </div>
-              <div class="form-two-col">
-                <div class="form-field">
-                  <label for="clientProvince" class="field-lbl">State/Province <span class="required-mark" aria-hidden="true">*</span></label>
-                  <input type="text" id="clientProvince" class="field-control" autocomplete="address-level1" required />
-                </div>
-                <div class="form-field">
-                  <label for="clientPostal" class="field-lbl">Postal Code <span class="required-mark" aria-hidden="true">*</span></label>
-                  <input type="text" id="clientPostal" class="field-control" placeholder="L1N 4K2" autocomplete="postal-code" required />
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="form-section">
-              <legend class="form-section-legend">
-                <span class="section-number" aria-hidden="true">3</span>
-                <span>Service Details</span>
-              </legend>
               <div class="form-field">
-                <label for="projectDetails" class="field-lbl">Tell us about your painting project <span class="required-mark" aria-hidden="true">*</span></label>
-                <textarea id="projectDetails" class="field-control" rows="4" required></textarea>
+                <label for="projectDetails" class="field-lbl">Tell us about your painting project <span class="optional-note">(optional)</span></label>
+                <textarea id="projectDetails" class="field-control" rows="3"></textarea>
               </div>
-              <div class="form-two-col">
                 <div class="form-field">
                   <label for="preferredDate" class="field-lbl">Preferred Date <span class="required-mark" aria-hidden="true">*</span></label>
                   <input type="date" id="preferredDate" class="field-control" required />
                 </div>
-                <div class="form-field">
-                  <label for="alternateDate" class="field-lbl">Alternate Date <span class="optional-note">(optional)</span></label>
-                  <input type="date" id="alternateDate" class="field-control" />
-                </div>
-              </div>
               <div class="form-field time-field">
-                <span class="field-lbl" id="timeOfDayLabel">Time of day <span class="required-mark" aria-hidden="true">*</span></span>
+                <span class="field-lbl" id="timeOfDayLabel">Time for call back <span class="required-mark" aria-hidden="true">*</span></span>
                 <div class="window-grid" id="windowGrid" role="radiogroup" aria-labelledby="timeOfDayLabel">
                   <label class="time-option">
                     <input type="radio" name="timeOfDay" value="Anytime" required />
@@ -171,16 +117,15 @@
                     <span>Morning</span>
                   </label>
                   <label class="time-option">
-                    <input type="radio" name="timeOfDay" value="Afternoon" required />
-                    <span>Afternoon</span>
-                  </label>
-                  <label class="time-option">
                     <input type="radio" name="timeOfDay" value="Evening" required />
                     <span>Evening</span>
                   </label>
+                  <label class="time-option">
+                    <input type="radio" name="timeOfDay" value="Afternoon" required />
+                    <span>Afternoon</span>
+                  </label>
                 </div>
               </div>
-            </fieldset>
 
             <button type="submit" class="btn btn-cta btn-block" id="submitCallbackBtn">Book a Free Call Back (Same Day) →</button>
             <p id="formError" role="alert" hidden style="color:#b91c1c;font-weight:600;margin:10px 0 0;">We could not send your request. Please call (289) 886-3271 or try again.</p>
@@ -334,7 +279,6 @@
       };
 
       let currentCity = seoCfg.defaultCity || "";
-      let currentProperty = "Residential Home";
 
       document.getElementById("brandNameText").textContent = brand.name;
       document.getElementById("brandTaglineText").textContent = brand.tagline;
@@ -437,17 +381,9 @@
       locationSelect.addEventListener("change", () => applyLocation(locationSelect.value));
       renderLocationOptions();
 
-      document.querySelectorAll(".toggle-opt").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".toggle-opt").forEach((x) => x.classList.remove("active"));
-          btn.classList.add("active");
-          currentProperty = btn.dataset.property;
-        });
-      });
-
       window.jumpToCallbackWithScope = function () {
         document.getElementById("callback-card").scrollIntoView({ behavior: "smooth" });
-        document.getElementById("clientFirstName").focus({ preventScroll: true });
+        document.getElementById("clientName").focus({ preventScroll: true });
       };
 
       const packagesGrid = document.getElementById("packagesGrid");
@@ -526,24 +462,17 @@
         e.preventDefault();
         const sendBtn = document.getElementById("submitCallbackBtn");
         if (sendBtn.disabled || document.getElementById("callbackBotcheck").checked) return;
-        const firstName = document.getElementById("clientFirstName").value.trim();
-        const lastName = document.getElementById("clientLastName").value.trim();
-        const name = `${firstName} ${lastName}`;
-        const email = document.getElementById("clientEmail").value.trim();
+        const name = document.getElementById("clientName").value.trim();
         const phone = document.getElementById("clientPhone").value.trim();
-        const address = document.getElementById("clientAddress").value.trim();
         const city = document.getElementById("clientCity").value.trim();
-        const province = document.getElementById("clientProvince").value.trim();
-        const postal = document.getElementById("clientPostal").value.trim();
         const details = document.getElementById("projectDetails").value.trim();
         const preferredDate = document.getElementById("preferredDate").value;
-        const alternateDate = document.getElementById("alternateDate").value;
         const timeOfDay = callbackForm.querySelector('input[name="timeOfDay"]:checked')?.value;
         const refId = "WLP-" + Math.floor(100000 + Math.random() * 900000);
 
         if (!callbackForm.reportValidity()) return;
         const formError = document.getElementById("formError");
-        if (![firstName, lastName, email, phone, address, city, province, postal, details, preferredDate, timeOfDay].every(Boolean)) {
+        if (![name, phone, city, preferredDate, timeOfDay].every(Boolean)) {
           formError.textContent = "Please complete all required fields and choose a time of day.";
           formError.hidden = false;
           return;
@@ -566,12 +495,9 @@
             access_key: web3formsKey,
             subject: `New Callback Request (${refId}) from ${name}`,
             from_name: brand.name,
-            name, first_name: firstName, last_name: lastName, email, phone,
-            address, city, province, postal,
-            property: currentProperty,
+            name, phone, city,
             project_details: details,
             preferred_date: preferredDate,
-            ...(alternateDate ? { alternate_date: alternateDate } : {}),
             time_of_day: timeOfDay,
             ref: refId
           });
@@ -615,14 +541,11 @@
         [
           ["Reference", refId],
           ["Name", name],
-          ["Email", email],
           ["Phone", phone],
-          ["Property", currentProperty],
-          ["Project Address", `${address}, ${city}, ${province}, ${postal}`],
-          ["Project Details", details],
+          ["City", city],
+          ...(details ? [["Project Details", details]] : []),
           ["Preferred Date", preferredDate],
-          ...(alternateDate ? [["Alternate Date", alternateDate]] : []),
-          ["Time of Day", timeOfDay]
+          ["Time for Call Back", timeOfDay]
         ].forEach(([label, value]) => {
           const row = document.createElement("p");
           const heading = document.createElement("strong");
@@ -637,7 +560,7 @@
           callbackForm.hidden = false;
           callbackForm.reset();
           document.getElementById("clientCity").value = currentCity;
-          document.getElementById("clientFirstName").focus();
+          document.getElementById("clientName").focus();
         });
       });
 
