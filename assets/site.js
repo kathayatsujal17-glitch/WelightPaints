@@ -1,4 +1,5 @@
 (function () {
+  const siteScriptUrl = document.currentScript && document.currentScript.src;
   const header = document.querySelector("[data-shared-site]");
   if (!header) return;
   const cfg = window.WELIGHT_CONTENT || {};
@@ -12,7 +13,8 @@
       const city = cities.find((item) => item === locationSelect.value);
       if (!city) return;
       const slug = city.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      window.location.href = `index.html#/locations/${encodeURIComponent(slug)}`;
+       const homeUrl = siteScriptUrl ? new URL("../index.html", siteScriptUrl).href : new URL("../index.html", window.location.href).href;
+       window.location.href = `${homeUrl}#/locations/${encodeURIComponent(slug)}`;
     });
   }
   document.querySelectorAll("[data-brand-name]").forEach((node) => { node.textContent = brand.name || "WeLight Paints"; });

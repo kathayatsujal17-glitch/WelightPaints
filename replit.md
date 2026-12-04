@@ -14,6 +14,8 @@ Run `npm run test:pages` to verify the public pages, navigation, location links,
 
 Run `npm run test:services` to verify service-card imagery, overlays, contact links, touch/keyboard access, and responsive layouts.
 
+Run `npm run test:reviews` to verify the exact customer quotes, featured review link, `/reviews` route, responsive layouts, and nested-page location selection.
+
 Run `npm run test:browser` with the preview workflow running to check the actual browser form against simulated provider responses. The browser test uses the environment's Chromium installation. `node tests/browser.cjs --live` additionally sends **one real test notification**, labeled as a connection test rather than a booking; use this only when authorized.
 
 ## Booking form

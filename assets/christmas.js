@@ -44,6 +44,13 @@
       const selectedCity = document.getElementById("locationSelect")?.value;
       badge.textContent = `${active ? "CHRISTMAS SPECIAL • 25% OFF EVERY JOB" : "CHRISTMAS SPECIAL ENDED • BOOK YOUR NEXT PAINT JOB"}${selectedCity ? ` • ${selectedCity.toUpperCase()}` : ""}`;
     }
+    const reviewsSaleBanner = document.getElementById("reviewsSaleBanner");
+    if (reviewsSaleBanner) {
+      const bannerCopy = reviewsSaleBanner.querySelector(".reviews-sale-banner-copy");
+      if (bannerCopy) bannerCopy.textContent = active
+        ? "💎 CHRISTMAS SPECIAL: 25% OFF EVERY JOB"
+        : "Plan your next painting project";
+    }
     const headline = document.getElementById("heroHeadline");
     if (headline) headline.textContent = active
       ? "CHRISTMAS SPECIAL: 25% OFF EVERY JOB"

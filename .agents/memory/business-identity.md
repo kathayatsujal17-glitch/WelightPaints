@@ -1,6 +1,6 @@
 ---
 name: Confirmed business identity
-description: Ownership information explicitly confirmed by the user.
+description: Business ownership and testimonial wording explicitly confirmed by the user.
 ---
 
 WeLight Paints is Canadian-owned.
@@ -8,3 +8,9 @@ WeLight Paints is Canadian-owned.
 **Why:** The user explicitly answered “Yes, Canadian-owned” when asked to confirm the ownership claim.
 
 **How to apply:** “Proudly Canadian Owned” is approved business messaging for the website.
+
+The user confirmed that the supplied customer testimonials are genuine reviews of WeLight Paints and requested their exact wording, including the “Painters Plus” reference.
+
+**Why:** The differing company name was explicitly raised with the user; they answered “Yes, keep the exact text.”
+
+**How to apply:** Preserve the approved wording rather than silently changing the company mentioned in a quotation. Do not imply independent verification or invent a review-platform source.

@@ -14,7 +14,7 @@ async function main() {
     page.on("pageerror", () => errors.push("Page script error"));
     const navigation = ["SERVICES", "GALLERY", "ABOUT US", "CONTACT US"];
     assert.equal((await page.request.get(`${origin}/financing.html`)).status(), 404);
-    for (const path of ["/", "/gallery.html", "/about.html", "/contact.html"]) {
+    for (const path of ["/", "/gallery.html", "/about.html", "/contact.html", "/reviews/"]) {
       await page.setViewportSize({ width: 1440, height: 1000 });
       const response = await page.goto(`${origin}${path}`);
       assert.equal(response.status(), 200, path);

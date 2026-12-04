@@ -10,7 +10,8 @@
     "test:browser": "node tests/browser.cjs",
     "test:pages": "node tests/pages.cjs",
     "test:services": "node tests/services.cjs",
-    "test:christmas": "node tests/christmas-browser.cjs"
+    "test:christmas": "node tests/christmas-browser.cjs",
+    "test:reviews": "node tests/reviews.cjs"
   },
   "keywords": [],
   "author": "",
