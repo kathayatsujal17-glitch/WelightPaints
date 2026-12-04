@@ -32,7 +32,7 @@ window.WELIGHT_CONTENT = {
       "tag": "Promo Starter",
       "price": "$400",
       "unit": "/ standard room",
-      "desc": "Two-coat interior wall painting up to 12×12 ft with same-day completion.",
+      "desc": "Two coats of interior wall paint on a standard room with light prep and floor protection.",
       "items": [
         "2 coats on interior walls",
         "Light prep & minor nail holes",
@@ -40,53 +40,7 @@ window.WELIGHT_CONTENT = {
       ],
       "scopeValue": "1 Room Walls — $400 (Same-Day Promo)",
       "ctaLabel": "Book a Free Call Back (Same Day)",
-      "featured": false
-    },
-    {
-      "tag": "Full-Room Inclusive",
-      "price": "$695",
-      "unit": "/ room bundle",
-      "desc": "Complete room bundle covering wall painting, ceiling painting, baseboards, and 1 door.",
-      "items": [
-        "Walls + ceiling painting",
-        "Baseboards & trim finish",
-        "1 interior door & frame"
-      ],
-      "scopeValue": "Full-Room Inclusive (Walls + Ceiling + Baseboards + Door)",
-      "ctaLabel": "Book a Free Call Back (Same Day)",
       "featured": true
-    },
-    {
-      "tag": "Ask Before Execute",
-      "price": "Custom",
-      "unit": "/ tailored scope",
-      "desc": "Custom pricing for multi-room homes, high ceilings, extra doors, or commercial units.",
-      "items": [
-        "Residential & commercial spaces",
-        "Flexible scheduling windows",
-        "Approved before execution"
-      ],
-      "scopeValue": "Custom Price Request (High Ceilings / Multi-Space / Commercial)",
-      "ctaLabel": "Book a Free Call Back (Same Day)",
-      "featured": false
-    }
-  ],
-  "addons": [
-    {
-      "name": "Ceiling Painting",
-      "ratePerRoom": 125
-    },
-    {
-      "name": "Baseboards & Trim",
-      "ratePerRoom": 95
-    },
-    {
-      "name": "Closet Interior",
-      "ratePerRoom": 65
-    },
-    {
-      "name": "Drywall Patch & Sand",
-      "ratePerRoom": 50
     }
   ],
   "swatches": [
@@ -123,16 +77,16 @@ window.WELIGHT_CONTENT = {
   ],
   "faqs": [
     {
-      "q": "What is included in the $400/room starting rate?",
-      "a": "It covers 2 coats of interior wall paint on a standard room (up to 12×12 ft, standard ceiling height) with minor prep and floor protection. Ceilings, baseboards, interior doors, or custom/larger rooms can be added or quoted via Ask Before Execute."
+      "q": "What is included in the $400/room package?",
+      "a": "It includes two coats of interior wall paint on a standard room, light prep, and floor protection. We will confirm the room details before work begins."
     },
     {
-      "q": "How does Ask Before Execute work on custom prices?",
-      "a": "For multi-room jobs, high ceilings, added doors/trim, or commercial suites, we confirm exact scope and custom pricing with you before work begins."
+      "q": "What if my room is larger than standard?",
+      "a": "Bigger rooms may have slight price changes. We will confirm the room details and any adjustment with you before work begins."
     },
     {
       "q": "Which areas do you serve?",
-      "a": "We serve Whitby, Oshawa, Ajax, Pickering and Toronto. Pick your city in the location selector at the top of the page, or type yours in and we will confirm coverage when we call you back."
+      "a": "We serve Whitby, Oshawa, Ajax, Pickering and Toronto. Choose an area from the location selector at the top of the page to see its local service details."
     }
   ],
   "policies": {
@@ -142,7 +96,7 @@ window.WELIGHT_CONTENT = {
     },
     "terms": {
       "title": "Terms of Service & $400 Promo Terms",
-      "html": "<p>The $400/room promotional rate applies to standard interior wall painting (2 coats, rooms up to 12×12 ft, standard height, light prep).</p><ul><li><strong>Ask Before Execute:</strong> Custom measurements, vaulted ceilings, additional rooms, ceilings, baseboards, doors, or commercial work are approved before execution.</li></ul>"
+      "html": "<p>The $400/room price covers two coats of interior wall paint on a standard room with light prep and floor protection.</p><ul><li>Bigger rooms may have slight price changes. Room details and any adjustment will be confirmed with you before work begins.</li></ul>"
     },
     "cookies": {
       "title": "Cookie & Ad Tracking Notice",

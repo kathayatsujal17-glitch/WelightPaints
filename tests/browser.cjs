@@ -34,25 +34,51 @@ async function main() {
     await page.locator('textarea[name="h-captcha-response"]').waitFor();
     assert.equal(new URL(page.url()).hash, "");
     assert.equal(await page.locator("a.brand").getAttribute("href"), "https://welightpaints.com/");
-    assert.equal(await page.locator("#activeLocationLabel").innerText(), "Select Location");
+    assert.equal(await page.locator("#locationSelect").evaluate((select) => select.tagName), "SELECT");
+    assert.deepEqual(
+      await page.locator("#locationSelect option").evaluateAll((options) => options.map((option) => option.value)),
+      ["", "Whitby", "Oshawa", "Ajax", "Pickering", "Toronto"]
+    );
     assert.equal(await page.locator("#footerCurrentCity").innerText(), "Select Location");
     assert.equal(await page.locator("#heroBadgeText").innerText(), "SAME-DAY PAINT JOB • RESIDENTIAL & COMMERCIAL");
     assert.equal(await page.locator("#clientCity").inputValue(), "");
     assert.equal(await page.locator("#clientCity").getAttribute("placeholder"), "Select City");
-    assert.doesNotMatch(await page.locator("#heroSubheadline").innerText(), /Whitby/i);
-    assert.doesNotMatch(await page.locator("#callbackSubtitle").innerText(), /Whitby/i);
-    assert.equal(await page.locator(".btn-whatsapp").getAttribute("href"), "https://wa.me/12898863271?text=Hi%20WeLight%20Paints,%20I%20have%20a%20question!");
-    assert.equal(await page.locator(".btn-whatsapp").innerText(), "Chat on WhatsApp");
-    assert.equal(await page.locator(".btn-whatsapp").evaluate((button) => getComputedStyle(button).backgroundColor), "rgb(37, 211, 102)");
-    console.log("PASS: blank default location, updated city copy, homepage link, and WhatsApp CTA.");
+    assert.equal(await page.locator(".hero-cta-row a").count(), 1);
+    assert.equal(await page.getByText("Explore Packages & Custom Quotes").count(), 0);
+    assert.equal(await page.getByText("Chat on WhatsApp").count(), 0);
+    assert.equal(await page.locator(".estimator-box").count(), 0);
+    assert.equal(await page.locator("#estRooms, #estDoors, #useEstimateBtn, #addonGrid").count(), 0);
+    assert.equal(await page.locator(".pkg-card").count(), 1);
+    const packageCard = page.locator(".pkg-card");
+    assert.match(await packageCard.innerText(), /\$400/);
+    assert.equal(await packageCard.locator(".pkg-note").innerText(), "(bigger room have slight price changes)");
+    assert.equal(await packageCard.locator(".pkg-desc").evaluate((description) => description.nextElementSibling.classList.contains("pkg-note")), true);
+    assert.equal(await page.locator("#packageSelect option").count(), 1);
+    assert.match(await page.locator("#packageSelect option").innerText(), /\$400/);
+    await packageCard.getByRole("button", { name: "Book a Free Call Back (Same Day)" }).click();
+    assert.equal(await page.locator("#packageSelect").inputValue(), "1 Room Walls — $400 (Same-Day Promo)");
+    const bodyText = await page.locator("body").innerText();
+    const displayedPrices = [...bodyText.matchAll(/\$\s*[\d,]+(?:\.\d{2})?/g)]
+      .map(([price]) => Number(price.replace(/[$,\s]/g, "")));
+    assert.ok(displayedPrices.length > 0 && displayedPrices.every((price) => price === 400), "Only $400 price amounts should be visible.");
+    console.log("PASS: single $400 package, simplified booking form, no calculator or secondary hero actions.");
 
-    await page.locator("#locationPillBtn").click();
-    await page.locator("#popoverCityChips .pop-chip").filter({ hasText: "Whitby" }).click();
-    assert.equal(await page.locator("#activeLocationLabel").innerText(), "Whitby");
+    await page.locator("#locationSelect").selectOption("Whitby");
+    assert.equal(await page.locator("#locationSelect").inputValue(), "Whitby");
     assert.equal(await page.locator("#footerCurrentCity").innerText(), "Whitby");
     assert.equal(await page.locator("#clientCity").inputValue(), "Whitby");
     assert.match(await page.locator("#heroBadgeText").innerText(), /SAME-DAY PAINT JOB • RESIDENTIAL & COMMERCIAL • WHITBY/);
-    console.log("PASS: choosing a location still updates location-dependent fields.");
+    assert.match(await page.title(), /Whitby/);
+    assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /in Whitby/);
+    assert.equal(JSON.parse(await page.locator("#jsonLdScript").textContent()).areaServed.name, "Whitby");
+    await page.locator("#locationSelect").selectOption("");
+    assert.equal(await page.locator("#locationSelect").inputValue(), "");
+    assert.equal(await page.locator("#clientCity").inputValue(), "");
+    assert.equal(await page.locator("#footerCurrentCity").innerText(), "Select Location");
+    assert.equal(await page.locator("#heroBadgeText").innerText(), "SAME-DAY PAINT JOB • RESIDENTIAL & COMMERCIAL");
+    assert.equal(new URL(page.url()).hash, "");
+    await page.locator("#locationSelect").selectOption("Whitby");
+    console.log("PASS: native location selection updates booking details and city metadata.");
 
     let apiCalls = 0;
     await page.route("https://api.web3forms.com/submit", async (route) => {
@@ -137,11 +163,11 @@ async function main() {
           brand: bounds("a.brand"),
           brandText: bounds("#brandNameText"),
           actions: bounds(".header-actions"),
-          location: bounds("#locationPillBtn"),
+          location: bounds("#locationSelect"),
           cta: bounds("#headerCtaBtn"),
           brandNameFits: textFits("#brandNameText"),
           brandTaglineFits: textFits("#brandTaglineText"),
-          locationLabelFits: textFits("#activeLocationLabel"),
+          locationLabelFits: textFits("#locationSelect"),
           ctaTextFits: textFits("#headerCtaBtn")
         };
       });
@@ -168,11 +194,11 @@ async function main() {
       assert.equal(await page.locator("a.brand").getAttribute("href"), "https://welightpaints.com/");
       assert.equal(await page.locator("#headerCtaBtn").getAttribute("href"), "#callback-card");
 
-      await page.locator("#locationPillBtn").click();
-      assert.equal(await page.locator("#locationPopover").isVisible(), true, `Location picker did not open at ${width}px.`);
-      const popover = await page.locator("#locationPopover").boundingBox();
-      assert.ok(popover && popover.x >= -1 && popover.x + popover.width <= width + 1, `Location picker is clipped at ${width}px.`);
-      await page.locator("#locationPillBtn").click();
+      await page.locator("#locationSelect").selectOption("Toronto");
+      assert.equal(await page.locator("#locationSelect").inputValue(), "Toronto");
+      assert.equal(await page.locator("#footerCurrentCity").innerText(), "Toronto");
+      assert.equal(await page.locator("#clientCity").inputValue(), "Toronto");
+      await page.locator("#locationSelect").selectOption("Whitby");
       await page.locator("#headerCtaBtn").click();
       assert.equal(new URL(page.url()).hash, "#callback-card");
       console.log(`PASS: ${width}px header links are readable and usable, and the full page fits without horizontal overflow.`);
