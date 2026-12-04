@@ -264,3 +264,56 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* Canadian ownership mark: a small, text-led companion to the existing brand. */
+.header-brand-group {
+  min-width: 0;
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 15px;
+}
+.canadian-owned-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #4a2c8a;
+  font-size: .66rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .015em;
+}
+.canadian-owned-badge img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+.site-header .canadian-owned-badge { white-space: nowrap; }
+.site-footer .canadian-owned-badge {
+  margin: -2px 0 12px;
+  color: #f4edf9;
+}
+.site-footer .canadian-owned-badge img {
+  width: 17px;
+  height: 17px;
+  flex-basis: 17px;
+}
+@media (max-width: 840px) {
+  .header-top-inner { flex-wrap: wrap; justify-content: center; }
+  .header-brand-group { flex: 1 0 100%; justify-content: center; }
+  .header-tools { flex: 1 0 100%; justify-content: center; }
+}
+@media (max-width: 620px) {
+  .header-brand-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px 12px;
+  }
+  .site-header .brand { width: auto; }
+  .site-header .canadian-owned-badge {
+    flex-basis: 100%;
+    justify-content: center;
+    font-size: .63rem;
+  }
+}
