@@ -28,13 +28,9 @@ async function main() {
         assert.equal(fits, true, `${path}: banner content clipped at ${width}`);
       }
       if (path === "/") {
-        assert.equal((await page.locator("h1").innerText()).replace(/\s+/g, " ").trim(), "Commercial & Retail Refresh");
-        assert.equal(await page.locator("#commercialSubtitle").innerText(), "Restaurants • Storefronts • Offices");
-        assert.match(await page.locator("#christmasSaleMessage").innerText(), /work around your business hours to cause minimal disruption/i);
-        assert.equal(await page.locator("#heroPriceHighlight").innerText(), "Custom");
-        assert.equal(await page.locator("#christmasDiscountLabel").innerText(), "25% OFF");
-        assert.equal(await page.locator("#commercialPriceNote").innerText(), "Fast turnarounds available");
-        assert.equal(await page.locator("#heroPrimaryCta").innerText(), "Get Commercial Quote →");
+        assert.equal((await page.locator("h1").innerText()).replace(/\s+/g, " ").trim(), "CHRISTMAS SPECIAL: 25% OFF EVERY JOB");
+        assert.match(await page.locator(".hero-copy").innerText(), /Give the gift of a freshly painted home/);
+        assert.match(await page.locator(".hero-copy").innerText(), /Book before Santa arrives/);
         const card = page.locator(".pkg-card");
         assert.equal(await card.locator(".pkg-original-price").innerText(), "$400");
         assert.equal(await card.locator(".pkg-sale-price").innerText(), "$300");
@@ -43,7 +39,7 @@ async function main() {
         await page.clock.runFor(1000);
         assert.notEqual(await page.locator('[data-countdown="seconds"]').innerText(), seconds);
         await page.locator("#locationSelect").selectOption("Toronto");
-        assert.match(await page.title(), /Commercial & Retail Refresh.*Toronto/i);
+        assert.match(await page.title(), /Christmas.*Toronto/i);
         assert.equal(JSON.parse(await page.locator("#jsonLdScript").textContent()).makesOffer.price, "300");
         await page.evaluate(() => window.scrollTo(0, 1000));
         assert.equal(Math.round(await banner.evaluate((el) => el.getBoundingClientRect().top)), 0);
@@ -59,10 +55,6 @@ async function main() {
     assert.equal(await expired.locator('[data-countdown="seconds"]').innerText(), "01");
     await expired.clock.runFor(2000);
     assert.match(await expired.locator("#christmasPromo").innerText(), /ended/i);
-    assert.equal(await expired.locator("h1").innerText(), "Commercial & Retail Refresh");
-    assert.equal(await expired.locator("#heroPriceHighlight").innerText(), "Custom");
-    assert.equal(await expired.locator("#christmasDiscountLabel").isVisible(), false);
-    assert.equal(await expired.locator("#commercialPriceNote").innerText(), "Fast turnarounds available");
     assert.equal(await expired.locator("#christmasCountdown").isVisible(), false);
     assert.equal(await expired.locator(".pkg-sale-price").isVisible(), false);
     assert.equal(await expired.locator(".pkg-original-price").isVisible(), false);

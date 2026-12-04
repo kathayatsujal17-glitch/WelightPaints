@@ -107,7 +107,8 @@
   color: #ffe19a;
   font-size: .73rem;
   font-weight: 800;
-  letter-spacing: .02em;
+  letter-spacing: .13em;
+  text-transform: uppercase;
 }
 .christmas-sale-title {
   max-width: 680px;
@@ -124,52 +125,13 @@
 .christmas-hero-pricing { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .christmas-old-price { color: rgba(255, 248, 237, .82); font-size: .98rem; text-decoration: line-through; text-decoration-thickness: 2px; }
 .christmas-new-price { color: #ffe19a; font-size: clamp(1.6rem, 4vw, 2.15rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
-.christmas-discount-label {
-  display: inline-flex;
-  align-items: center;
-  min-height: 30px;
-  padding: 5px 11px;
-  border: 1px solid rgba(255, 225, 154, .72);
-  border-radius: 999px;
-  background: #ffe19a;
-  color: #542b20;
-  font-size: .76rem;
-  font-weight: 900;
-  letter-spacing: .06em;
-}
-.christmas-discount-label[hidden] { display: none; }
-.christmas-price-note { margin: 3px 0 0; color: rgba(255, 248, 237, .88); font-size: .78rem; }
+.christmas-price-note { color: rgba(255, 248, 237, .88); font-size: .78rem; }
 .christmas-sale-ended .christmas-sale-kicker { color: #ffe19a; }
 .christmas-sale-ended .christmas-sale-title span { color: #fff8ed; }
-.christmas-sale-ended .christmas-new-price { color: #fff8ed; }
+.christmas-sale-ended .christmas-old-price,
+.christmas-sale-ended .christmas-price-note { display: none; }
+.christmas-sale-ended .christmas-new-price { color: #fff8ed; font-size: 1.45rem; }
 .christmas-sale-ended .christmas-sale-message { margin-bottom: 0; }
-.commercial-offer-bottom { margin-top: 16px; }
-.commercial-offer-bottom .hero-cta-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-  margin: 0;
-}
-.commercial-offer-bottom .hero-cta-row #heroPrimaryCta {
-  min-height: 48px;
-  padding: 10px 12px;
-  font-size: .86rem;
-}
-.commercial-offer-bottom .hero-cta-row .whatsapp-icon-btn {
-  display: flex;
-  flex: initial;
-  width: 100%;
-  height: auto;
-  min-height: 48px;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 9px 12px;
-  border-radius: 12px;
-}
-.commercial-offer-bottom .hero-cta-row .whatsapp-icon-btn svg { width: 22px; height: 22px; }
-.commercial-offer-bottom .whatsapp-button-label { color: #064e3b; font-size: .78rem; line-height: 1.2; }
 .pkg-price-stack { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; }
 .pkg-original-price { color: var(--ink-muted); font-size: .9rem; text-decoration: line-through; text-decoration-thickness: 2px; }
 .pkg-sale-price { color: #ffe19a; background: #164b3b; border-radius: 6px; padding: 2px 9px; }
@@ -181,6 +143,7 @@
 .pkg-original-price[hidden],
 .pkg-sale-price[hidden],
 .christmas-countdown[hidden],
+#christmasSaleOriginal[hidden],
 .christmas-ended-copy[hidden] { display: none; }
 @media (min-width: 960px) {
   .hero-section { padding: 12px 0 20px; }
@@ -197,18 +160,30 @@
   .christmas-sale-kicker { margin-bottom: 10px; }
   .christmas-sale-title { font-size: clamp(2rem, 3.15vw, 2.75rem); }
   .christmas-sale-message { margin-top: 10px; font-size: .92rem; }
-  .christmas-hero-pricing { gap: 11px; margin-top: 0; }
+  .christmas-hero-pricing { gap: 11px; margin-top: 18px; }
   .christmas-old-price { font-size: 1.15rem; }
   .christmas-new-price { font-size: clamp(2.2rem, 3.4vw, 2.8rem); }
   .christmas-price-note { font-size: .82rem; }
-  .commercial-offer-bottom {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(170px, 190px);
-    align-items: center;
-    gap: 16px;
-    margin-top: 18px;
+  .christmas-sale-hero .hero-cta-row { gap: 10px; margin: 19px 0 0; }
+  .christmas-sale-hero .hero-cta-row #heroPrimaryCta { flex: 1 1 auto; }
+  .christmas-sale-hero .hero-cta-row #heroPrimaryCta {
+    min-height: 50px;
+    padding: 12px 16px;
+    font-size: .9rem;
   }
-  .commercial-offer-bottom .hero-cta-row { align-self: center; }
+  .christmas-sale-hero .hero-cta-row .whatsapp-icon-btn {
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    min-height: 50px;
+    flex-direction: row;
+    align-self: stretch;
+    gap: 8px;
+    padding: 10px 13px;
+    border-radius: 12px;
+  }
+  .christmas-sale-hero .whatsapp-icon-btn svg { width: 22px; height: 22px; }
+  .christmas-sale-hero .whatsapp-button-label { color: #064E3B; white-space: nowrap; }
   .callback-card {
     width: 100%;
     max-width: 460px;
@@ -267,15 +242,25 @@
   .hero-section { padding-top: 12px; }
   .christmas-sale-hero { padding: 14px; }
   .christmas-sale-kicker { margin-bottom: 4px; font-size: .62rem; letter-spacing: .09em; }
-  .christmas-sale-title { font-size: clamp(1.35rem, 6vw, 1.7rem); line-height: 1.05; }
   .christmas-sale-message { margin-top: 5px; font-size: .82rem; line-height: 1.35; }
   .christmas-hero-pricing { gap: 7px; margin-top: 7px; }
-  .commercial-offer-bottom { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 8px; }
-  .commercial-offer-bottom .hero-cta-row { gap: 7px; }
-  .commercial-offer-bottom .hero-cta-row #heroPrimaryCta { min-height: 48px; padding: 9px 12px; font-size: .82rem; }
-  .commercial-offer-bottom .hero-cta-row .whatsapp-icon-btn { min-height: 48px; padding: 8px 12px; }
-  .commercial-offer-bottom .hero-cta-row .whatsapp-icon-btn svg { width: 21px; height: 21px; }
-  .commercial-offer-bottom .whatsapp-button-label { font-size: .76rem; }
+  .hero-cta-row { margin-top: 8px; margin-bottom: 4px; }
+  .hero-cta-row #heroPrimaryCta {
+    min-height: 68px;
+    padding: 10px 14px;
+    font-size: .84rem;
+  }
+  .hero-cta-row .whatsapp-icon-btn {
+    flex: 0 0 68px;
+    width: 68px;
+    height: 68px;
+    min-height: 68px;
+    padding: 7px;
+    gap: 3px;
+    border-radius: 10px;
+  }
+  .hero-cta-row .whatsapp-icon-btn svg { width: 24px; height: 24px; }
+  .hero-cta-row .whatsapp-button-label { font-size: .58rem; line-height: 1.1; }
   .christmas-promo-inner { width: min(100% - 20px, 1232px); gap: 8px; }
   .christmas-promo-copy { gap: 6px; font-size: .7rem; }
   .christmas-countdown-label { display: none; }
