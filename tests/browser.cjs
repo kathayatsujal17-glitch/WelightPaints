@@ -38,7 +38,10 @@ async function main() {
     assert.equal(await page.locator("#heroBadgeText").innerText(), "SAME-DAY PAINT JOB • RESIDENTIAL & COMMERCIAL");
     assert.equal(await page.locator("#clientCity").inputValue(), "");
     assert.equal(await page.locator("#clientCity").getAttribute("placeholder"), "Select City");
-    assert.equal(await page.locator(".hero-cta-row a").count(), 1);
+    assert.equal(await page.locator(".hero-cta-row a").count(), 2);
+    assert.equal(await page.locator("#headerCtaBtn").innerText(), "Book a call");
+    assert.equal(await page.locator("#heroWhatsappCta").getAttribute("href"), "https://wa.me/12898863271");
+    assert.match(await page.locator("#heroWhatsappCta").getAttribute("aria-label"), /WhatsApp/);
     assert.equal(await page.getByText("Explore Packages & Custom Quotes").count(), 0);
     assert.equal(await page.getByText("Chat on WhatsApp").count(), 0);
     assert.equal(await page.locator(".estimator-box").count(), 0);
@@ -68,7 +71,7 @@ async function main() {
     const displayedPrices = [...bodyText.matchAll(/\$\s*[\d,]+(?:\.\d{2})?/g)]
       .map(([price]) => Number(price.replace(/[$,\s]/g, "")));
     assert.ok(displayedPrices.length > 0 && displayedPrices.every((price) => price === 400), "Only $400 price amounts should be visible.");
-    console.log("PASS: single $400 package, simplified booking form, no calculator or secondary hero actions.");
+    console.log("PASS: single $400 package, simplified booking form, WhatsApp CTA and updated header label.");
 
     await page.locator("#locationSelect").selectOption("Whitby");
     assert.equal(await page.locator("#locationSelect").inputValue(), "Whitby");
@@ -249,13 +252,24 @@ async function main() {
       }
       assert.ok(layout.brandText.left >= layout.brand.left && layout.brandText.right <= layout.brand.right, `Brand text is clipped at ${width}px.`);
       assert.ok(layout.location.right <= layout.cta.left, `Location picker overlaps the booking CTA at ${width}px.`);
-      assert.ok(layout.cta.width >= 120, `Booking CTA is too small to read at ${width}px.`);
+      assert.ok(layout.cta.width >= 90, `Booking CTA is too small to read at ${width}px.`);
       for (const [name, bounds] of [["brand", layout.brand], ["location picker", layout.location], ["booking CTA", layout.cta]]) {
         assert.ok(bounds.height >= 36, `${name} is too small to use at ${width}px.`);
       }
       assert.ok(layout.brandNameFits && layout.brandTaglineFits, `Brand text is clipped at ${width}px.`);
       assert.ok(layout.locationLabelFits, `Location label is clipped at ${width}px.`);
       assert.ok(layout.ctaTextFits, `Booking CTA text is clipped at ${width}px.`);
+      const [heroButton, whatsappButton] = await page.evaluate(() =>
+        ["heroPrimaryCta", "heroWhatsappCta"].map((id) => {
+          const { x, y, width, height } = document.getElementById(id).getBoundingClientRect();
+          return { x, y, width, height };
+        })
+      );
+      assert.ok(heroButton.x + heroButton.width <= whatsappButton.x + 1, `Hero CTAs overlap at ${width}px.`);
+      assert.ok(whatsappButton.x + whatsappButton.width <= width, `WhatsApp CTA overflows at ${width}px.`);
+      assert.equal(whatsappButton.width, 56);
+      assert.equal(whatsappButton.height, 56);
+      assert.ok(Math.abs((heroButton.y + heroButton.height / 2) - (whatsappButton.y + whatsappButton.height / 2)) <= 1, `Hero CTAs are not on the same line at ${width}px.`);
       assert.equal(await page.locator("a.brand").getAttribute("href"), "https://welightpaints.com/");
       assert.equal(await page.locator("#headerCtaBtn").getAttribute("href"), "#callback-card");
 

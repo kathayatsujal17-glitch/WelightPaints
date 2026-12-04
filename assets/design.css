@@ -286,6 +286,10 @@ button, input, select {
   color: #FFFFFF;
 }
 
+#headerCtaBtn {
+  min-width: 100px;
+}
+
 .btn-whatsapp:hover {
   background: #1DA851;
 }
@@ -407,9 +411,36 @@ button, input, select {
 
 .hero-cta-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: stretch;
   gap: 10px;
   margin-bottom: 22px;
+}
+
+.hero-cta-row #heroPrimaryCta {
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+}
+
+.hero-cta-row .whatsapp-icon-btn {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  padding: 12px;
+  border-radius: 12px;
+  align-self: center;
+}
+
+.whatsapp-icon-btn svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+
+.whatsapp-icon-btn:focus-visible {
+  outline: 3px solid #065F46;
+  outline-offset: 3px;
 }
 
 .hero-visual-banner {
