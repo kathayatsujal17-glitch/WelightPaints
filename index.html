@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WeLight Paints — Freshly Painted Interior Walls for Just $400/Room. Done Today.</title>
-  <meta name="description" content="Zero-mess, precision interior wall painting by vetted pros for $400 per standard room, with light prep and floor protection." />
-  <meta property="og:title" content="WeLight Paints — Freshly Painted Interior Walls for Just $400/Room. Done Today." />
-  <meta property="og:description" content="Same-day interior wall painting for $400 per standard room, with light prep and floor protection." />
+  <title>WeLight Paints — Christmas Special: 25% Off Every Job</title>
+  <meta name="description" content="Give the gift of a freshly painted home. Book before Santa arrives and save 25% on every WeLight Paints job; a standard room is $300, down from $400." />
+  <meta property="og:title" content="WeLight Paints — Christmas Special: 25% Off Every Job" />
+  <meta property="og:description" content="Give the gift of a freshly painted home. Book before Santa arrives and save 25% on every job." />
+  <meta property="product:price:amount" content="300" />
+  <meta property="product:price:currency" content="CAD" />
+  <meta property="offer:valid_until" content="2026-12-24T00:00:00-05:00" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://welightpaints.com/" />
   <meta property="og:image" content="https://welightpaints.com/assets/images/living-room.jpg" />
@@ -22,9 +25,25 @@
   <link rel="stylesheet" href="assets/pages.css" />
   <link rel="stylesheet" href="assets/services.css" />
   <link rel="stylesheet" href="assets/header.css" />
+  <link rel="stylesheet" href="assets/christmas.css" />
   <script type="application/ld+json" id="jsonLdScript">{}</script>
 </head>
 <body>
+  <aside class="christmas-promo" id="christmasPromo" aria-label="Christmas special offer">
+    <div class="christmas-promo-inner">
+      <p class="christmas-promo-copy" id="christmasPromoCopy"><svg class="christmas-promo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M8 4.3l4 2.3 4-2.3M8 19.7l4-2.3 4 2.3M4.7 11l.1 4.6 4 2.3M19.3 13l-.1-4.6-4-2.3M4.7 13l4-2.3.1-4.6M19.3 11l-4-2.3-.1-4.6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Christmas Special: 25% off every job</strong><span>Give the gift of a freshly painted home.</span></p>
+      <div class="christmas-countdown" id="christmasCountdown" role="timer" aria-label="Time remaining until the Christmas special ends">
+        <span class="christmas-countdown-label">Offer ends in</span>
+        <span class="christmas-time-unit"><span class="christmas-time-value" data-countdown="days">—</span><span class="christmas-time-name">Days</span></span>
+        <span class="christmas-time-unit"><span class="christmas-time-value" data-countdown="hours">—</span><span class="christmas-time-name">Hours</span></span>
+        <span class="christmas-time-unit"><span class="christmas-time-value" data-countdown="minutes">—</span><span class="christmas-time-name">Minutes</span></span>
+        <span class="christmas-time-unit"><span class="christmas-time-value" data-countdown="seconds">—</span><span class="christmas-time-name">Seconds</span></span>
+      </div>
+      <span class="christmas-ended-copy" id="christmasEndedCopy" hidden>Christmas offer ended</span>
+      <a class="christmas-promo-cta" href="#callback-card">Book a call</a>
+      <span class="christmas-deadline">Offer ends December 24, 2026 at 12:00 a.m. Eastern Time (America/Toronto).</span>
+    </div>
+  </aside>
   <header class="site-header">
     <div class="header-top">
       <div class="header-top-inner">
@@ -66,17 +85,23 @@
     <section class="hero-section">
       <div class="container hero-grid">
         <div class="hero-copy">
+          <section class="christmas-sale-hero" id="christmasSaleHero" aria-labelledby="heroHeadline">
+            <span class="christmas-sale-kicker">A little Christmas cheer for your home</span>
+            <h1 class="christmas-sale-title hero-headline" id="heroHeadline">CHRISTMAS SPECIAL: 25% OFF EVERY JOB</h1>
+            <p class="christmas-sale-message" id="christmasSaleMessage">Give the gift of a freshly painted home. Book before Santa arrives.</p>
+            <div class="christmas-hero-pricing">
+              <span class="christmas-old-price" id="christmasSaleOriginal">$400</span>
+              <strong class="christmas-new-price" id="heroPriceHighlight">$300/Room</strong>
+              <span class="christmas-price-note">per standard room · save $100</span>
+            </div>
+          </section>
           <div class="hero-badge" id="heroBadge">
-            <span class="badge-bolt" aria-hidden="true">⚡</span>
-            <span id="heroBadgeText">SAME-DAY PAINT JOB • RESIDENTIAL &amp; COMMERCIAL</span>
+            <span class="badge-bolt" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M10 1v18M2.2 5.5l15.6 9M2.2 14.5l15.6-9M6.5 3l3.5 2 3.5-2M6.5 17l3.5-2 3.5 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <span id="heroBadgeText">CHRISTMAS SPECIAL • 25% OFF EVERY JOB</span>
           </div>
 
-          <h1 class="hero-headline" id="heroHeadline">
-            Freshly Painted Interior Walls for Just <span class="headline-highlight" id="heroPriceHighlight">$400/Room.</span> Done Today.
-          </h1>
-
           <p class="hero-subheadline" id="heroSubheadline">
-            Zero-mess, precision painting by vetted pros. Book in 30 seconds—our crew arrives, prepares the room, paints two coats on the walls, and wraps up cleanly.
+            Make your home feel welcoming for the holidays. Book in 30 seconds and we’ll call back to talk through your room and next steps.
           </p>
 
           <div class="hero-cta-row">
@@ -188,8 +213,8 @@
     <section class="page-band" id="packages">
       <div class="container">
         <div class="band-header">
-          <span class="band-kicker">Simple Room Pricing</span>
-          <h2 class="band-title">One clear package: $400 per room</h2>
+            <span class="band-kicker" id="pricingKicker">Christmas Special · 25% off every job</span>
+            <h2 class="band-title" id="pricingHeadline">One clear package: $400, now $300 per standard room</h2>
           <p class="band-subtitle">Two coats of interior wall paint on a standard room, with light prep and floor protection.</p>
         </div>
 
@@ -278,7 +303,7 @@
         <div>
           <h4>Legal &amp; Policies</h4>
           <button type="button" class="footer-link-btn" data-policy="privacy">Privacy Policy</button>
-          <button type="button" class="footer-link-btn" data-policy="terms">Terms of Service &amp; $400 Promo Terms</button>
+      <button type="button" class="footer-link-btn" data-policy="terms">Terms of Service &amp; Christmas Special</button>
           <button type="button" class="footer-link-btn" data-policy="cookies">Cookie &amp; Ad Tracking Notice</button>
         </div>
       </div>
@@ -290,7 +315,7 @@
   </footer>
 
   <div class="mobile-bottom-bar">
-    <span class="mobile-bar-label">$400/Room • Same-Day</span>
+    <span class="mobile-bar-label" id="mobilePromoPrice">$300/Room • Christmas Special</span>
     <a href="#callback-card" class="btn btn-cta btn-sm">Book a Call Today</a>
   </div>
 
@@ -305,6 +330,7 @@
   </div>
 
   <script src="assets/content.js"></script>
+  <script src="assets/christmas.js"></script>
   <script src="assets/form-config.js"></script>
   <script>
     (function () {
@@ -312,7 +338,7 @@
       const brand = cfg.brand || {
         name: "WeLight Paints",
         tagline: "Same-day Interiors & Exteriors",
-        promoPriceText: "$400/Room.",
+        promoPriceText: "$300/Room.",
         ctaPrimary: "Book a Call Today",
         ctaHeader: "GET A QUOTE TODAY!",
         phone: "(289) 886-3271",
@@ -328,6 +354,43 @@
 
       let currentCity = seoCfg.defaultCity || "";
 
+      window.refreshChristmasSeo = function (activeOverride) {
+        const active = typeof activeOverride === "boolean"
+          ? activeOverride
+          : (window.WELIGHT_CHRISTMAS?.isActive() ?? true);
+        const city = currentCity ? ` | ${currentCity}` : "";
+        document.title = active
+          ? `${brand.name} — Christmas Special: 25% Off Every Job${city}`
+          : `${brand.name} — Freshly Painted Interior Walls for Just $400/Room${city}`;
+        const description = active
+          ? `Give the gift of a freshly painted home. Save 25% on every job; a standard room is $300, down from $400. Offer ends December 24, 2026 at 12:00 a.m. Eastern Time${currentCity ? ` in ${currentCity}` : ""}.`
+          : `Same-day interior wall painting for $400 per standard room${currentCity ? ` in ${currentCity}` : ""}, with light prep and floor protection.`;
+        document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+        document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
+        document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+        const schema = {
+          "@context": "https://schema.org",
+          "@type": "HousePainter",
+          "name": brand.name,
+          "url": "https://welightpaints.com/",
+          "image": "https://welightpaints.com/assets/images/living-room.jpg",
+          "telephone": brand.phone,
+          "address": { "@type": "PostalAddress", "streetAddress": brand.address, "addressCountry": "CA" },
+          "email": brand.email,
+          ...(currentCity ? { "areaServed": { "@type": "Place", "name": currentCity } } : {}),
+          "priceRange": active ? "$300 per standard room (regularly $400)" : "$400 per standard room",
+          "openingHours": "Mo-Su 07:00-20:00",
+          "makesOffer": {
+            "@type": "Offer",
+            "name": active ? "Christmas Special — 25% off every job" : "Standard Room Wall Painting",
+            "price": active ? "300" : "400",
+            "priceCurrency": "CAD",
+            ...(active ? { "validThrough": window.WELIGHT_CHRISTMAS.END_DATE } : {})
+          }
+        };
+        document.getElementById("jsonLdScript").textContent = JSON.stringify(schema, null, 2);
+      };
+
       document.getElementById("brandNameText").textContent = brand.name;
       document.getElementById("brandTaglineText").textContent = brand.tagline;
       document.getElementById("headerCtaBtn").textContent = brand.ctaHeader;
@@ -342,9 +405,7 @@
       document.getElementById("footerHours").textContent = `Hours: ${brand.hours}`;
 
       const locationSelect = document.getElementById("locationSelect");
-      const homeTitle = document.title;
       const metaDescription = document.querySelector('meta[name="description"]');
-      const homeDescription = metaDescription?.content || "";
 
       function renderLocationOptions() {
         locationSelect.replaceChildren(new Option("Select Area", ""));
@@ -359,12 +420,10 @@
         if (!requestedCity) {
           currentCity = "";
           locationSelect.value = "";
-          document.getElementById("heroBadgeText").textContent = "SAME-DAY PAINT JOB • RESIDENTIAL & COMMERCIAL";
+          document.getElementById("heroBadgeText").textContent = window.WELIGHT_CHRISTMAS?.isActive() ? "CHRISTMAS SPECIAL • 25% OFF EVERY JOB" : "CHRISTMAS SPECIAL ENDED • BOOK YOUR NEXT PAINT JOB";
           document.getElementById("clientCity").value = "";
           document.getElementById("footerCurrentCity").textContent = "Choose a location";
-          document.title = homeTitle;
-          if (metaDescription) metaDescription.setAttribute("content", homeDescription);
-          document.getElementById("jsonLdScript").textContent = "{}";
+          window.refreshChristmasSeo();
           history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
           return;
         }
@@ -375,15 +434,19 @@
         currentCity = cleanCity;
 
         locationSelect.value = cleanCity;
-        document.getElementById("heroBadgeText").textContent = `SAME-DAY PAINT JOB • RESIDENTIAL & COMMERCIAL • ${cleanCity.toUpperCase()}`;
+        document.getElementById("heroBadgeText").textContent = `${window.WELIGHT_CHRISTMAS?.isActive() ? "CHRISTMAS SPECIAL • 25% OFF EVERY JOB" : "CHRISTMAS SPECIAL ENDED"} • ${cleanCity.toUpperCase()}`;
         document.getElementById("clientCity").value = cleanCity;
         document.getElementById("footerCurrentCity").textContent = cleanCity;
 
-        document.title = `${brand.name} — Freshly Painted Interior Walls for Just ${brand.promoPriceText} Done Today | ${cleanCity}`;
+        const saleActive = window.WELIGHT_CHRISTMAS?.isActive() ?? true;
+        const displayPrice = saleActive ? "$300/Room" : "$400/Room";
+        document.title = `${brand.name} — ${saleActive ? "Christmas Special: 25% Off Every Job" : `Freshly Painted Interior Walls for Just ${displayPrice}`} | ${cleanCity}`;
         if (metaDescription) {
           metaDescription.setAttribute(
             "content",
-            `Same-day interior wall painting for $400 per standard room in ${cleanCity}, with light prep and floor protection.`
+            saleActive
+              ? `Christmas Special: save 25% on every painting job. A standard room is $300, down from $400, in ${cleanCity}. Offer ends December 24, 2026 at 12:00 a.m. Eastern Time.`
+              : `Same-day interior wall painting for $400 per standard room in ${cleanCity}, with light prep and floor protection.`
           );
         }
 
@@ -410,20 +473,23 @@
             "@type": "Place",
             "name": cleanCity
           },
-          "priceRange": "$400 per standard room",
+          "priceRange": saleActive ? "$300–$400 per standard room" : "$400 per standard room",
           "openingHours": "Mo-Su 07:00-20:00",
           "makesOffer": {
             "@type": "Offer",
-          "name": "Standard Room Wall Painting",
-            "price": "400",
-            "priceCurrency": "CAD"
+            "name": saleActive ? "Christmas Special — 25% off every job" : "Standard Room Wall Painting",
+            "price": saleActive ? "300" : "400",
+            "priceCurrency": "CAD",
+            ...(saleActive ? { "validThrough": window.WELIGHT_CHRISTMAS.END_DATE } : {})
           }
         };
         document.getElementById("jsonLdScript").textContent = JSON.stringify(schemaObj, null, 2);
+        window.refreshChristmasSeo();
       }
 
       locationSelect.addEventListener("change", () => applyLocation(locationSelect.value));
       renderLocationOptions();
+      window.refreshChristmasSeo();
 
       window.jumpToCallbackWithScope = function () {
         document.getElementById("callback-card").scrollIntoView({ behavior: "smooth" });
@@ -438,7 +504,12 @@
         card.innerHTML = `
           <div>
             <span class="pkg-tag">${pkg.tag}</span>
-            <div class="pkg-price">${pkg.price} <span>${pkg.unit}</span></div>
+          <div class="pkg-price pkg-price-stack">
+            <span class="pkg-original-price">${pkg.regularPrice}</span>
+            <strong class="pkg-sale-price">${pkg.price}</strong>
+            <span class="pkg-regular-price" hidden>$400</span>
+            <span>${pkg.unit}</span>
+          </div>
             <p class="pkg-desc">${pkg.desc}</p>
             <p class="pkg-note">(bigger room have slight price changes)</p>
             <ul class="pkg-bullets">${bullets}</ul>

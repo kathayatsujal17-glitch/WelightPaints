@@ -1,0 +1,170 @@
+/* Christmas special: a small, persistent ribbon that keeps the booking path clear. */
+.christmas-promo {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  color: #fffaf0;
+  background: linear-gradient(105deg, #971d2b 0%, #a92b31 47%, #174c3b 100%);
+  border-bottom: 1px solid rgba(255, 218, 139, .42);
+  box-shadow: 0 4px 16px rgba(48, 31, 30, .16);
+}
+.christmas-promo::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: .23;
+  background-image: radial-gradient(circle, #fff6dd 1px, transparent 1.6px), radial-gradient(circle, #fff6dd .8px, transparent 1.5px);
+  background-size: 29px 29px, 47px 47px;
+  background-position: 4px 7px, 18px 20px;
+}
+.christmas-promo-inner {
+  position: relative;
+  width: min(100% - 32px, 1232px);
+  min-height: 52px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 24px);
+  padding: 8px 0;
+}
+.christmas-promo-copy {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-size: .8rem;
+  line-height: 1.3;
+  letter-spacing: .015em;
+}
+.christmas-promo-copy strong { color: #ffe19a; font-weight: 800; }
+.christmas-promo-mark { width: 19px; height: 19px; flex: 0 0 19px; color: #ffe19a; }
+.christmas-promo-cta {
+  flex: 0 0 auto;
+  padding: 7px 13px;
+  border: 1px solid rgba(255, 231, 181, .65);
+  border-radius: 999px;
+  color: #fffaf0;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color .18s ease, transform .18s ease;
+}
+.christmas-promo-cta:hover { background: rgba(255, 255, 255, .14); transform: translateY(-1px); }
+.christmas-promo-cta:focus-visible { outline: 3px solid #ffe19a; outline-offset: 3px; }
+.christmas-countdown {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+.christmas-countdown-label { margin-right: 3px; color: #ffebc2; font-size: .65rem; font-weight: 700; }
+.christmas-time-unit {
+  display: grid;
+  min-width: 32px;
+  justify-items: center;
+  padding: 3px 4px 2px;
+  border-radius: 5px;
+  background: rgba(32, 29, 27, .22);
+}
+.christmas-time-value { font-size: .82rem; font-weight: 800; line-height: 1; }
+.christmas-time-name { margin-top: 3px; font-size: .48rem; line-height: 1; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.christmas-deadline { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.christmas-promo.is-ended { background: linear-gradient(105deg, #6e3034 0%, #354b3f 100%); }
+.christmas-promo.is-ended .christmas-promo-cta { display: none; }
+.christmas-ended-copy { display: none; color: #ffe19a; font-weight: 800; }
+.christmas-promo.is-ended .christmas-ended-copy { display: inline; }
+.christmas-sale-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 18px;
+  padding: clamp(17px, 3vw, 26px);
+  border: 1px solid rgba(255, 225, 154, .55);
+  border-radius: 18px 4px 18px 4px;
+  color: #fff8ed;
+  background: linear-gradient(120deg, #76252b 0%, #98323a 55%, #164b3b 100%);
+  box-shadow: 0 13px 28px rgba(80, 34, 32, .16);
+}
+.christmas-sale-hero::after {
+  position: absolute;
+  top: -40px;
+  right: -14px;
+  width: 145px;
+  height: 145px;
+  border: 1px solid rgba(255, 224, 157, .28);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  box-shadow: 0 0 0 14px rgba(255, 224, 157, .05), 0 0 0 29px rgba(255, 224, 157, .04);
+}
+.christmas-sale-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #ffe19a;
+  font-size: .73rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.christmas-sale-title {
+  max-width: 680px;
+  font-size: clamp(1.55rem, 4vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.christmas-sale-title.hero-headline { margin: 0; color: #fff8ed; }
+.christmas-sale-title span { color: #ffe19a; }
+.badge-bolt svg { display: block; width: 15px; height: 15px; }
+.christmas-sale-message { max-width: 550px; margin-top: 8px; color: #fff4e6; font-size: .89rem; line-height: 1.5; }
+.christmas-hero-pricing { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.christmas-old-price { color: rgba(255, 248, 237, .82); font-size: .98rem; text-decoration: line-through; text-decoration-thickness: 2px; }
+.christmas-new-price { color: #ffe19a; font-size: clamp(1.6rem, 4vw, 2.15rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.christmas-price-note { color: rgba(255, 248, 237, .88); font-size: .78rem; }
+.christmas-sale-ended .christmas-sale-kicker { color: #ffe19a; }
+.christmas-sale-ended .christmas-sale-title span { color: #fff8ed; }
+.christmas-sale-ended .christmas-old-price,
+.christmas-sale-ended .christmas-price-note { display: none; }
+.christmas-sale-ended .christmas-new-price { color: #fff8ed; font-size: 1.45rem; }
+.christmas-sale-ended .christmas-sale-message { margin-bottom: 0; }
+.pkg-price-stack { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; }
+.pkg-original-price { color: var(--ink-muted); font-size: .9rem; text-decoration: line-through; text-decoration-thickness: 2px; }
+.pkg-sale-price { color: #ffe19a; background: #164b3b; border-radius: 6px; padding: 2px 9px; }
+.christmas-sale-ended .pkg-original-price,
+.christmas-sale-ended .pkg-sale-price { display: none; }
+.christmas-sale-ended .pkg-regular-price { display: inline; }
+.pkg-regular-price { display: inline; }
+.pkg-regular-price[hidden],
+.pkg-original-price[hidden],
+.pkg-sale-price[hidden],
+.christmas-countdown[hidden],
+#christmasSaleOriginal[hidden],
+.christmas-ended-copy[hidden] { display: none; }
+@media (max-width: 760px) {
+  .christmas-promo-inner { width: min(100% - 20px, 1232px); gap: 8px; }
+  .christmas-promo-copy { gap: 6px; font-size: .7rem; }
+  .christmas-countdown-label { display: none; }
+  .christmas-promo-cta { padding: 7px 9px; font-size: .62rem; }
+}
+@media (max-width: 540px) {
+  .christmas-promo-inner { min-height: 67px; display: grid; grid-template-columns: 1fr auto; gap: 5px 8px; padding-block: 7px; }
+  .christmas-promo-copy { grid-column: 1 / -1; justify-content: center; text-align: center; font-size: .68rem; }
+  .christmas-promo-mark { width: 15px; height: 15px; flex-basis: 15px; }
+  .christmas-countdown { justify-content: center; }
+  .christmas-time-unit { min-width: 30px; }
+  .christmas-promo-cta { justify-self: end; }
+}
+@media (max-width: 360px) {
+  .christmas-promo-inner { width: calc(100% - 14px); }
+  .christmas-promo-copy { font-size: .63rem; }
+  .christmas-countdown { gap: 2px; }
+  .christmas-time-unit { min-width: 27px; padding-inline: 3px; }
+  .christmas-promo-cta { padding-inline: 7px; font-size: .58rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .christmas-promo-cta { transition: none; }
+}

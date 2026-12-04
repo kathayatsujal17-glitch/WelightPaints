@@ -6,10 +6,11 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "node --test tests/callback.test.cjs",
+    "test": "node --test tests/callback.test.cjs tests/christmas.test.cjs",
     "test:browser": "node tests/browser.cjs",
     "test:pages": "node tests/pages.cjs",
-    "test:services": "node tests/services.cjs"
+    "test:services": "node tests/services.cjs",
+    "test:christmas": "node tests/christmas-browser.cjs"
   },
   "keywords": [],
   "author": "",

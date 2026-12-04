@@ -10,6 +10,7 @@ async function main() {
   });
   try {
     const page = await browser.newPage();
+    await page.clock.setFixedTime(new Date("2026-12-04T12:00:00-05:00"));
     const errors = [];
     const requestBodies = [];
     const requestContentTypes = [];
@@ -35,7 +36,7 @@ async function main() {
       ["", "Whitby", "Oshawa", "Ajax", "Pickering", "Toronto"]
     );
     assert.equal(await page.locator("#footerCurrentCity").innerText(), "Choose a location");
-    assert.equal(await page.locator("#heroBadgeText").innerText(), "SAME-DAY PAINT JOB • RESIDENTIAL & COMMERCIAL");
+    assert.match(await page.locator("#heroBadgeText").innerText(), /CHRISTMAS/i);
     assert.equal(await page.locator("#clientCity").inputValue(), "");
     assert.equal(await page.locator("#clientCity").getAttribute("placeholder"), "Select City");
     assert.equal(await page.locator(".hero-cta-row a").count(), 2);
@@ -51,6 +52,7 @@ async function main() {
     assert.equal(await page.locator(".pkg-card").count(), 1);
     const packageCard = page.locator(".pkg-card");
     assert.match(await packageCard.innerText(), /\$400/);
+    assert.match(await packageCard.innerText(), /\$300/);
     assert.equal(await packageCard.locator(".pkg-note").innerText(), "(bigger room have slight price changes)");
     assert.equal(await packageCard.locator(".pkg-desc").evaluate((description) => description.nextElementSibling.classList.contains("pkg-note")), true);
     assert.equal(await page.locator("#packageSelect, #askExecuteConfirm, .ask-confirm").count(), 0);
@@ -72,14 +74,14 @@ async function main() {
     const bodyText = await page.locator("body").innerText();
     const displayedPrices = [...bodyText.matchAll(/\$\s*[\d,]+(?:\.\d{2})?/g)]
       .map(([price]) => Number(price.replace(/[$,\s]/g, "")));
-    assert.ok(displayedPrices.length > 0 && displayedPrices.every((price) => price === 400), "Only $400 price amounts should be visible.");
-    console.log("PASS: single $400 package, simplified booking form, WhatsApp CTA and updated header label.");
+    assert.ok(displayedPrices.includes(300) && displayedPrices.includes(400) && displayedPrices.every((price) => [100, 300, 400].includes(price)), "Only the $400 regular price, $300 Christmas price and $100 saving should be visible.");
+    console.log("PASS: single 25%-off Christmas package, simplified booking form, WhatsApp CTA and updated header label.");
 
     await page.locator("#locationSelect").selectOption("Whitby");
     assert.equal(await page.locator("#locationSelect").inputValue(), "Whitby");
     assert.equal(await page.locator("#footerCurrentCity").innerText(), "Whitby");
     assert.equal(await page.locator("#clientCity").inputValue(), "Whitby");
-    assert.match(await page.locator("#heroBadgeText").innerText(), /SAME-DAY PAINT JOB • RESIDENTIAL & COMMERCIAL • WHITBY/);
+    assert.match(await page.locator("#heroBadgeText").innerText(), /CHRISTMAS.*WHITBY/i);
     assert.match(await page.title(), /Whitby/);
     assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /in Whitby/);
     assert.equal(JSON.parse(await page.locator("#jsonLdScript").textContent()).areaServed.name, "Whitby");
@@ -87,7 +89,7 @@ async function main() {
     assert.equal(await page.locator("#locationSelect").inputValue(), "");
     assert.equal(await page.locator("#clientCity").inputValue(), "");
     assert.equal(await page.locator("#footerCurrentCity").innerText(), "Choose a location");
-    assert.equal(await page.locator("#heroBadgeText").innerText(), "SAME-DAY PAINT JOB • RESIDENTIAL & COMMERCIAL");
+    assert.match(await page.locator("#heroBadgeText").innerText(), /CHRISTMAS/i);
     assert.equal(new URL(page.url()).hash, "");
     await page.locator("#locationSelect").selectOption("Whitby");
     console.log("PASS: native location selection updates booking details and city metadata.");
