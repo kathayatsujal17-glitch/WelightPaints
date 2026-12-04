@@ -2,6 +2,20 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
+const { buildFormConfig } = require("../scripts/configure-form.cjs");
+
+test("runtime form configuration accepts a public form identifier", () => {
+  const key = "00000000-0000-0000-0000-000000000000";
+  const sandbox = { window: { WELIGHT_CONTENT: { form: { accessKey: "" } } } };
+  vm.runInNewContext(buildFormConfig(` ${key} `), sandbox);
+  assert.equal(sandbox.window.WELIGHT_CONTENT.form.accessKey, key);
+});
+
+test("missing and malformed settings cannot generate a usable form configuration", () => {
+  for (const key of [undefined, "", "not-a-key", '"><script>']) {
+    assert.throws(() => buildFormConfig(key), /WEB3FORMS_ACCESS_KEY/);
+  }
+});
 
 const html = fs.readFileSync("index.html", "utf8");
 const handler = html.slice(

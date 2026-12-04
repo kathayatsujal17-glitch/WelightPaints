@@ -1,0 +1,1 @@
+- [Web3Forms verification limits](web3forms-verification.md) — hosted browser tests can be blocked as server traffic; never equate mocked success with email delivery.
