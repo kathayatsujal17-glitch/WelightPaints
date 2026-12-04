@@ -25,7 +25,14 @@ window.WELIGHT_CONTENT = {
       "Oshawa",
       "Ajax",
       "Pickering",
-      "Toronto"
+      "Toronto",
+      "Bowmanville",
+      "Peterborough",
+      "Brooklin",
+      "Vaughan",
+      "Scarborough",
+      "Richmond Hill",
+      "York Region"
     ]
   },
   "images": {
@@ -91,7 +98,7 @@ window.WELIGHT_CONTENT = {
     },
     {
       "q": "Which areas do you serve?",
-      "a": "We serve Whitby, Oshawa, Ajax, Pickering and Toronto. Choose an area from the location selector at the top of the page to see its local service details."
+      "a": "We serve Whitby, Oshawa, Ajax, Pickering, Toronto, Bowmanville, Peterborough, Brooklin, Vaughan, Scarborough, Richmond Hill and York Region. Choose an area from the location selector at the top of the page to see its local service details."
     }
   ],
   "policies": {

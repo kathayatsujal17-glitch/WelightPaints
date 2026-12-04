@@ -33,7 +33,7 @@ async function main() {
     assert.equal(await page.locator("#locationSelect").evaluate((select) => select.tagName), "SELECT");
     assert.deepEqual(
       await page.locator("#locationSelect option").evaluateAll((options) => options.map((option) => option.value)),
-      ["", "Whitby", "Oshawa", "Ajax", "Pickering", "Toronto"]
+      ["", "Whitby", "Oshawa", "Ajax", "Pickering", "Toronto", "Bowmanville", "Peterborough", "Brooklin", "Vaughan", "Scarborough", "Richmond Hill", "York Region"]
     );
     assert.equal(await page.locator("#footerCurrentCity").innerText(), "Choose a location");
     assert.match(await page.locator("#heroBadgeText").innerText(), /CHRISTMAS/i);
@@ -93,6 +93,16 @@ async function main() {
     assert.equal(new URL(page.url()).hash, "");
     await page.locator("#locationSelect").selectOption("Whitby");
     console.log("PASS: native location selection updates booking details and city metadata.");
+    for (const city of ["Bowmanville", "Peterborough", "Brooklin", "Vaughan", "Scarborough", "Richmond Hill", "York Region"]) {
+      await page.locator("#locationSelect").selectOption(city);
+      assert.equal(await page.locator("#clientCity").inputValue(), city);
+      assert.equal(await page.locator("#footerCurrentCity").innerText(), city);
+      assert.ok((await page.title()).includes(city));
+      assert.equal(JSON.parse(await page.locator("#jsonLdScript").textContent()).areaServed.name, city);
+      assert.equal(new URL(page.url()).hash, `#/locations/${city.toLowerCase().replaceAll(" ", "-")}`);
+    }
+    await page.locator("#locationSelect").selectOption("Whitby");
+    console.log("PASS: all seven added locations update the form, service metadata and location URL.");
 
     let apiCalls = 0;
     await page.route("https://api.web3forms.com/submit", async (route) => {

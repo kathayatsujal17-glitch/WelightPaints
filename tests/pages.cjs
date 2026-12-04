@@ -22,7 +22,7 @@ async function main() {
       assert.match(await page.locator("a.brand").innerText(), /WeLight Paints/);
       assert.equal(await page.locator("#headerCtaBtn").innerText(), "GET A QUOTE TODAY!");
       assert.equal(await page.locator('#locationSelect option[value=""]').innerText(), "Select Area");
-      assert.equal(await page.locator("#locationSelect option").count(), 6);
+      assert.equal(await page.locator("#locationSelect option").count(), 13);
       for (const label of navigation) {
         const link = page.locator(".site-header nav").getByRole("link", { name: new RegExp(`^${label}$`, "i") });
         assert.equal(await link.count(), 1, `${path}: ${label} link`);
@@ -60,6 +60,9 @@ async function main() {
         }
       }
       assert.equal(await page.locator('.site-header a[href="tel:+12898863271"]').count(), 1);
+      for (const city of ["Bowmanville", "Peterborough", "Brooklin", "Vaughan", "Scarborough", "Richmond Hill", "York Region"]) {
+        assert.equal(await page.locator("#locationSelect").getByRole("option", { name: city, exact: true }).count(), 1);
+      }
       assert.equal(await page.locator(".canadian-owned-badge").count(), 0);
       assert.doesNotMatch(await page.locator("body").innerText(), /Proudly Canadian Owned/i);
       assert.equal(await page.getByRole("link", { name: /financing/i }).count(), 0);
