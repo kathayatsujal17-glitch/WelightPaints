@@ -517,6 +517,8 @@
         sendBtn.textContent = "Sending your request…";
         callbackForm.setAttribute("aria-busy", "true");
         formError.hidden = true;
+        let providerFailureMessage = "";
+        let providerStatus = 0;
         try {
           const res = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
@@ -535,10 +537,20 @@
               ref: refId
             })
           });
+          providerStatus = res.status;
           const result = await res.json();
+          providerFailureMessage = result?.body?.message || result?.message || "";
           if (!res.ok || result.success !== true) throw new Error("send failed");
         } catch (err) {
-          formError.textContent = `We could not confirm your request was sent. Please try again or call ${brand.phone}.`;
+          if (/captcha/i.test(providerFailureMessage)) {
+            formError.textContent = `Web3Forms is still requiring CAPTCHA. Turn off hCaptcha in its form settings, then try again or call ${brand.phone}.`;
+          } else if (providerStatus === 429) {
+            formError.textContent = `Too many requests were received. Please wait a little and try again, or call ${brand.phone}.`;
+          } else if (/access key|invalid form|unauthorized/i.test(providerFailureMessage)) {
+            formError.textContent = `The booking form connection was rejected. Please try again later or call ${brand.phone}.`;
+          } else {
+            formError.textContent = `We could not confirm your request was sent. Please try again or call ${brand.phone}.`;
+          }
           formError.hidden = false;
           return;
         } finally {

@@ -72,7 +72,11 @@ function setup({
         ok: nextResponse.ok,
         json: async () => {
           if (nextResponse.invalidJson) throw new Error("Invalid JSON");
-          return { success: nextResponse.success };
+          return {
+            success: nextResponse.success,
+            message: nextResponse.message,
+            body: nextResponse.body
+          };
         }
       };
     }
@@ -130,7 +134,17 @@ test("unconfigured recipient blocks submission to the old inbox", async () => {
 });
 
 test("form has no CAPTCHA widget or external CAPTCHA script", () => {
-  assert.doesNotMatch(html, /hcaptcha|h-captcha|captchaLabel|captchaHelp/i);
+  assert.doesNotMatch(html, /class="h-captcha"|name="h-captcha-response"|js\.hcaptcha\.com|captchaLabel|captchaHelp/i);
+});
+
+test("Web3Forms CAPTCHA rejection explains the provider setting to check", async () => {
+  const app = setup({
+    response: { ok: false, success: false, body: { message: "hCaptcha verification failed" } }
+  });
+  await app.submit();
+  assert.equal(app.node("callbackForm").hidden, false);
+  assert.match(app.node("formError").textContent, /Turn off hCaptcha in its form settings/);
+  assert.equal(app.node("submitCallbackBtn").disabled, false);
 });
 
 test("provider rejection allows retry without a CAPTCHA token", async () => {

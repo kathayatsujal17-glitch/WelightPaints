@@ -72,13 +72,18 @@ async function main() {
     await page.route("https://api.web3forms.com/submit", async (route) => {
       apiCalls++;
       requestBodies.push(route.request().postDataJSON());
-      await route.fulfill({ status: 200, contentType: "application/json", body: '{"success":false}' });
+      await route.fulfill({
+        status: 400,
+        contentType: "application/json",
+        body: '{"success":false,"body":{"message":"hCaptcha verification failed"}}'
+      });
     });
     await page.locator("#clientName").fill("Automated Website Test");
     await page.locator("#clientPhone").fill("000-000-0000");
     await page.locator("#submitCallbackBtn").click();
     await page.locator("#formError").waitFor({ state: "visible" });
     assert.equal(apiCalls, 1);
+    assert.match(await page.locator("#formError").innerText(), /Turn off hCaptcha in its form settings/);
     assert.equal(await page.locator("#callbackSuccess").isVisible(), false);
     assert.equal(await page.locator("#submitCallbackBtn").isEnabled(), true);
     assert.equal(Object.hasOwn(requestBodies[0], "h-captcha-response"), false);
