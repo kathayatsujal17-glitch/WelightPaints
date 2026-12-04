@@ -7,7 +7,7 @@ WeLight Paints is Canadian-owned.
 
 **Why:** The user explicitly answered “Yes, Canadian-owned” when asked to confirm the ownership claim.
 
-**How to apply:** “Proudly Canadian Owned” is approved business messaging for the website.
+**How to apply:** The user subsequently requested removal of the “Proudly Canadian Owned” badges. Do not re-add them unless requested; this does not retract their ownership confirmation.
 
 The user confirmed that the supplied customer testimonials are genuine reviews of WeLight Paints and requested their exact wording, including the “Painters Plus” reference.
 

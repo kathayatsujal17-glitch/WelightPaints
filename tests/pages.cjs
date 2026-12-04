@@ -43,17 +43,12 @@ async function main() {
             width: document.documentElement.scrollWidth,
             viewport: innerWidth,
             brandLeft: rect.left, brandRight: rect.right,
-            ctaLeft: cta.left, ctaRight: cta.right,
-            badgesFit: [...document.querySelectorAll(".canadian-owned-badge")].every((badge) => {
-              const r = badge.getBoundingClientRect();
-              return r.left >= 0 && r.right <= innerWidth + 1 && badge.scrollWidth <= badge.clientWidth + 1;
-            })
+            ctaLeft: cta.left, ctaRight: cta.right
           };
         });
         assert.ok(layout.width <= layout.viewport, `${path} overflows at ${width}px`);
         assert.ok(layout.brandLeft >= 0 && layout.brandRight <= width, `${path} logo clipped at ${width}px`);
         assert.ok(layout.ctaLeft >= 0 && layout.ctaRight <= width, `${path} quote button clipped at ${width}px`);
-        assert.equal(layout.badgesFit, true, `${path} Canadian ownership badge clipped at ${width}px`);
         for (const label of navigation) {
           const link = page.locator(".site-header nav").getByRole("link", { name: new RegExp(`^${label}$`, "i") });
           assert.equal(await link.isVisible(), true);
@@ -65,14 +60,8 @@ async function main() {
         }
       }
       assert.equal(await page.locator('.site-header a[href="tel:+12898863271"]').count(), 1);
-      for (const area of [".site-header", ".site-footer"]) {
-        const badge = page.locator(`${area} .canadian-owned-badge`);
-        assert.equal(await badge.count(), 1);
-        assert.equal((await badge.innerText()).replace(/\s+/g, " ").trim(), "Proudly Canadian Owned");
-        assert.equal(await badge.locator("img").getAttribute("alt"), "");
-        await badge.locator("img").evaluate((image) => image.decode());
-        assert.equal(await badge.locator("img").evaluate((image) => image.naturalWidth > 0), true);
-      }
+      assert.equal(await page.locator(".canadian-owned-badge").count(), 0);
+      assert.doesNotMatch(await page.locator("body").innerText(), /Proudly Canadian Owned/i);
       assert.equal(await page.getByRole("link", { name: /financing/i }).count(), 0);
       assert.doesNotMatch(await page.locator(".site-header").innerText(), /PaintersPlus|HGTV|MCGILLIVRAYS|647-496-1914/i);
       if (path === "/gallery.html") assert.match(await page.locator("main").innerText(), /inspiration/i);
