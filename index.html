@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeLight Paints — Freshly Painted Interior Walls for Just $400/Room. Done Today.</title>
+  <meta name="description" content="Zero-mess, precision interior painting by vetted pros starting at $400/room with same-day completion. Residential and commercial wall, ceiling, baseboard, and door packages." />
+  <meta property="og:title" content="WeLight Paints — Freshly Painted Interior Walls for Just $400/Room. Done Today." />
+  <meta property="og:description" content="Same-day residential and commercial interior painting starting at $400/room. Full wall, ceiling, baseboard, and door packages with Ask Before Execute approval." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://welightpaints.ca/" />
+  <meta property="og:image" content="https://welightpaints.ca/assets/images/living-room.jpg" />
+  <meta property="og:locale" content="en_CA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#1e293b" />
+  <link rel="canonical" href="https://welightpaints.ca/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/design.css" />
+  <script type="application/ld+json" id="jsonLdScript">{}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="WeLight Paints Home">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 19L13 11" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M12.5 11.5L17.5 5.5L19.8 7.8L13.8 12.8L12.5 11.5Z" fill="#D97706"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="brandNameText">WeLight Paints</span>
+          <span class="brand-tagline" id="brandTaglineText">SAME-DAY INTERIORS</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <div class="location-picker-wrap">
+          <button type="button" class="location-pill" id="locationPillBtn" aria-expanded="false" aria-controls="locationPopover">
+            <span class="loc-pin" aria-hidden="true">●</span>
+            <span id="activeLocationLabel">Whitby</span>
+            <span class="loc-caret" aria-hidden="true">⌄</span>
+          </button>
+
+          <div class="location-popover" id="locationPopover" role="dialog" aria-label="Choose or enter service location">
+            <div class="popover-title">Select or Add Location</div>
+            <div class="popover-chips" id="popoverCityChips"></div>
+            <form class="popover-custom-form" id="customLocationForm">
+              <input type="text" id="customLocationInput" class="input-sm" placeholder="Custom city or area..." aria-label="Custom city or area" />
+              <button type="submit" class="btn btn-dark btn-xs">Apply</button>
+            </form>
+          </div>
+        </div>
+
+        <a href="#callback-card" class="btn btn-cta" id="headerCtaBtn">Book $400 Room</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge" id="heroBadge">
+            <span class="badge-bolt" aria-hidden="true">⚡</span>
+            <span id="heroBadgeText">SAME-DAY TURNAROUND • RESIDENTIAL &amp; COMMERCIAL • WHITBY</span>
+          </div>
+
+          <h1 class="hero-headline" id="heroHeadline">
+            Freshly Painted Interior Walls for Just <span class="headline-highlight" id="heroPriceHighlight">$400/Room.</span> Done Today.
+          </h1>
+
+          <p class="hero-subheadline" id="heroSubheadline">
+            Zero-mess, precision painting by vetted pros in <strong id="heroSubCity">Whitby</strong>. Book in 30 seconds—our crew arrives, preps, paints 2 coats on walls (plus optional ceilings, baseboards &amp; doors), and wraps up cleanly.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#callback-card" class="btn btn-cta btn-lg" id="heroPrimaryCta">Book a Free Call Back (Same Day) →</a>
+            <a href="#packages" class="btn btn-secondary btn-lg">Explore Packages &amp; Custom Quotes</a>
+          </div>
+
+          <div class="hero-visual-banner">
+            <img id="heroRoomImage" src="assets/images/living-room.jpg" alt="Bright freshly painted interior living room with crisp walls, ceiling, baseboards, and door" loading="eager" decoding="async" />
+            <div class="hero-visual-caption">
+              <strong id="heroCaptionTitle">Residential &amp; Commercial Same-Day Finish</strong>
+              <span id="heroCaptionSub">Walls starting at $400/room • Full wall, ceiling, baseboard &amp; door packages available</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="callback-card" id="callback-card" aria-label="Book a Free Call Back">
+          <div class="callback-head">
+            <h2 id="callbackTitle">Book a Free Call Back (Same Day)</h2>
+            <p id="callbackSubtitle">Fast response for <strong id="formCityDisplay">Whitby</strong>. Custom quotes always use <strong>Ask Before Execute</strong>.</p>
+          </div>
+
+          <div class="type-toggle" role="group" aria-label="Property Type">
+            <button type="button" class="toggle-opt active" data-property="Residential Home">Residential Home</button>
+            <button type="button" class="toggle-opt" data-property="Commercial Space">Commercial Space</button>
+          </div>
+
+          <form id="callbackForm" novalidate>
+            <div class="form-field">
+              <label for="packageSelect" class="field-lbl">Select Package or Scope</label>
+              <select id="packageSelect" class="field-control">
+                <option value="1 Room Walls — $400 (Same-Day Promo)">1 Room Walls — $400 (Same-Day Promo)</option>
+                <option value="2 Rooms Walls — $800 (Same-Day Promo)">2 Rooms Walls — $800 (Same-Day Promo)</option>
+                <option value="3 Rooms Walls — $1,200 (Same-Day Promo)">3 Rooms Walls — $1,200 (Same-Day Promo)</option>
+                <option value="Full-Room Inclusive (Walls + Ceiling + Baseboards + Door)">Full-Room Inclusive (Walls + Ceiling + Baseboards + Door)</option>
+                <option value="Custom Price Request (High Ceilings / Multi-Space / Commercial)">Custom Price Request (High Ceilings / Multi-Space / Commercial)</option>
+              </select>
+            </div>
+
+            <div class="form-two-col">
+              <div class="form-field">
+                <label for="clientName" class="field-lbl">Full Name *</label>
+                <input type="text" id="clientName" class="field-control" placeholder="Jordan Taylor" required />
+              </div>
+              <div class="form-field">
+                <label for="clientPhone" class="field-lbl">Phone Number *</label>
+                <input type="tel" id="clientPhone" class="field-control" placeholder="(289) 555-0123" required />
+              </div>
+            </div>
+
+            <div class="form-two-col">
+              <div class="form-field">
+                <label for="clientCity" class="field-lbl">City / Area</label>
+                <input type="text" id="clientCity" class="field-control" value="Whitby" />
+              </div>
+              <div class="form-field">
+                <label for="clientPostal" class="field-lbl">Postal / ZIP Code</label>
+                <input type="text" id="clientPostal" class="field-control" placeholder="L1N 4K2" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <span class="field-lbl">Preferred Callback Window</span>
+              <div class="window-grid" id="windowGrid">
+                <button type="button" class="window-chip active" data-window="ASAP (Same-Day Priority)">ASAP (Same-Day Priority)</button>
+                <button type="button" class="window-chip" data-window="Morning (8am–12pm)">Morning (8am–12pm)</button>
+                <button type="button" class="window-chip" data-window="Afternoon (12pm–4pm)">Afternoon (12pm–4pm)</button>
+                <button type="button" class="window-chip" data-window="Evening (4pm–8pm)">Evening (4pm–8pm)</button>
+              </div>
+            </div>
+
+            <div class="ask-confirm">
+              <label>
+                <input type="checkbox" id="askExecuteConfirm" checked required />
+                <span><strong>Ask Before Execute:</strong> Confirm exact room scope, surface details, and any custom pricing with me before starting work.</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-cta btn-block" id="submitCallbackBtn">Book a Free Call Back (Same Day) →</button>
+            <p id="formError" role="alert" hidden style="color:#b91c1c;font-weight:600;margin:10px 0 0;">We could not send your request. Please call (289) 886-3271 or try again.</p>
+            <p class="form-disclaimer" id="formDisclaimerText">No obligation. We will call you back the same day.</p>
+          </form>
+
+          <div class="callback-success" id="callbackSuccess" hidden></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page-band" id="packages">
+      <div class="container">
+        <div class="band-header">
+          <span class="band-kicker">Packages &amp; Custom Pricing</span>
+          <h2 class="band-title">$400/Room Starting Rate, Inclusive Bundles &amp; Custom Quotes</h2>
+          <p class="band-subtitle">Choose a standard room wall refresh, a complete room bundle covering walls, ceiling, baseboards, and doors, or request custom pricing confirmed before execution.</p>
+        </div>
+
+        <div class="pkg-grid" id="packagesGrid"></div>
+
+        <div class="estimator-box">
+          <div class="estimator-inputs">
+            <h3>Interactive Package &amp; Add-On Estimator</h3>
+            <div class="form-two-col">
+              <div class="form-field">
+                <label for="estRooms" class="field-lbl">Rooms</label>
+                <select id="estRooms" class="field-control">
+                  <option value="1">1 Room ($400 base)</option>
+                  <option value="2">2 Rooms ($800 base)</option>
+                  <option value="3">3 Rooms ($1,200 base)</option>
+                  <option value="4">4 Rooms ($1,600 base)</option>
+                  <option value="5">5 Rooms ($2,000 base)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="estDoors" class="field-lbl">Interior Doors</label>
+                <select id="estDoors" class="field-control">
+                  <option value="0">0 Doors</option>
+                  <option value="1">1 Door (+$75)</option>
+                  <option value="2">2 Doors (+$150)</option>
+                  <option value="3">3 Doors (+$225)</option>
+                  <option value="4">4 Doors (+$300)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="addon-grid" id="addonGrid"></div>
+          </div>
+
+          <div class="estimator-summary">
+            <div>
+              <div class="est-label">Estimated Total</div>
+              <div class="est-amount" id="estTotalDisplay">$400</div>
+              <p class="est-detail" id="estDetailDisplay">1 Room Walls ($400) • Ask Before Execute applies before work begins.</p>
+            </div>
+            <button type="button" class="btn btn-cta btn-block" id="useEstimateBtn">Book a Free Call Back (Same Day) With Estimate →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-band" id="visualizer">
+      <div class="container">
+        <div class="band-header">
+          <span class="band-kicker">Interactive Room Preview</span>
+          <h2 class="band-title">Test Wall Shades &amp; Painted Surfaces</h2>
+          <p class="band-subtitle">Preview interior wall tones and toggle ceiling, baseboard, and door surfaces before booking your callback.</p>
+        </div>
+
+        <div class="viz-layout">
+          <div class="viz-canvas-card">
+            <svg viewBox="0 0 640 350" class="room-preview-svg" role="img" aria-label="Interactive room visualizer showing walls, ceiling, baseboards, and door">
+              <rect id="roomBackWall" x="72" y="52" width="496" height="232" fill="#F3EFE6" />
+              <polygon id="roomLeftWall" points="0,0 72,52 72,284 0,350" fill="#E8E2D5" />
+              <polygon id="roomRightWall" points="640,0 568,52 568,284 640,350" fill="#E4DDD0" />
+              <polygon id="roomCeiling" points="0,0 640,0 568,52 72,52" fill="#FFFFFF" />
+              <polygon points="0,350 72,284 568,284 640,350" fill="#D8CBB8" />
+              <rect x="126" y="92" width="128" height="122" rx="4" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="6" />
+              <line x1="190" y1="92" x2="190" y2="214" stroke="#FFFFFF" stroke-width="4" />
+              <line x1="126" y1="153" x2="254" y2="153" stroke="#FFFFFF" stroke-width="4" />
+              <g id="roomDoor">
+                <rect x="372" y="98" width="84" height="186" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+                <rect x="384" y="110" width="60" height="70" rx="2" fill="none" stroke="#CBD5E1" stroke-width="2" />
+                <rect x="384" y="192" width="60" height="76" rx="2" fill="none" stroke="#CBD5E1" stroke-width="2" />
+                <circle cx="444" cy="198" r="4" fill="#0F172A" />
+              </g>
+              <g id="roomBaseboards">
+                <polygon points="72,268 568,268 568,284 72,284" fill="#FFFFFF" stroke="#E2E8F0" />
+                <polygon points="0,334 72,284 72,268 0,314" fill="#F8FAFC" />
+                <polygon points="640,334 568,284 568,268 640,314" fill="#F8FAFC" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="viz-controls">
+            <span class="field-lbl">Wall Color Swatches</span>
+            <div class="swatch-list" id="swatchList"></div>
+
+            <span class="field-lbl">Room Surfaces</span>
+            <div class="surface-pills" id="surfacePills">
+              <button type="button" class="surface-pill active" data-surface="ceiling">Ceiling</button>
+              <button type="button" class="surface-pill active" data-surface="baseboards">Baseboards</button>
+              <button type="button" class="surface-pill active" data-surface="door">Interior Door</button>
+            </div>
+
+            <p class="viz-note">Final tint, sheen, and custom pricing are reviewed with you before execution.</p>
+            <a href="#callback-card" class="btn btn-cta btn-block">Book a Free Call Back (Same Day) →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-band" id="faq-section">
+      <div class="container">
+        <div class="band-header">
+          <span class="band-kicker">FAQ &amp; Process</span>
+          <h2 class="band-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-stack" id="faqStack"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <h4 id="footerBrandName">WeLight Paints</h4>
+          <p id="footerPhone">Phone: (289) 886-3271</p>
+          <p id="footerEmail">Email: welights@gmail.com</p>
+          <p id="footerAddress">Address: 4 Gillivary Dr</p>
+          <p id="footerHours">Hours: Mon–Sun, 7:00 AM – 8:00 PM</p>
+        </div>
+        <div hidden>
+          <h4>Day-1 SEO &amp; Locations</h4>
+          <p>Dynamic location routing &amp; JSON-LD schema active.</p>
+          <button type="button" class="footer-link-btn" id="viewSchemaBtn">Inspect Live SEO Schema</button>
+          <button type="button" class="footer-link-btn" id="openContentGuideBtn">How Separate Text, Design &amp; Image Files Work</button>
+        </div>
+        <div>
+          <h4>Legal &amp; Policies</h4>
+          <button type="button" class="footer-link-btn" data-policy="privacy">Privacy Policy</button>
+          <button type="button" class="footer-link-btn" data-policy="terms">Terms of Service &amp; $400 Promo Terms</button>
+          <button type="button" class="footer-link-btn" data-policy="cookies">Cookie &amp; Ad Tracking Notice</button>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>© <span id="copyrightYear">2026</span> <span id="copyrightBrand">WeLight Paints</span>. All rights reserved.</span>
+        <span>Current SEO City: <strong id="footerCurrentCity">Whitby</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bottom-bar">
+    <span class="mobile-bar-label">$400/Room • Same-Day</span>
+    <a href="#callback-card" class="btn btn-cta btn-sm">Book a Free Call Back (Same Day)</a>
+  </div>
+
+  <div class="info-modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="info-modal-card">
+      <div class="info-modal-head">
+        <h3 id="infoModalTitle">Details</h3>
+        <button type="button" class="info-close-btn" id="infoModalClose" aria-label="Close dialog">×</button>
+      </div>
+      <div class="info-modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <form name="callback" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="callback" />
+    <input name="bot-field" />
+    <input name="name" /><input name="phone" /><input name="city" /><input name="postal" />
+    <input name="property" /><input name="package" /><input name="window" />
+    <input name="ask_before_execute" /><input name="ref" />
+  </form>
+
+  <script src="assets/content.js"></script>
+  <script>
+    (function () {
+      const cfg = window.WELIGHT_CONTENT || {};
+      const brand = cfg.brand || {
+        name: "WeLight Paints",
+        tagline: "SAME-DAY INTERIORS",
+        promoPriceText: "$400/Room.",
+        ctaPrimary: "Book a Free Call Back (Same Day)",
+        ctaHeader: "Book $400 Room",
+        phone: "(289) 886-3271",
+        email: "welights@gmail.com",
+        address: "4 Gillivary Dr",
+        hours: "Mon–Sun, 7:00 AM – 8:00 PM"
+      };
+
+      const seoCfg = cfg.seo || {
+        defaultCity: "Whitby",
+        cities: ["Whitby", "Oshawa", "Ajax", "Pickering", "Toronto"]
+      };
+
+      let currentCity = seoCfg.defaultCity;
+      let currentProperty = "Residential Home";
+      let currentWindow = "ASAP (Same-Day Priority)";
+
+      document.getElementById("brandNameText").textContent = brand.name;
+      document.getElementById("brandTaglineText").textContent = brand.tagline;
+      document.getElementById("headerCtaBtn").textContent = brand.ctaHeader;
+      document.getElementById("heroPrimaryCta").textContent = `${brand.ctaPrimary} →`;
+      document.getElementById("callbackTitle").textContent = brand.ctaPrimary;
+      document.getElementById("submitCallbackBtn").textContent = `${brand.ctaPrimary} →`;
+      document.getElementById("useEstimateBtn").textContent = `${brand.ctaPrimary} With Estimate →`;
+      document.getElementById("footerBrandName").textContent = brand.name;
+      document.getElementById("copyrightBrand").textContent = brand.name;
+      document.getElementById("footerPhone").textContent = `Phone: ${brand.phone}`;
+      document.getElementById("footerEmail").textContent = `Email: ${brand.email}`;
+      document.getElementById("footerAddress").textContent = `Address: ${brand.address}`;
+      document.getElementById("footerHours").textContent = `Hours: ${brand.hours}`;
+
+      if (cfg.images && cfg.images.heroRoom) {
+        document.getElementById("heroRoomImage").src = cfg.images.heroRoom;
+      }
+
+      const locationPillBtn = document.getElementById("locationPillBtn");
+      const locationPopover = document.getElementById("locationPopover");
+      const popoverCityChips = document.getElementById("popoverCityChips");
+      const customLocationForm = document.getElementById("customLocationForm");
+      const customLocationInput = document.getElementById("customLocationInput");
+
+      function applyLocation(cityName) {
+        const cleanCity = (cityName || "").trim() || seoCfg.defaultCity;
+        currentCity = cleanCity;
+
+        document.getElementById("activeLocationLabel").textContent = cleanCity;
+        document.getElementById("heroBadgeText").textContent = `SAME-DAY TURNAROUND • RESIDENTIAL & COMMERCIAL • ${cleanCity.toUpperCase()}`;
+        document.getElementById("heroSubCity").textContent = cleanCity;
+        document.getElementById("formCityDisplay").textContent = cleanCity;
+        document.getElementById("clientCity").value = cleanCity;
+        document.getElementById("footerCurrentCity").textContent = cleanCity;
+
+        document.title = `${brand.name} — Freshly Painted Interior Walls for Just ${brand.promoPriceText} Done Today | ${cleanCity}`;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) {
+          metaDesc.setAttribute(
+            "content",
+            `Same-day interior wall painting starting at $400/room in ${cleanCity}. Residential and commercial wall, ceiling, baseboard, and door packages with Ask Before Execute approval.`
+          );
+        }
+
+        const slug = encodeURIComponent(
+          cleanCity.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+        );
+        if (window.location.hash !== `#/locations/${slug}`) {
+          history.replaceState(null, "", `#/locations/${slug}`);
+        }
+
+        const schemaObj = {
+          "@context": "https://schema.org",
+          "@type": "HousePainter",
+          "name": brand.name,
+          "url": "https://welightpaints.ca/",
+          "image": "https://welightpaints.ca/assets/images/living-room.jpg",
+          "telephone": brand.phone,
+          "address": { "@type": "PostalAddress", "streetAddress": brand.address, "addressCountry": "CA" },
+          "email": brand.email,
+          "areaServed": {
+            "@type": "Place",
+            "name": cleanCity
+          },
+          "priceRange": "$400+",
+          "openingHours": "Mo-Su 07:00-20:00",
+          "makesOffer": {
+            "@type": "Offer",
+            "name": "Interior Wall Painting Starting Rate",
+            "price": "400",
+            "priceCurrency": "CAD"
+          }
+        };
+        document.getElementById("jsonLdScript").textContent = JSON.stringify(schemaObj, null, 2);
+        renderCityChips();
+      }
+
+      function renderCityChips() {
+        const list = seoCfg.cities.includes(currentCity)
+          ? seoCfg.cities
+          : [currentCity, ...seoCfg.cities];
+        popoverCityChips.innerHTML = "";
+        list.forEach((city) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pop-chip" + (city.toLowerCase() === currentCity.toLowerCase() ? " active" : "");
+          b.textContent = city;
+          b.addEventListener("click", () => {
+            applyLocation(city);
+            locationPopover.classList.remove("open");
+            locationPillBtn.setAttribute("aria-expanded", "false");
+          });
+          popoverCityChips.appendChild(b);
+        });
+      }
+
+      locationPillBtn.addEventListener("click", () => {
+        const isOpen = locationPopover.classList.toggle("open");
+        locationPillBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!locationPopover.contains(e.target) && !locationPillBtn.contains(e.target)) {
+          locationPopover.classList.remove("open");
+          locationPillBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      customLocationForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (customLocationInput.value.trim()) {
+          applyLocation(customLocationInput.value.trim());
+          customLocationInput.value = "";
+          locationPopover.classList.remove("open");
+          locationPillBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.querySelectorAll(".toggle-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".toggle-opt").forEach((x) => x.classList.remove("active"));
+          btn.classList.add("active");
+          currentProperty = btn.dataset.property;
+        });
+      });
+
+      document.querySelectorAll(".window-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll(".window-chip").forEach((x) => x.classList.remove("active"));
+          chip.classList.add("active");
+          currentWindow = chip.dataset.window;
+        });
+      });
+
+      window.jumpToCallbackWithScope = function (scopeLabel) {
+        const sel = document.getElementById("packageSelect");
+        const exists = Array.from(sel.options).some((opt) => opt.value === scopeLabel);
+        if (!exists) {
+          const opt = document.createElement("option");
+          opt.value = scopeLabel;
+          opt.textContent = scopeLabel;
+          sel.appendChild(opt);
+        }
+        sel.value = scopeLabel;
+        document.getElementById("callback-card").scrollIntoView({ behavior: "smooth" });
+      };
+
+      const packagesGrid = document.getElementById("packagesGrid");
+      (cfg.packages || []).forEach((pkg) => {
+        const card = document.createElement("div");
+        card.className = "pkg-card" + (pkg.featured ? " featured" : "");
+        const bullets = (pkg.items || []).map((item) => `<li>${item}</li>`).join("");
+        card.innerHTML = `
+          <div>
+            <span class="pkg-tag">${pkg.tag}</span>
+            <div class="pkg-price">${pkg.price} <span>${pkg.unit}</span></div>
+            <p class="pkg-desc">${pkg.desc}</p>
+            <ul class="pkg-bullets">${bullets}</ul>
+          </div>
+          <button type="button" class="btn ${pkg.featured ? "btn-cta" : "btn-secondary"} btn-block" onclick="jumpToCallbackWithScope('${pkg.scopeValue}')">${pkg.ctaLabel}</button>
+        `;
+        packagesGrid.appendChild(card);
+      });
+
+      const addonGrid = document.getElementById("addonGrid");
+      (cfg.addons || []).forEach((addon) => {
+        const lbl = document.createElement("label");
+        lbl.className = "addon-tile";
+        lbl.innerHTML = `
+          <input type="checkbox" class="est-addon-cb" data-rate="${addon.ratePerRoom}" data-label="${addon.name}" />
+          <span><strong>${addon.name}</strong><small>+$${addon.ratePerRoom} / room</small></span>
+        `;
+        addonGrid.appendChild(lbl);
+      });
+
+      const estRooms = document.getElementById("estRooms");
+      const estDoors = document.getElementById("estDoors");
+      const estTotalDisplay = document.getElementById("estTotalDisplay");
+      const estDetailDisplay = document.getElementById("estDetailDisplay");
+
+      function computeEstimate() {
+        const rooms = parseInt(estRooms.value, 10) || 1;
+        const doors = parseInt(estDoors.value, 10) || 0;
+        const baseCost = rooms * 400;
+        const doorCost = doors * 75;
+        let perRoomAddons = 0;
+        const chosenNames = [];
+
+        document.querySelectorAll(".est-addon-cb").forEach((cb) => {
+          const tile = cb.closest(".addon-tile");
+          if (cb.checked) {
+            tile.classList.add("selected");
+            const r = parseInt(cb.dataset.rate, 10) || 0;
+            perRoomAddons += r;
+            chosenNames.push(`${cb.dataset.label} (+$${r * rooms})`);
+          } else {
+            tile.classList.remove("selected");
+          }
+        });
+
+        const total = baseCost + doorCost + perRoomAddons * rooms;
+        estTotalDisplay.textContent = `$${total.toLocaleString()}`;
+        const summaryParts = [`${rooms} Room${rooms > 1 ? "s" : ""} Walls ($${baseCost})`];
+        if (doorCost > 0) summaryParts.push(`${doors} Door${doors > 1 ? "s" : ""} (+$${doorCost})`);
+        if (chosenNames.length > 0) summaryParts.push(chosenNames.join(", "));
+        estDetailDisplay.textContent = `${summaryParts.join(" • ")} • Ask Before Execute confirms final scope.`;
+        return { total, text: summaryParts.join(" + ") };
+      }
+
+      estRooms.addEventListener("change", computeEstimate);
+      estDoors.addEventListener("change", computeEstimate);
+      addonGrid.addEventListener("change", computeEstimate);
+
+      document.getElementById("useEstimateBtn").addEventListener("click", () => {
+        const res = computeEstimate();
+        window.jumpToCallbackWithScope(`Custom / Bundled Estimate (~$${res.total.toLocaleString()} — ${res.text})`);
+      });
+
+      const swatchList = document.getElementById("swatchList");
+      (cfg.swatches || []).forEach((sw, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch-btn" + (idx === 0 ? " active" : "");
+        btn.style.background = sw.back;
+        btn.title = sw.name;
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".swatch-btn").forEach((x) => x.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("roomBackWall").setAttribute("fill", sw.back);
+          document.getElementById("roomLeftWall").setAttribute("fill", sw.left);
+          document.getElementById("roomRightWall").setAttribute("fill", sw.right);
+        });
+        swatchList.appendChild(btn);
+      });
+
+      document.querySelectorAll(".surface-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          pill.classList.toggle("active");
+          const on = pill.classList.contains("active");
+          const target = pill.dataset.surface;
+          if (target === "ceiling") document.getElementById("roomCeiling").style.opacity = on ? "1" : "0.35";
+          if (target === "baseboards") document.getElementById("roomBaseboards").style.opacity = on ? "1" : "0.3";
+          if (target === "door") document.getElementById("roomDoor").style.opacity = on ? "1" : "0.35";
+        });
+      });
+
+      const faqStack = document.getElementById("faqStack");
+      (cfg.faqs || []).forEach((item) => {
+        const wrap = document.createElement("div");
+        wrap.className = "faq-card";
+        wrap.innerHTML = `
+          <button type="button" class="faq-trigger"><span>${item.q}</span><span>+</span></button>
+          <div class="faq-panel" hidden><p>${item.a}</p></div>
+        `;
+        const trigger = wrap.querySelector(".faq-trigger");
+        const panel = wrap.querySelector(".faq-panel");
+        trigger.addEventListener("click", () => {
+          const open = panel.hasAttribute("hidden");
+          if (open) {
+            panel.removeAttribute("hidden");
+            trigger.lastElementChild.textContent = "−";
+          } else {
+            panel.setAttribute("hidden", "");
+            trigger.lastElementChild.textContent = "+";
+          }
+        });
+        faqStack.appendChild(wrap);
+      });
+
+      const callbackForm = document.getElementById("callbackForm");
+      const callbackSuccess = document.getElementById("callbackSuccess");
+
+      callbackForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("clientName").value.trim();
+        const phone = document.getElementById("clientPhone").value.trim();
+        const city = document.getElementById("clientCity").value.trim() || currentCity;
+        const postal = document.getElementById("clientPostal").value.trim();
+        const scope = document.getElementById("packageSelect").value;
+        const refId = "WLP-" + Math.floor(100000 + Math.random() * 900000);
+
+        if (!callbackForm.reportValidity()) return;
+        const sendBtn = document.getElementById("submitCallbackBtn");
+        const formError = document.getElementById("formError");
+        sendBtn.disabled = true;
+        formError.hidden = true;
+        try {
+          const res = await fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({
+              "form-name": "callback",
+              "bot-field": "",
+              name, phone, city, postal,
+              property: currentProperty,
+              package: scope,
+              window: currentWindow,
+              ask_before_execute: "Confirmed",
+              ref: refId
+            }).toString()
+          });
+          if (!res.ok) throw new Error("send failed");
+        } catch (err) {
+          sendBtn.disabled = false;
+          formError.hidden = false;
+          return;
+        }
+        sendBtn.disabled = false;
+
+        callbackForm.hidden = true;
+        callbackSuccess.hidden = false;
+        callbackSuccess.innerHTML = `
+          <h3>Free Same-Day Call Back Requested (${refId})</h3>
+          <p><strong>Name:</strong> ${name || "Guest"} • <strong>Phone:</strong> ${phone || "Provided"}</p>
+          <p><strong>Property &amp; Location:</strong> ${currentProperty} — ${city}${postal ? ` (${postal})` : ""}</p>
+          <p><strong>Package / Scope:</strong> ${scope}</p>
+          <p><strong>Callback Window:</strong> ${currentWindow}</p>
+          <p><strong>Ask Before Execute:</strong> Confirmed — scope and custom pricing will be reviewed with you before work starts.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="newCallbackBtn" style="margin-top:10px;">Book Another Call Back</button>
+        `;
+
+        document.getElementById("newCallbackBtn").addEventListener("click", () => {
+          callbackSuccess.hidden = true;
+          callbackForm.hidden = false;
+          callbackForm.reset();
+          document.getElementById("clientCity").value = currentCity;
+        });
+      });
+
+      const infoModal = document.getElementById("infoModal");
+      const infoModalTitle = document.getElementById("infoModalTitle");
+      const infoModalBody = document.getElementById("infoModalBody");
+
+      function showModal(title, htmlContent) {
+        infoModalTitle.textContent = title;
+        infoModalBody.innerHTML = htmlContent;
+        infoModal.classList.add("open");
+      }
+
+      document.getElementById("infoModalClose").addEventListener("click", () => infoModal.classList.remove("open"));
+      infoModal.addEventListener("click", (e) => {
+        if (e.target === infoModal) infoModal.classList.remove("open");
+      });
+
+      document.querySelectorAll("[data-policy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = (cfg.policies || {})[btn.dataset.policy];
+          if (p) showModal(p.title, p.html);
+        });
+      });
+
+      document.getElementById("viewSchemaBtn").addEventListener("click", () => {
+        const rawSchema = document.getElementById("jsonLdScript").textContent;
+        showModal(
+          `Day-1 SEO Schema — ${currentCity}`,
+          `<p>Dynamic route: <code>${window.location.hash}</code></p><pre class="code-box">${rawSchema}</pre>`
+        );
+      });
+
+      document.getElementById("openContentGuideBtn").addEventListener("click", () => {
+        showModal(
+          "Separated Architecture Guide",
+          `<p>This build separates your website into clean files for easier scaling and updates:</p><ul><li><code>index.html</code> — Page structure &amp; interactive logic</li><li><code>assets/design.css</code> — Responsive phone &amp; desktop layout, tokens &amp; UI styling</li><li><code>assets/content.js</code> — Editable brand copy, packages, add-ons, swatches, FAQs, policies &amp; SEO cities</li><li><code>assets/images/</code> — Dedicated image folder for custom interior photography</li></ul>`
+        );
+      });
+
+      const match = window.location.hash.match(/^#\/locations\/(.+)$/);
+      if (match && match[1]) {
+        const cityFromHash = decodeURIComponent(match[1])
+          .replace(/-/g, " ")
+          .replace(/ \w/g, (m) => m.toUpperCase());
+        applyLocation(cityFromHash);
+      } else {
+        applyLocation(seoCfg.defaultCity);
+      }
+
+      computeEstimate();
+    })();
+  </script>
+</body>
+</html>
