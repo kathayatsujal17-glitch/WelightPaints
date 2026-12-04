@@ -7,9 +7,12 @@ window.WELIGHT_CONTENT = {
     "ctaHeader": "Book $400 Room",
     "ctaPrimary": "Book a Free Call Back (Same Day)",
     "phone": "(289) 886-3271",
-    "email": "welights@gmail.com",
+    "email": "welightpaints@gmail.com",
     "address": "4 Gillivary Dr",
     "hours": "Mon–Sun, 7:00 AM – 8:00 PM"
+  },
+  "form": {
+    "accessKey": ""
   },
   "seo": {
     "defaultCity": "Whitby",

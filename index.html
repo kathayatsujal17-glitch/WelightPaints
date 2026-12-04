@@ -8,12 +8,12 @@
   <meta property="og:title" content="WeLight Paints — Freshly Painted Interior Walls for Just $400/Room. Done Today." />
   <meta property="og:description" content="Same-day residential and commercial interior painting starting at $400/room. Full wall, ceiling, baseboard, and door packages with Ask Before Execute approval." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://welightpaints.ca/" />
-  <meta property="og:image" content="https://welightpaints.ca/assets/images/living-room.jpg" />
+  <meta property="og:url" content="https://welightpaints.com/" />
+  <meta property="og:image" content="https://welightpaints.com/assets/images/living-room.jpg" />
   <meta property="og:locale" content="en_CA" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#1e293b" />
-  <link rel="canonical" href="https://welightpaints.ca/" />
+  <link rel="canonical" href="https://welightpaints.com/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +24,7 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="WeLight Paints Home">
+      <a href="https://welightpaints.com/" class="brand" aria-label="WeLight Paints Home">
         <span class="brand-badge" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M5 19L13 11" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round"/>
@@ -102,7 +102,8 @@
             <button type="button" class="toggle-opt" data-property="Commercial Space">Commercial Space</button>
           </div>
 
-          <form id="callbackForm" novalidate data-web3forms-key="e16068c1-88b9-4725-ac63-00cd0a4b4f19">
+          <form id="callbackForm" novalidate>
+            <input type="checkbox" name="botcheck" id="callbackBotcheck" hidden tabindex="-1" autocomplete="off" />
             <div class="form-field">
               <label for="packageSelect" class="field-lbl">Select Package or Scope</label>
               <select id="packageSelect" class="field-control">
@@ -158,7 +159,7 @@
             <p class="form-disclaimer" id="formDisclaimerText">No obligation. We will call you back the same day.</p>
           </form>
 
-          <div class="callback-success" id="callbackSuccess" hidden></div>
+          <div class="callback-success" id="callbackSuccess" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </aside>
       </div>
     </section>
@@ -282,7 +283,7 @@
         <div>
           <h4 id="footerBrandName">WeLight Paints</h4>
           <p id="footerPhone">Phone: (289) 886-3271</p>
-          <p id="footerEmail">Email: welights@gmail.com</p>
+          <p id="footerEmail">Email: welightpaints@gmail.com</p>
           <p id="footerAddress">Address: 4 Gillivary Dr</p>
           <p id="footerHours">Hours: Mon–Sun, 7:00 AM – 8:00 PM</p>
         </div>
@@ -321,12 +322,6 @@
     </div>
   </div>
 
- <form name="callback" method="POST" action="https://api.web3forms.com/submit" hidden>
-    <input type="hidden" name="access_key" value="e16068c1-88b9-4725-ac63-00cd0a4b4f19">
-    <input type="hidden" name="subject" value="New Callback Request from WeLight Paints">
-    <input type="checkbox" name="botcheck" style="display:none;">
-</form>
-
   <script src="assets/content.js"></script>
   <script>
     (function () {
@@ -338,7 +333,7 @@
         ctaPrimary: "Book a Free Call Back (Same Day)",
         ctaHeader: "Book $400 Room",
         phone: "(289) 886-3271",
-        email: "welights@gmail.com",
+        email: "welightpaints@gmail.com",
         address: "4 Gillivary Dr",
         hours: "Mon–Sun, 7:00 AM – 8:00 PM"
       };
@@ -399,16 +394,19 @@
         const slug = encodeURIComponent(
           cleanCity.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
         );
-        if (window.location.hash !== `#/locations/${slug}`) {
-          history.replaceState(null, "", `#/locations/${slug}`);
+        const cityHash = cleanCity.toLowerCase() === seoCfg.defaultCity.toLowerCase()
+          ? ""
+          : `#/locations/${slug}`;
+        if (window.location.hash !== cityHash) {
+          history.replaceState(null, "", `${window.location.pathname}${window.location.search}${cityHash}`);
         }
 
         const schemaObj = {
           "@context": "https://schema.org",
           "@type": "HousePainter",
           "name": brand.name,
-          "url": "https://welightpaints.ca/",
-          "image": "https://welightpaints.ca/assets/images/living-room.jpg",
+          "url": "https://welightpaints.com/",
+          "image": "https://welightpaints.com/assets/images/living-room.jpg",
           "telephone": brand.phone,
           "address": { "@type": "PostalAddress", "streetAddress": brand.address, "addressCountry": "CA" },
           "email": brand.email,
@@ -626,6 +624,8 @@
 
       callbackForm.addEventListener("submit", async (e) => {
         e.preventDefault();
+        const sendBtn = document.getElementById("submitCallbackBtn");
+        if (sendBtn.disabled || document.getElementById("callbackBotcheck").checked) return;
         const name = document.getElementById("clientName").value.trim();
         const phone = document.getElementById("clientPhone").value.trim();
         const city = document.getElementById("clientCity").value.trim() || currentCity;
@@ -634,57 +634,89 @@
         const refId = "WLP-" + Math.floor(100000 + Math.random() * 900000);
 
         if (!callbackForm.reportValidity()) return;
-        const sendBtn = document.getElementById("submitCallbackBtn");
         const formError = document.getElementById("formError");
-        sendBtn.disabled = true;
-        formError.hidden = true;
-        try {
-          const web3formsKey = document.getElementById("callbackForm").dataset.web3formsKey; // Gets the key from the form attribute
-const res = await fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-    },
-    body: JSON.stringify({
-        access_key: web3formsKey,
-        subject: `New Callback Request (${refId}) from ${name}`,
-        name: name,
-        phone: phone,
-        city: city,
-        postal: postal,
-        property: currentProperty,
-        package: scope,
-        window: currentWindow,
-        ask_before_execute: "Confirmed",
-        ref: refId
-    })
-});
-          if (!res.ok) throw new Error("send failed");
-        } catch (err) {
-          sendBtn.disabled = false;
+        if (!name || !phone) {
+          formError.textContent = "Please enter your name and phone number.";
           formError.hidden = false;
           return;
         }
-        sendBtn.disabled = false;
+        const web3formsKey = cfg.form && cfg.form.accessKey;
+        if (!web3formsKey) {
+          formError.textContent = `Online requests are temporarily unavailable. Please call ${brand.phone} or email ${brand.email}.`;
+          formError.hidden = false;
+          return;
+        }
+        const originalButtonText = sendBtn.textContent;
+        sendBtn.disabled = true;
+        sendBtn.textContent = "Sending your request…";
+        callbackForm.setAttribute("aria-busy", "true");
+        formError.hidden = true;
+        try {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            signal: AbortSignal.timeout(20000),
+            body: JSON.stringify({
+              access_key: web3formsKey,
+              subject: `New Callback Request (${refId}) from ${name}`,
+              from_name: brand.name,
+              name, phone, city, postal,
+              property: currentProperty,
+              package: scope,
+              window: currentWindow,
+              ask_before_execute: "Confirmed",
+              botcheck: false,
+              ref: refId
+            })
+          });
+          const result = await res.json();
+          if (!res.ok || result.success !== true) throw new Error("send failed");
+        } catch (err) {
+          formError.textContent = `We could not confirm your request was sent. Please try again or call ${brand.phone}.`;
+          formError.hidden = false;
+          return;
+        } finally {
+          sendBtn.disabled = false;
+          sendBtn.textContent = originalButtonText;
+          callbackForm.removeAttribute("aria-busy");
+        }
 
         callbackForm.hidden = true;
         callbackSuccess.hidden = false;
         callbackSuccess.innerHTML = `
-          <h3>Free Same-Day Call Back Requested (${refId})</h3>
-          <p><strong>Name:</strong> ${name || "Guest"} • <strong>Phone:</strong> ${phone || "Provided"}</p>
-          <p><strong>Property &amp; Location:</strong> ${currentProperty} — ${city}${postal ? ` (${postal})` : ""}</p>
-          <p><strong>Package / Scope:</strong> ${scope}</p>
-          <p><strong>Callback Window:</strong> ${currentWindow}</p>
-          <p><strong>Ask Before Execute:</strong> Confirmed — scope and custom pricing will be reviewed with you before work starts.</p>
+          <h3>Request sent successfully!</h3>
+          <p>Thank you! We’ll contact you shortly to confirm your booking. Your appointment is not confirmed yet.</p>
+          <div id="callbackSummary"></div>
           <button type="button" class="btn btn-secondary btn-sm" id="newCallbackBtn" style="margin-top:10px;">Book Another Call Back</button>
         `;
+        const summary = document.getElementById("callbackSummary");
+        [
+          ["Reference", refId],
+          ["Name", name],
+          ["Phone", phone],
+          ["Property & Location", `${currentProperty} — ${city}${postal ? ` (${postal})` : ""}`],
+          ["Package / Scope", scope],
+          ["Callback Window", currentWindow],
+          ["Ask Before Execute", "Confirmed — scope and custom pricing will be reviewed before work starts."]
+        ].forEach(([label, value]) => {
+          const row = document.createElement("p");
+          const heading = document.createElement("strong");
+          heading.textContent = `${label}: `;
+          row.append(heading, document.createTextNode(value));
+          summary.appendChild(row);
+        });
+        callbackSuccess.focus();
 
         document.getElementById("newCallbackBtn").addEventListener("click", () => {
           callbackSuccess.hidden = true;
           callbackForm.hidden = false;
           callbackForm.reset();
           document.getElementById("clientCity").value = currentCity;
+          currentWindow = "ASAP (Same-Day Priority)";
+          document.querySelectorAll(".window-chip").forEach((chip) => {
+            chip.classList.toggle("active", chip.dataset.window === currentWindow);
+          });
+          document.getElementById("clientName").focus();
         });
       });
 
