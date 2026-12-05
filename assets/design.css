@@ -440,6 +440,17 @@ button, input, select {
   min-width: 0;
   white-space: normal;
   text-align: center;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.15;
+}
+
+.hero-cta-note {
+  display: block;
+  font-size: .64em;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 .hero-cta-row .whatsapp-icon-btn {
